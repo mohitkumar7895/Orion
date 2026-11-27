@@ -1,0 +1,8 @@
+ORION ONE32 — OFFICIAL PROJECT DOSSIER PLACEHOLDER
+Plot No. A-9, Sector 132, Noida-Greater Noida Expressway, Uttar Pradesh - 201304
+UP RERA Registration Number: UPRERAPRJ960554
+Official Verification Portal: https://www.up-rera.in/projects
+
+NOTE FOR ADMINISTRATORS:
+Upload the official PDF Project Brochure, Price List, Payment Plan, and Floor Plan
+compendium in /admin/media and assign the file URL in /admin/content/brochures.

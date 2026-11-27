@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1350" width="1000" height="1350" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080B10"/>
+      <stop offset="100%" stop-color="#111824"/>
+    </linearGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#C9A66B" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#C9A66B" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#080B10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1000" height="1350" fill="url(#bg)"/>
+  <rect width="1000" height="1350" fill="url(#grid)"/>
+  <rect width="1000" height="1350" fill="url(#glow)"/>
+  <rect x="36" y="36" width="928" height="1278" stroke="#C9A66B" stroke-opacity="0.28" stroke-width="1"/>
+  <rect x="48" y="48" width="904" height="1254" stroke="#C9A66B" stroke-opacity="0.14" stroke-width="1"/>
+  <!-- Architectural elevation motif -->
+  <g stroke="#C9A66B" stroke-opacity="0.32" stroke-width="1.2">
+    <line x1="180" y1="825" x2="820" y2="825"/>
+    <rect x="290" y="505" width="110" height="320"/>
+    <rect x="425" y="455" width="150" height="370"/>
+    <rect x="600" y="535" width="110" height="290"/>
+    <line x1="425" y1="515" x2="575" y2="515" stroke-opacity="0.2"/>
+    <line x1="425" y1="575" x2="575" y2="575" stroke-opacity="0.2"/>
+    <line x1="425" y1="635" x2="575" y2="635" stroke-opacity="0.2"/>
+    <line x1="425" y1="695" x2="575" y2="695" stroke-opacity="0.2"/>
+    <line x1="425" y1="755" x2="575" y2="755" stroke-opacity="0.2"/>
+    <circle cx="500" cy="655" r="260" stroke-opacity="0.12" stroke-dasharray="4 8"/>
+  </g>
+  <rect x="70" y="589" width="860" height="172" fill="#080B10" fill-opacity="0.82" stroke="#C9A66B" stroke-opacity="0.45"/>
+  <text x="500" y="633" text-anchor="middle" fill="#C9A66B" font-family="system-ui, -apple-system, sans-serif" font-size="13" letter-spacing="4" font-weight="600">BROCHURE COVER PLACEHOLDER</text>
+  <text x="500" y="687" text-anchor="middle" fill="#F7F4EE" font-family="Georgia, 'Times New Roman', serif" font-size="36" letter-spacing="3.5">OFFICIAL DOSSIER</text>
+  <text x="500" y="727" text-anchor="middle" fill="#A9A295" font-family="system-ui, -apple-system, sans-serif" font-size="15" letter-spacing="1">Orion One32 — Specifications, Plans &amp; Project Overview</text>
+  <text x="500" y="1282" text-anchor="middle" fill="#C9A66B" fill-opacity="0.65" font-family="system-ui, -apple-system, sans-serif" font-size="12" letter-spacing="2.5">TEMPORARY ARCHITECTURAL PLACEHOLDER · REPLACE WITH OFFICIAL MEDIA IN /ADMIN/MEDIA</text>
+</svg>

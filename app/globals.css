@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-midnight: #0F243E;
+  --color-obsidian: #163152;
+  --color-navy: #0F243E;
+  --color-gold: #B88E4A;
+  --color-gold-light: #D4B275;
+  --color-bronze: #8E6A34;
+  --color-ivory: #F8F6F2;
+  --color-ivory-muted: #EFECE6;
+  --color-ink: #16202C;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --font-cormorant: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-cinzel: "Cinzel", Georgia, serif;
+  --font-manrope: "Manrope", system-ui, -apple-system, sans-serif;
+  --orion-midnight: #0F243E;
+  --orion-gold: #B88E4A;
+  --orion-ivory: #F8F6F2;
+  --orion-navy: #0F243E;
+  --orion-bronze: #8E6A34;
+}
+
+html {
+  background-color: #FFFFFF;
+  color: #16202C;
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  font-family: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  background-color: #FFFFFF;
+  color: #16202C;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-monument {
+  font-family: var(--font-cinzel), Georgia, serif;
+}
+
+.gold-hairline {
+  background: linear-gradient(90deg, transparent, rgba(184, 142, 74, 0.7), transparent);
+  height: 1px;
+}
+
+.glass-luxury {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(15, 36, 62, 0.12);
+  box-shadow: 0 20px 50px rgba(15, 36, 62, 0.08);
+}
+
+.glass-ivory {
+  background: rgba(248, 246, 242, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(184, 142, 74, 0.24);
+}
+
+/* Native Modal <dialog> Top-Layer & Scroll Containment */
+dialog.orion-dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #16202C;
+  max-width: min(94vw, 760px);
+  max-height: 92dvh;
+  margin: auto;
+  overflow: visible;
+}
+
+dialog.orion-dialog.orion-dialog-wide {
+  max-width: min(96vw, 1220px);
+}
+
+dialog.orion-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.orion-dialog::backdrop {
+  background: rgba(15, 36, 62, 0.62);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog.orion-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.orion-dialog {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+    transition: opacity 0.22s ease, transform 0.22s ease, display 0.22s ease, overlay 0.22s ease;
+    transition-behavior: allow-discrete;
+  }
+  dialog.orion-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    @starting-style {
+      opacity: 0;
+      transform: translateY(10px) scale(0.98);
+    }
+  }
+}
+
+/* Native <details> Accordion Smooth Intrinsic Animation */
+.orion-faq-details summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.orion-faq-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.orion-faq-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+.orion-faq-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orion-faq-details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: cubic-bezier(0.25, 0.8, 0.25, 1);
+    transition-behavior: allow-discrete;
+  }
+}
+
+.orion-input:is(:user-invalid) {
+  border-color: #dc2626;
+}
+
+.orion-input:is(:user-valid) {
+  border-color: #0F243E;
+}
+
+:focus-visible {
+  outline: 2px solid #B88E4A;
+  outline-offset: 2px;
+}
+
+.nav-link[aria-current="page"] {
+  color: #B88E4A;
+  position: relative;
+}
+
+.nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background-color: #B88E4A;
+}
+
+button, a {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes orion-progress {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(35%); }
+  100% { transform: translateX(160%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

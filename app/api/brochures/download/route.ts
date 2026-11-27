@@ -1,0 +1,101 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { getDbErrorMessage, queryOne, withTransaction } from "@/lib/db/pool";
+import { checkRateLimit } from "@/lib/auth/session";
+import { brochureDownloadSchema } from "@/lib/validations/schemas";
+import { sendTemplateEmail } from "@/lib/services/email-service";
+import { generateReferenceCode, getClientIp } from "@/lib/utils";
+
+export async function POST(request: NextRequest) {
+  const ip = getClientIp(request.headers);
+  const rate = checkRateLimit(`brochure:${ip}`, 15, 10 * 60 * 1000);
+  if (!rate.allowed) {
+    return NextResponse.json({ error: "Rate limit exceeded. Try again shortly." }, { status: 429 });
+  }
+
+  try {
+    const body = await request.json();
+    const parsed = brochureDownloadSchema.safeParse(body);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: parsed.error.issues[0]?.message || "Please fill out all required fields." },
+        { status: 400 }
+      );
+    }
+
+    const data = parsed.data;
+    const brochure = await queryOne<{ id: number; title: string; file_url: string }>(
+      "SELECT id, title, file_url FROM brochures WHERE id = ? AND is_active = 1 LIMIT 1",
+      [data.brochure_id]
+    );
+
+    if (!brochure) {
+      return NextResponse.json({ error: "Requested document not found." }, { status: 404 });
+    }
+
+    const referenceCode = generateReferenceCode("DOC");
+
+    const enquiryId = await withTransaction(async (conn) => {
+      const [enqRes] = await conn.execute<any>(
+        `INSERT INTO enquiries
+          (reference_code, category, status, full_name, phone, email, interested_property_type,
+           message, consent_accepted, source_page, ip_address, user_agent)
+         VALUES (?, 'brochure_request', 'new', ?, ?, ?, ?, ?, 1, ?, ?, ?)`,
+        [
+          referenceCode,
+          data.full_name,
+          data.phone,
+          data.email || null,
+          brochure.title,
+          `Requested download: ${brochure.title}`,
+          data.source_page || "/download-brochure",
+          ip,
+          (request.headers.get("user-agent") || "").slice(0, 500),
+        ]
+      );
+
+      const eId = enqRes.insertId as number;
+
+      await conn.execute(
+        `INSERT INTO brochure_downloads (brochure_id, enquiry_id, full_name, phone, email, ip_address)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        [brochure.id, eId, data.full_name, data.phone, data.email || null, ip]
+      );
+
+      await conn.execute(
+        "UPDATE brochures SET download_count = download_count + 1 WHERE id = ?",
+        [brochure.id]
+      );
+
+      return eId;
+    });
+
+    if (data.email) {
+      await sendTemplateEmail({
+        templateKey: "brochure_request",
+        to: data.email,
+        variables: {
+          full_name: data.full_name,
+          document_title: brochure.title,
+          reference_code: referenceCode,
+        },
+        enquiryId,
+      });
+    }
+
+    return NextResponse.json({
+      success: true,
+      referenceCode,
+      downloadUrl: brochure.file_url,
+      documentTitle: brochure.title,
+    });
+  } catch (err: any) {
+    console.error("[POST /api/brochures/download] Failed to process brochure download:", err);
+    return NextResponse.json(
+      {
+        error: getDbErrorMessage(err, "Unable to process document download right now."),
+        code: err?.code,
+      },
+      { status: 500 }
+    );
+  }
+}

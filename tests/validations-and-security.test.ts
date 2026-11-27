@@ -1,0 +1,199 @@
+import { describe, expect, it } from "vitest";
+import {
+  brochureDownloadSchema,
+  enquirySchema,
+  loginSchema,
+  propertyMutationSchema,
+  siteVisitSchema,
+} from "@/lib/validations/schemas";
+import {
+  escapeCsvCell,
+  generateReferenceCode,
+  sanitizeRichHtml,
+  slugify,
+} from "@/lib/utils";
+import {
+  checkRateLimit,
+  hashPassword,
+  hashSessionToken,
+  verifyPassword,
+} from "@/lib/auth/session";
+import {
+  buildFaqJsonLd,
+  buildOrganizationJsonLd,
+  buildPropertyJsonLd,
+} from "@/lib/seo/metadata";
+import { ADMIN_RESOURCES } from "@/lib/services/admin-resource-registry";
+
+describe("Zod Validation Schemas", () => {
+  it("validates a proper commercial enquiry", () => {
+    const res = enquirySchema.safeParse({
+      full_name: "Vikram Malhotra",
+      phone: "+91 98111 22334",
+      email: "vikram@enterprise.in",
+      category: "property_enquiry",
+      interested_property_type: "Grade-A Office Spaces",
+      consent_accepted: true,
+      website_url: "",
+    });
+    expect(res.success).toBe(true);
+  });
+
+  it("rejects spam submissions that fill the honeypot field", () => {
+    const res = enquirySchema.safeParse({
+      full_name: "Bot User",
+      phone: "+91 98111 22334",
+      consent_accepted: true,
+      website_url: "https://spam.example",
+    });
+    expect(res.success).toBe(false);
+  });
+
+  it("validates site visit scheduling with date and time", () => {
+    const res = siteVisitSchema.safeParse({
+      full_name: "Neha Kapoor",
+      phone: "9810012345",
+      email: "neha@corp.com",
+      preferred_date: "2026-12-15",
+      preferred_time: "11:00 AM – 12:30 PM",
+      visitors_count: 2,
+      consent_accepted: true,
+    });
+    expect(res.success).toBe(true);
+  });
+
+  it("requires consent for brochure download requests", () => {
+    const res = brochureDownloadSchema.safeParse({
+      brochure_id: 1,
+      full_name: "Rohan Verma",
+      phone: "9899001122",
+      consent_accepted: false,
+    });
+    expect(res.success).toBe(false);
+  });
+
+  it("validates admin login and property mutations", () => {
+    expect(loginSchema.safeParse({ email: "admin@orionone32.com", password: "StrongPassword123!" }).success).toBe(true);
+    expect(
+      propertyMutationSchema.safeParse({
+        category_id: 1,
+        title: "Tower A Office Suite",
+        slug: "tower-a-office-suite",
+      }).success
+    ).toBe(true);
+  });
+});
+
+describe("Security, Sanitization & Auth Utilities", () => {
+  it("strips dangerous XSS scripts and event handlers from rich HTML", () => {
+    const dirty = `<p>Safe copy</p><script>alert(1)</script><img src="x" onerror="alert(2)" /><a href="javascript:alert(3)">Bad</a>`;
+    const clean = sanitizeRichHtml(dirty);
+    expect(clean).toContain("<p>Safe copy</p>");
+    expect(clean).not.toContain("<script>");
+    expect(clean).not.toContain("onerror");
+    expect(clean).not.toContain("javascript:");
+  });
+
+  it("neutralizes CSV formula injection cells", () => {
+    expect(escapeCsvCell("=CMD|' /C calc'!A0")).toBe("'=CMD|' /C calc'!A0");
+    expect(escapeCsvCell("Normal, Name")).toBe('"Normal, Name"');
+  });
+
+  it("hashes and verifies passwords with bcryptjs and generates deterministic HMAC session hashes", async () => {
+    const hash = await hashPassword("OrionSuperSecret!2026");
+    expect(await verifyPassword("OrionSuperSecret!2026", hash)).toBe(true);
+    expect(await verifyPassword("WrongPassword", hash)).toBe(false);
+
+    const t1 = hashSessionToken("sample-token");
+    const t2 = hashSessionToken("sample-token");
+    expect(t1).toHaveLength(64);
+    expect(t1).toBe(t2);
+  });
+
+  it("enforces rate limiting windows accurately", () => {
+    const key = `test-limit-${Date.now()}`;
+    expect(checkRateLimit(key, 2, 60000).allowed).toBe(true);
+    expect(checkRateLimit(key, 2, 60000).allowed).toBe(true);
+    expect(checkRateLimit(key, 2, 60000).allowed).toBe(false);
+  });
+
+  it("generates clean URL slugs and unique reference codes", () => {
+    expect(slugify("Grade-A IT/ITeS Office Spaces!")).toBe("grade-a-it-ites-office-spaces");
+    expect(generateReferenceCode("ORION")).toMatch(/^ORION-\d{6}-[A-F0-9]{6}$/);
+  });
+});
+
+describe("Dynamic SEO & Admin Registry Integrity", () => {
+  it("builds valid Schema.org JSON-LD payloads", () => {
+    const org = buildOrganizationJsonLd({ site_name: "Orion One32", rera_number: "UPRERAPRJ960554" });
+    expect(org["@type"]).toBe("RealEstateAgent");
+    expect(org.identifier).toBe("UPRERAPRJ960554");
+
+    const faq = buildFaqJsonLd([
+      { id: 1, category: "RERA", question: "What is RERA?", answer: "UPRERAPRJ960554", show_on_home: 1, is_active: 1, sort_order: 1 },
+    ]);
+    expect(faq["@type"]).toBe("FAQPage");
+    expect(faq.mainEntity).toHaveLength(1);
+
+    const prop = buildPropertyJsonLd({
+      id: 1,
+      category_id: 1,
+      title: "Office Suite",
+      slug: "office-suite",
+      short_description: "Grade-A Office",
+      full_description: null,
+      unit_size_label: "535 Sq. Ft.",
+      min_area_sqft: 535,
+      max_area_sqft: 5000,
+      starting_price_label: "Price on Request",
+      price_numeric: null,
+      floor_level: null,
+      tower_block: null,
+      possession_status: null,
+      availability_status: "available",
+      featured_image_url: "/images/office/grade-a-office.svg",
+      floor_plan_url: null,
+      brochure_url: null,
+      rera_number: "UPRERAPRJ960554",
+      is_featured: 1,
+      is_published: 1,
+      sort_order: 1,
+      meta_title: null,
+      meta_description: null,
+    });
+    expect(prop["@type"]).toBe("RealEstateListing");
+  });
+
+  it("registers all required dynamic admin CMS resources safely", () => {
+    const requiredKeys = [
+      "amenities",
+      "project_highlights",
+      "gallery_categories",
+      "gallery_images",
+      "master_plans",
+      "floor_plans",
+      "payment_plans",
+      "brochures",
+      "construction_updates",
+      "location_landmarks",
+      "blogs",
+      "faqs",
+      "testimonials",
+      "navigation_items",
+      "seo_metadata",
+      "seo_redirects",
+      "email_templates",
+      "popup_settings",
+      "theme_settings",
+      "animation_settings",
+      "website_settings",
+      "social_links",
+      "admin_users",
+      "roles",
+      "audit_logs",
+    ];
+    for (const k of requiredKeys) {
+      expect(ADMIN_RESOURCES[k]).toBeDefined();
+    }
+  });
+});
