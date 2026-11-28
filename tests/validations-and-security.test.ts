@@ -24,7 +24,7 @@ import {
   buildPropertyJsonLd,
 } from "@/lib/seo/metadata";
 import { ADMIN_RESOURCES } from "@/lib/services/admin-resource-registry";
-import { getDbErrorMessage } from "@/lib/db/pool";
+import { getDbErrorMessage, resolveDbConfig } from "@/lib/db/pool";
 import { parsePositiveId } from "@/lib/utils/request";
 
 describe("Zod Validation Schemas", () => {
@@ -209,5 +209,18 @@ describe("Dynamic SEO & Admin Registry Integrity", () => {
     expect(getDbErrorMessage({ code: "ER_ACCESS_DENIED_ERROR" }, "Fallback")).toContain("DB_USER");
     expect(getDbErrorMessage({ code: "ER_NO_SUCH_TABLE" }, "Fallback")).toContain("db:setup");
     expect(getDbErrorMessage({ message: "DB_CIRCUIT_OPEN" }, "Fallback")).toContain("temporarily unavailable");
+
+    const prevUser = process.env.DB_USER;
+    const prevUsername = process.env.DB_USERNAME;
+    try {
+      delete process.env.DB_USER;
+      process.env.DB_USERNAME = "u123_orion";
+      expect(resolveDbConfig().user).toBe("u123_orion");
+    } finally {
+      if (prevUser !== undefined) process.env.DB_USER = prevUser;
+      else delete process.env.DB_USER;
+      if (prevUsername !== undefined) process.env.DB_USERNAME = prevUsername;
+      else delete process.env.DB_USERNAME;
+    }
   });
 });

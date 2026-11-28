@@ -5,21 +5,30 @@ declare global {
   var __orionDbOfflineUntil: number | undefined;
 }
 
-function envTrim(name: string): string | undefined {
-  const v = process.env[name];
-  if (v === undefined) return undefined;
-  const trimmed = v.trim();
-  return trimmed.length > 0 ? trimmed : undefined;
+function envTrim(...names: string[]): string | undefined {
+  for (const name of names) {
+    const v = process.env[name];
+    if (v !== undefined) {
+      const trimmed = v.trim();
+      if (trimmed.length > 0) return trimmed;
+    }
+  }
+  return undefined;
 }
 
-function resolveDbConfig(): PoolOptions {
-  const rawUrl = envTrim("DATABASE_URL") || envTrim("MYSQL_URL") || envTrim("DB_URL");
-  let host = envTrim("DB_HOST") || "127.0.0.1";
-  let port = Number(envTrim("DB_PORT") || 3306);
-  let user = envTrim("DB_USER") || "root";
-  let password = process.env.DB_PASSWORD ?? "";
-  let database = envTrim("DB_NAME") || "orion";
-  let sslEnabled = envTrim("DB_SSL") === "true" || envTrim("MYSQL_SSL") === "true";
+export function resolveDbConfig(): PoolOptions {
+  const rawUrl = envTrim("DATABASE_URL", "MYSQL_URL", "MYSQL_PUBLIC_URL", "DB_URL");
+  let host = envTrim("DB_HOST", "MYSQL_HOST", "MYSQLHOST") || "127.0.0.1";
+  let port = Number(envTrim("DB_PORT", "MYSQL_PORT", "MYSQLPORT") || 3306);
+  let user = envTrim("DB_USER", "DB_USERNAME", "MYSQL_USER", "MYSQLUSER") || "root";
+  let password =
+    process.env.DB_PASSWORD ??
+    process.env.DB_PASS ??
+    process.env.MYSQL_PASSWORD ??
+    process.env.MYSQLPASSWORD ??
+    "";
+  let database = envTrim("DB_NAME", "DB_DATABASE", "MYSQL_DATABASE", "MYSQLDATABASE") || "orion";
+  let sslEnabled = envTrim("DB_SSL", "MYSQL_SSL") === "true";
 
   // Handle accidental host:port in DB_HOST (e.g. "db.example.com:3306")
   if (host.includes(":") && !host.startsWith("[")) {
@@ -29,7 +38,7 @@ function resolveDbConfig(): PoolOptions {
   }
 
   // Allow connection-string deployments (Railway, PlanetScale, TiDB, Aiven, etc.)
-  if (rawUrl && !envTrim("DB_HOST")) {
+  if (rawUrl && !envTrim("DB_HOST", "MYSQL_HOST", "MYSQLHOST")) {
     try {
       const parsed = new URL(rawUrl);
       if (parsed.hostname) host = parsed.hostname;
@@ -212,7 +221,9 @@ export async function checkDbHealth(): Promise<{ ok: boolean; error?: string }> 
   try {
     resetDbCircuit();
     await query("SELECT 1 AS alive");
-    const tables = await query("SHOW TABLES WHERE Tables_in_" + (resolveDbConfig().database || "orion") + " IN ('enquiries', 'admin_users')");
+    const tables = await query(
+      "SELECT table_name FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name IN ('enquiries', 'admin_users')"
+    );
     if (tables.length < 2) {
       return { ok: false, error: "Database schema is incomplete. Run `npm run db:setup` or import database/orion.sql." };
     }
