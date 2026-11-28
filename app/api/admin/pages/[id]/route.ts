@@ -1,16 +1,19 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { revalidatePath } from "next/cache";
 import { invalidateContentCache } from "@/lib/cache/content-cache";
-import { execute, query, queryOne } from "@/lib/db/pool";
+import { execute, getDbErrorMessage, query, queryOne } from "@/lib/db/pool";
 import { logAuditEvent, requireAdmin } from "@/lib/auth/session";
 import { pageMutationSchema } from "@/lib/validations/schemas";
 import { getClientIp, sanitizeRichHtml, slugify } from "@/lib/utils";
+import { parsePositiveId, readJsonBody } from "@/lib/utils/request";
 
 export async function GET(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     await requireAdmin("pages.manage");
     const { id } = await params;
-    const page = await queryOne<any>("SELECT * FROM pages WHERE id = ? LIMIT 1", [Number(id)]);
+    const pageId = parsePositiveId(id);
+    if (!pageId) return NextResponse.json({ error: "Invalid page ID." }, { status: 400 });
+    const page = await queryOne<any>("SELECT * FROM pages WHERE id = ? LIMIT 1", [pageId]);
     if (!page) return NextResponse.json({ error: "Page not found." }, { status: 404 });
 
     const [sections, templates, revisions] = await Promise.all([
@@ -23,7 +26,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
   } catch (err: any) {
     if (err.message === "UNAUTHORIZED") return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     if (err.message === "FORBIDDEN") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-    return NextResponse.json({ error: "Failed to load page details." }, { status: 500 });
+    return NextResponse.json({ error: getDbErrorMessage(err, "Failed to load page details.") }, { status: 500 });
   }
 }
 
@@ -31,8 +34,11 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
   try {
     const admin = await requireAdmin("pages.manage");
     const { id } = await params;
-    const pageId = Number(id);
-    const body = await request.json();
+    const pageId = parsePositiveId(id);
+    if (!pageId) return NextResponse.json({ error: "Invalid page ID." }, { status: 400 });
+    const bodyResult = await readJsonBody(request);
+    if (!bodyResult.ok) return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+    const body = bodyResult.data;
 
     const parsed = pageMutationSchema.safeParse({
       ...body,

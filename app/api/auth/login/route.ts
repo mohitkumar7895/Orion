@@ -1,14 +1,69 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { queryOne, execute } from "@/lib/db/pool";
+import { execute, getDbErrorMessage, queryOne, resetDbCircuit } from "@/lib/db/pool";
 import {
   checkRateLimit,
   createAdminSession,
+  hashPassword,
   logAuditEvent,
   setSessionCookie,
   verifyPassword,
 } from "@/lib/auth/session";
 import { loginSchema } from "@/lib/validations/schemas";
 import { getClientIp } from "@/lib/utils";
+import { readJsonBody } from "@/lib/utils/request";
+
+interface AdminUserRow {
+  id: number;
+  full_name: string;
+  email: string;
+  password_hash: string;
+  status: string;
+  failed_login_attempts: number;
+  is_locked: number;
+}
+
+async function bootstrapInitialAdminIfEmpty(
+  email: string,
+  password: string
+): Promise<AdminUserRow | null> {
+  const countRow = await queryOne<{ cnt: number }>("SELECT COUNT(*) AS cnt FROM admin_users");
+  if (Number(countRow?.cnt ?? 0) > 0) {
+    return null;
+  }
+
+  const initEmail = process.env.ADMIN_INIT_EMAIL?.trim().toLowerCase();
+  const initPassword = process.env.ADMIN_INIT_PASSWORD;
+  const initName = process.env.ADMIN_INIT_NAME?.trim() || "Orion Admin";
+
+  if (!initEmail || !initPassword || initPassword.length < 10) {
+    return null;
+  }
+  if (email !== initEmail || password !== initPassword) {
+    return null;
+  }
+
+  const passwordHash = await hashPassword(initPassword);
+  const res = await execute(
+    "INSERT INTO admin_users (full_name, email, password_hash, status) VALUES (?, ?, ?, 'active')",
+    [initName, initEmail, passwordHash]
+  );
+
+  await execute(
+    `INSERT IGNORE INTO user_roles (user_id, role_id)
+     SELECT ?, id FROM roles WHERE slug = 'admin' LIMIT 1`,
+    [res.insertId]
+  );
+
+  return {
+    id: res.insertId,
+    full_name: initName,
+    email: initEmail,
+    password_hash: passwordHash,
+    status: "active",
+    failed_login_attempts: 0,
+    is_locked: 0,
+  };
+}
 
 export async function POST(request: NextRequest) {
   const ip = getClientIp(request.headers);
@@ -20,26 +75,32 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  try {
-    const body = await request.json();
-    const parsed = loginSchema.safeParse(body);
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: parsed.error.issues[0]?.message || "Invalid credentials payload." },
-        { status: 400 }
-      );
-    }
+  const bodyResult = await readJsonBody(request);
+  if (!bodyResult.ok) {
+    return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+  }
 
+  const parsed = loginSchema.safeParse(bodyResult.data);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: parsed.error.issues[0]?.message || "Invalid credentials payload." },
+      { status: 400 }
+    );
+  }
+
+  try {
+    resetDbCircuit();
     const email = parsed.data.email.toLowerCase();
-    const user = await queryOne<{
-      id: number;
-      full_name: string;
-      email: string;
-      password_hash: string;
-      status: string;
-      failed_login_attempts: number;
-      locked_until: string | null;
-    }>("SELECT * FROM admin_users WHERE email = ? LIMIT 1", [email]);
+    let user = await queryOne<AdminUserRow>(
+      `SELECT id, full_name, email, password_hash, status, failed_login_attempts,
+              (locked_until IS NOT NULL AND locked_until > NOW()) AS is_locked
+       FROM admin_users WHERE email = ? LIMIT 1`,
+      [email]
+    );
+
+    if (!user) {
+      user = await bootstrapInitialAdminIfEmpty(email, parsed.data.password);
+    }
 
     if (!user) {
       return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
@@ -49,7 +110,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Account is inactive or locked. Contact a Super Admin." }, { status: 403 });
     }
 
-    if (user.locked_until && new Date(user.locked_until).getTime() > Date.now()) {
+    if (Number(user.is_locked) === 1) {
       return NextResponse.json(
         { error: "Account temporarily locked due to repeated failed attempts. Please try again later." },
         { status: 423 }
@@ -59,11 +120,17 @@ export async function POST(request: NextRequest) {
     const valid = await verifyPassword(parsed.data.password, user.password_hash);
     if (!valid) {
       const nextFails = (user.failed_login_attempts || 0) + 1;
-      const lockUntil = nextFails >= 5 ? new Date(Date.now() + 15 * 60 * 1000) : null;
-      await execute(
-        "UPDATE admin_users SET failed_login_attempts = ?, locked_until = ? WHERE id = ?",
-        [nextFails, lockUntil, user.id]
-      );
+      if (nextFails >= 5) {
+        await execute(
+          "UPDATE admin_users SET failed_login_attempts = ?, locked_until = DATE_ADD(NOW(), INTERVAL 15 MINUTE) WHERE id = ?",
+          [nextFails, user.id]
+        );
+      } else {
+        await execute(
+          "UPDATE admin_users SET failed_login_attempts = ?, locked_until = NULL WHERE id = ?",
+          [nextFails, user.id]
+        );
+      }
       await logAuditEvent({
         action: "login_failed",
         module: "auth",
@@ -94,9 +161,16 @@ export async function POST(request: NextRequest) {
       user: { id: user.id, full_name: user.full_name, email: user.email },
     });
   } catch (err: any) {
+    console.error("[POST /api/auth/login] Authentication error:", err);
     return NextResponse.json(
-      { error: "Authentication service unavailable. Verify MySQL database connection.", detail: err?.code },
-      { status: 500 }
+      {
+        error: getDbErrorMessage(
+          err,
+          "Authentication service unavailable. Please verify your MySQL database connection."
+        ),
+        code: err?.code,
+      },
+      { status: 503 }
     );
   }
 }

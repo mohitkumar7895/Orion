@@ -1,9 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getDbErrorMessage, queryOne, withTransaction } from "@/lib/db/pool";
+import { getDbErrorMessage, queryOne, resetDbCircuit, withTransaction } from "@/lib/db/pool";
 import { checkRateLimit } from "@/lib/auth/session";
 import { brochureDownloadSchema } from "@/lib/validations/schemas";
 import { sendTemplateEmail } from "@/lib/services/email-service";
 import { generateReferenceCode, getClientIp } from "@/lib/utils";
+import { readJsonBody } from "@/lib/utils/request";
 
 export async function POST(request: NextRequest) {
   const ip = getClientIp(request.headers);
@@ -12,9 +13,14 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Rate limit exceeded. Try again shortly." }, { status: 429 });
   }
 
+  const bodyResult = await readJsonBody(request);
+  if (!bodyResult.ok) {
+    return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+  }
+
   try {
-    const body = await request.json();
-    const parsed = brochureDownloadSchema.safeParse(body);
+    resetDbCircuit();
+    const parsed = brochureDownloadSchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       return NextResponse.json(
         { error: parsed.error.issues[0]?.message || "Please fill out all required fields." },

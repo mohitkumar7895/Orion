@@ -1,20 +1,23 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { query, queryOne, withTransaction } from "@/lib/db/pool";
+import { getDbErrorMessage, query, queryOne, withTransaction } from "@/lib/db/pool";
 import { logAuditEvent, requireAdmin } from "@/lib/auth/session";
 import { leadUpdateSchema } from "@/lib/validations/schemas";
 import { getClientIp } from "@/lib/utils";
+import { parsePositiveId, readJsonBody } from "@/lib/utils/request";
 
 export async function GET(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     await requireAdmin("leads.manage");
     const { id } = await params;
+    const leadId = parsePositiveId(id);
+    if (!leadId) return NextResponse.json({ error: "Invalid lead ID." }, { status: 400 });
     const lead = await queryOne<any>(
       `SELECT e.*, p.title AS property_title, u.full_name AS assigned_name
        FROM enquiries e
        LEFT JOIN properties p ON p.id = e.property_id
        LEFT JOIN admin_users u ON u.id = e.assigned_to
        WHERE e.id = ? LIMIT 1`,
-      [Number(id)]
+      [leadId]
     );
     if (!lead) return NextResponse.json({ error: "Lead not found." }, { status: 404 });
 
@@ -38,7 +41,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
   } catch (err: any) {
     if (err.message === "UNAUTHORIZED") return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     if (err.message === "FORBIDDEN") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-    return NextResponse.json({ error: "Failed to load lead details." }, { status: 500 });
+    return NextResponse.json({ error: getDbErrorMessage(err, "Failed to load lead details.") }, { status: 500 });
   }
 }
 
@@ -46,8 +49,11 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   try {
     const admin = await requireAdmin("leads.manage");
     const { id } = await params;
-    const leadId = Number(id);
-    const body = await request.json();
+    const leadId = parsePositiveId(id);
+    if (!leadId) return NextResponse.json({ error: "Invalid lead ID." }, { status: 400 });
+    const bodyResult = await readJsonBody(request);
+    if (!bodyResult.ok) return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+    const body = bodyResult.data;
 
     const parsed = leadUpdateSchema.safeParse(body);
     if (!parsed.success) {

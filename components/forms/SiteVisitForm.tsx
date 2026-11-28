@@ -72,9 +72,9 @@ export function SiteVisitForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const json = await res.json();
+      const json = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setServerError(json.error || "Unable to submit your request. Please try again.");
+        setServerError(json.error || `Unable to submit your request (HTTP ${res.status}). Please try again.`);
         return;
       }
 

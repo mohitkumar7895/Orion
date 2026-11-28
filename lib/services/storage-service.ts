@@ -75,10 +75,18 @@ export async function saveUploadedFile(
   const publicPrefix = (process.env.UPLOAD_PUBLIC_PREFIX || "/uploads").replace(/\/$/, "");
 
   const targetDir = path.resolve(process.cwd(), uploadRootRel, safeCategory);
-  await fs.mkdir(targetDir, { recursive: true });
-
-  const fullPath = path.join(targetDir, uniqueName);
-  await fs.writeFile(fullPath, buffer);
+  try {
+    await fs.mkdir(targetDir, { recursive: true });
+    const fullPath = path.join(targetDir, uniqueName);
+    await fs.writeFile(fullPath, buffer);
+  } catch (err: any) {
+    if (err?.code === "EROFS" || err?.code === "EACCES" || err?.code === "EPERM") {
+      throw new Error(
+        "Server filesystem is read-only (serverless hosting). Use an external/S3 media URL or add static assets under public/images/."
+      );
+    }
+    throw err;
+  }
 
   if (replaceFilePath) {
     await deleteStoredFile(replaceFilePath).catch(() => {});

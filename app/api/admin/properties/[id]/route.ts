@@ -1,16 +1,19 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { revalidatePath } from "next/cache";
 import { invalidateContentCache } from "@/lib/cache/content-cache";
-import { execute, query, queryOne, withTransaction } from "@/lib/db/pool";
+import { execute, getDbErrorMessage, query, queryOne, withTransaction } from "@/lib/db/pool";
 import { logAuditEvent, requireAdmin } from "@/lib/auth/session";
 import { propertyMutationSchema } from "@/lib/validations/schemas";
 import { getClientIp, sanitizeRichHtml, slugify } from "@/lib/utils";
+import { parsePositiveId, readJsonBody } from "@/lib/utils/request";
 
 export async function GET(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   try {
     await requireAdmin("properties.manage");
     const { id } = await params;
-    const prop = await queryOne<any>("SELECT * FROM properties WHERE id = ? LIMIT 1", [Number(id)]);
+    const propertyId = parsePositiveId(id);
+    if (!propertyId) return NextResponse.json({ error: "Invalid property ID." }, { status: 400 });
+    const prop = await queryOne<any>("SELECT * FROM properties WHERE id = ? LIMIT 1", [propertyId]);
     if (!prop) return NextResponse.json({ error: "Property not found." }, { status: 404 });
 
     const [features, specifications, images] = await Promise.all([
@@ -22,7 +25,7 @@ export async function GET(_request: NextRequest, { params }: { params: Promise<{
   } catch (err: any) {
     if (err.message === "UNAUTHORIZED") return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     if (err.message === "FORBIDDEN") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-    return NextResponse.json({ error: "Failed to load property." }, { status: 500 });
+    return NextResponse.json({ error: getDbErrorMessage(err, "Failed to load property.") }, { status: 500 });
   }
 }
 
@@ -30,8 +33,11 @@ export async function PUT(request: NextRequest, { params }: { params: Promise<{ 
   try {
     const admin = await requireAdmin("properties.manage");
     const { id } = await params;
-    const propertyId = Number(id);
-    const body = await request.json();
+    const propertyId = parsePositiveId(id);
+    if (!propertyId) return NextResponse.json({ error: "Invalid property ID." }, { status: 400 });
+    const bodyResult = await readJsonBody(request);
+    if (!bodyResult.ok) return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+    const body = bodyResult.data;
     const parsed = propertyMutationSchema.safeParse({
       ...body,
       slug: body.slug ? slugify(body.slug) : slugify(body.title || ""),

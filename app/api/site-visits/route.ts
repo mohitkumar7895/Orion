@@ -1,9 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getDbErrorMessage, withTransaction } from "@/lib/db/pool";
+import { getDbErrorMessage, resetDbCircuit, withTransaction } from "@/lib/db/pool";
 import { checkRateLimit } from "@/lib/auth/session";
 import { siteVisitSchema } from "@/lib/validations/schemas";
 import { sendTemplateEmail } from "@/lib/services/email-service";
 import { generateReferenceCode, getClientIp } from "@/lib/utils";
+import { readJsonBody } from "@/lib/utils/request";
 
 export async function POST(request: NextRequest) {
   const ip = getClientIp(request.headers);
@@ -15,9 +16,14 @@ export async function POST(request: NextRequest) {
     );
   }
 
+  const bodyResult = await readJsonBody(request);
+  if (!bodyResult.ok) {
+    return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+  }
+
   try {
-    const body = await request.json();
-    const parsed = siteVisitSchema.safeParse(body);
+    resetDbCircuit();
+    const parsed = siteVisitSchema.safeParse(bodyResult.data);
     if (!parsed.success) {
       return NextResponse.json(
         {

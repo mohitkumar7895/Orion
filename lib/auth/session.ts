@@ -46,13 +46,14 @@ export async function createAdminSession(
 ): Promise<{ token: string; expiresAt: Date }> {
   const token = crypto.randomBytes(32).toString("hex");
   const tokenHash = hashSessionToken(token);
-  const ttlHours = Number(process.env.SESSION_TTL_HOURS || 24);
+  const parsedTtl = Number(process.env.SESSION_TTL_HOURS || 24);
+  const ttlHours = Number.isFinite(parsedTtl) && parsedTtl > 0 ? Math.floor(parsedTtl) : 24;
   const expiresAt = new Date(Date.now() + ttlHours * 3600 * 1000);
 
   await execute(
     `INSERT INTO admin_sessions (user_id, token_hash, ip_address, user_agent, expires_at)
-     VALUES (?, ?, ?, ?, ?)`,
-    [userId, tokenHash, ipAddress.slice(0, 45), userAgent.slice(0, 500), expiresAt]
+     VALUES (?, ?, ?, ?, DATE_ADD(NOW(), INTERVAL ? HOUR))`,
+    [userId, tokenHash, ipAddress.slice(0, 45), userAgent.slice(0, 500), ttlHours]
   );
 
   await execute(

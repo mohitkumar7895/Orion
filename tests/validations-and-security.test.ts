@@ -24,6 +24,8 @@ import {
   buildPropertyJsonLd,
 } from "@/lib/seo/metadata";
 import { ADMIN_RESOURCES } from "@/lib/services/admin-resource-registry";
+import { getDbErrorMessage } from "@/lib/db/pool";
+import { parsePositiveId } from "@/lib/utils/request";
 
 describe("Zod Validation Schemas", () => {
   it("validates a proper commercial enquiry", () => {
@@ -195,5 +197,17 @@ describe("Dynamic SEO & Admin Registry Integrity", () => {
     for (const k of requiredKeys) {
       expect(ADMIN_RESOURCES[k]).toBeDefined();
     }
+  });
+
+  it("validates positive integer route IDs and translates DB errors cleanly", () => {
+    expect(parsePositiveId("12")).toBe(12);
+    expect(parsePositiveId(5)).toBe(5);
+    expect(parsePositiveId("abc")).toBeNull();
+    expect(parsePositiveId("0")).toBeNull();
+    expect(parsePositiveId("-3")).toBeNull();
+
+    expect(getDbErrorMessage({ code: "ER_ACCESS_DENIED_ERROR" }, "Fallback")).toContain("DB_USER");
+    expect(getDbErrorMessage({ code: "ER_NO_SUCH_TABLE" }, "Fallback")).toContain("db:setup");
+    expect(getDbErrorMessage({ message: "DB_CIRCUIT_OPEN" }, "Fallback")).toContain("temporarily unavailable");
   });
 });

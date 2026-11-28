@@ -1,10 +1,11 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { revalidatePath } from "next/cache";
 import { invalidateContentCache } from "@/lib/cache/content-cache";
-import { execute } from "@/lib/db/pool";
+import { execute, getDbErrorMessage } from "@/lib/db/pool";
 import { hashPassword, logAuditEvent, requireAdmin } from "@/lib/auth/session";
 import { ADMIN_RESOURCES } from "@/lib/services/admin-resource-registry";
 import { getClientIp, sanitizeRichHtml, slugify } from "@/lib/utils";
+import { parsePositiveId, readJsonBody } from "@/lib/utils/request";
 
 export async function PUT(
   request: NextRequest,
@@ -14,10 +15,14 @@ export async function PUT(
   const config = ADMIN_RESOURCES[resource];
   if (!config) return NextResponse.json({ error: "Unknown resource." }, { status: 404 });
   if (config.readOnly) return NextResponse.json({ error: "Resource is read-only." }, { status: 405 });
+  const recordId = parsePositiveId(id);
+  if (!recordId) return NextResponse.json({ error: "Invalid record ID." }, { status: 400 });
 
   try {
     const admin = await requireAdmin(config.permission);
-    const body = await request.json();
+    const bodyResult = await readJsonBody(request);
+    if (!bodyResult.ok) return NextResponse.json({ error: "Invalid JSON request body." }, { status: 400 });
+    const body = bodyResult.data;
 
     const sets: string[] = [];
     const vals: unknown[] = [];
@@ -42,14 +47,14 @@ export async function PUT(
       return NextResponse.json({ error: "No editable fields provided." }, { status: 400 });
     }
 
-    vals.push(Number(id));
+    vals.push(recordId);
     await execute(`UPDATE \`${config.table}\` SET ${sets.join(", ")} WHERE id = ?`, vals);
 
     await logAuditEvent({
       user: admin,
       action: "update",
       module: resource,
-      entityId: id,
+      entityId: recordId,
       ipAddress: getClientIp(request.headers),
     });
 
@@ -59,7 +64,7 @@ export async function PUT(
   } catch (err: any) {
     if (err.message === "UNAUTHORIZED") return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     if (err.message === "FORBIDDEN") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-    return NextResponse.json({ error: err?.message || "Failed to update record." }, { status: 500 });
+    return NextResponse.json({ error: getDbErrorMessage(err, err?.message || "Failed to update record.") }, { status: 500 });
   }
 }
 
@@ -71,18 +76,20 @@ export async function DELETE(
   const config = ADMIN_RESOURCES[resource];
   if (!config) return NextResponse.json({ error: "Unknown resource." }, { status: 404 });
   if (config.readOnly) return NextResponse.json({ error: "Resource is read-only." }, { status: 405 });
+  const recordId = parsePositiveId(id);
+  if (!recordId) return NextResponse.json({ error: "Invalid record ID." }, { status: 400 });
 
   try {
     const admin = await requireAdmin(config.permission);
-    if (resource === "admin_users" && Number(id) === admin.id) {
+    if (resource === "admin_users" && recordId === admin.id) {
       return NextResponse.json({ error: "You cannot delete your own active admin account." }, { status: 400 });
     }
-    await execute(`DELETE FROM \`${config.table}\` WHERE id = ?`, [Number(id)]);
+    await execute(`DELETE FROM \`${config.table}\` WHERE id = ?`, [recordId]);
     await logAuditEvent({
       user: admin,
       action: "delete",
       module: resource,
-      entityId: id,
+      entityId: recordId,
       ipAddress: getClientIp(request.headers),
     });
 
