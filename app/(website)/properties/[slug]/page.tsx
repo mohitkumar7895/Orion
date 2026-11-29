@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowLeft, Building2, Check, Maximize2, ShieldCheck } from "lucide-react";
 import { PageHeroBanner } from "@/components/website/PageHeroBanner";
 import { SiteVisitForm } from "@/components/forms/SiteVisitForm";
+import { GatedDownloadButton } from "@/components/website/GatedDownloadButton";
 import { getPropertyBySlug } from "@/lib/repositories/content-repository";
 import { buildDynamicMetadata, buildPropertyJsonLd } from "@/lib/seo/metadata";
 import { sanitizeRichHtml } from "@/lib/utils";
@@ -80,7 +81,7 @@ export default async function PropertyDetailPage({
               <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
                 {[
                   { label: "Unit Sizes", value: property.unit_size_label || "Flexible Plates" },
-                  { label: "Pricing", value: property.starting_price_label || "Price on Request" },
+                  { label: "Pricing", value: "On Registration" },
                   { label: "Tower / Block", value: property.tower_block || "Orion One32 Campus" },
                   { label: "UP RERA", value: property.rera_number || "UPRERAPRJ960554" },
                 ].map((fact) => (
@@ -91,6 +92,21 @@ export default async function PropertyDetailPage({
                     <span className="mt-1.5 block text-sm font-semibold text-[#0F243E]">{fact.value}</span>
                   </div>
                 ))}
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <GatedDownloadButton
+                  label="Unlock Verified Price List"
+                  title={`Unlock Price List — ${property.title}`}
+                  subtitle="Register your contact details to receive verified unit pricing and availability."
+                  brochureId={2}
+                />
+                <GatedDownloadButton
+                  label="Unlock & Download Floor Plan PDF"
+                  title={`Download Floor Plan — ${property.title}`}
+                  subtitle="Register your details to unlock the official floor plan dossier (PDF)."
+                  brochureId={1}
+                />
               </div>
 
               {/* Description */}

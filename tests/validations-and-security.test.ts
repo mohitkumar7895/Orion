@@ -26,6 +26,10 @@ import {
 import { ADMIN_RESOURCES } from "@/lib/services/admin-resource-registry";
 import { getDbErrorMessage, resolveDbConfig } from "@/lib/db/pool";
 import { parsePositiveId } from "@/lib/utils/request";
+import {
+  DEFAULT_LEAD_NOTIFICATION_EMAIL,
+  isLegacyPlaceholderEmail,
+} from "@/lib/services/email-service";
 
 describe("Zod Validation Schemas", () => {
   it("validates a proper commercial enquiry", () => {
@@ -222,5 +226,14 @@ describe("Dynamic SEO & Admin Registry Integrity", () => {
       if (prevUsername !== undefined) process.env.DB_USERNAME = prevUsername;
       else delete process.env.DB_USERNAME;
     }
+  });
+
+  it("identifies legacy @orionone32.com placeholders and enforces growthrealtechnoida@gmail.com default", () => {
+    expect(DEFAULT_LEAD_NOTIFICATION_EMAIL).toBe("growthrealtechnoida@gmail.com");
+    expect(isLegacyPlaceholderEmail("concierge@orionone32.com")).toBe(true);
+    expect(isLegacyPlaceholderEmail("sales@orionone32.com")).toBe(true);
+    expect(isLegacyPlaceholderEmail("   ")).toBe(true);
+    expect(isLegacyPlaceholderEmail(null)).toBe(true);
+    expect(isLegacyPlaceholderEmail("growthrealtechnoida@gmail.com")).toBe(false);
   });
 });

@@ -136,6 +136,8 @@ export function LuxuryHero({ banners, reraNumber = "UPRERAPRJ960554" }: LuxuryHe
                   title: "Download Official Brochure",
                   subtitle: "Access Orion One32 floor plans, specifications, and verified pricing.",
                   category: "brochure_request",
+                  brochureId: 1,
+                  brochureTitle: "Orion One32 — Official Floor Plans & Project Dossier (PDF)",
                 })
               }
               variant="outline"

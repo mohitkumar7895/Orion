@@ -87,6 +87,28 @@ export async function getSiteConfig(): Promise<SiteConfigBundle> {
       for (const r of webRows) {
         if (r.setting_value !== null) settings[r.setting_key] = r.setting_value;
       }
+
+      if (!settings.email_public || /@orionone32\.com$/i.test(settings.email_public)) {
+        settings.email_public = "enquiry@orion132noida.in";
+      }
+      if (!settings.email_redirect || /@orionone32\.com$/i.test(settings.email_redirect)) {
+        settings.email_redirect = "growthrealtechnoida@gmail.com";
+      }
+      if (!settings.phone_display || settings.phone_display.includes("00000")) {
+        settings.phone_display = "+91 82875 69844";
+      }
+      if (!settings.phone_tel || settings.phone_tel.includes("00000")) {
+        settings.phone_tel = "+918287569844";
+      }
+      if (!settings.whatsapp_number || settings.whatsapp_number.includes("00000")) {
+        settings.whatsapp_number = "918287569844";
+      }
+      if (!settings.logo_light_url || settings.logo_light_url.endsWith("orion-logo-light.svg")) {
+        settings.logo_light_url = "/images/logo/orion-logo.png";
+      }
+      if (!settings.logo_dark_url || settings.logo_dark_url.endsWith("orion-logo-dark.svg")) {
+        settings.logo_dark_url = "/images/logo/orion-logo.png";
+      }
       const theme: Record<string, string> = { ...FALLBACK_SITE_CONFIG.theme };
       for (const r of themeRows) theme[r.setting_key] = r.setting_value;
 

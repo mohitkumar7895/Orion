@@ -8,6 +8,7 @@ import {
   CheckCircle2,
   Download,
   FileText,
+  Lock,
   MapPin,
   ShieldCheck,
 } from "lucide-react";
@@ -22,6 +23,7 @@ import { GalleryLightbox } from "@/components/website/GalleryLightbox";
 import { FaqAccordion } from "@/components/website/FaqAccordion";
 import { SiteVisitForm } from "@/components/forms/SiteVisitForm";
 import { DynamicIcon } from "@/components/shared/DynamicIcon";
+import { RegistrationPriceGate } from "@/components/website/RegistrationPriceGate";
 import { useEnquiryModal } from "@/lib/context/enquiry-context";
 import type {
   Amenity,
@@ -465,7 +467,8 @@ export function SectionRenderer({
                             type="button"
                             onClick={() =>
                               openEnquiry({
-                                title: `Download: ${doc.title}`,
+                                title: `Unlock & Download: ${doc.title}`,
+                                subtitle: "Please register your contact details to unlock and download this official document.",
                                 category: "brochure_request",
                                 brochureId: doc.id,
                                 brochureTitle: doc.title,
@@ -473,7 +476,7 @@ export function SectionRenderer({
                             }
                             className="mt-5 flex w-full items-center justify-center gap-2 bg-[#0F243E] py-2.5 text-[11px] font-semibold uppercase tracking-wider text-white cursor-pointer"
                           >
-                            <Download className="h-3.5 w-3.5" /> Download
+                            <Lock className="h-3.5 w-3.5 text-[#B88E4A]" /> Unlock & Download
                           </button>
                         </div>
                       ))}
@@ -504,16 +507,26 @@ export function SectionRenderer({
                       {section.title || "Investment Opportunities"}
                     </AnimatedHeading>
                     {data.paymentPlans[0] && (
-                      <div className="mt-6 max-w-2xl border border-slate-200 bg-white p-6">
-                        <h3 className="font-editorial text-2xl text-[#0F243E]">{data.paymentPlans[0].title}</h3>
-                        <ul className="mt-4 divide-y divide-slate-100 text-sm">
-                          {safeJsonParse<{ stage: string; percentage: string }[]>(data.paymentPlans[0].milestones_json, []).map((m) => (
-                            <li key={m.stage} className="flex justify-between py-2">
-                              <span className="text-slate-700">{m.stage}</span>
-                              <span className="font-semibold text-[#0F243E]">{m.percentage}</span>
-                            </li>
-                          ))}
-                        </ul>
+                      <div className="mt-6 max-w-2xl">
+                        <RegistrationPriceGate
+                          title="Unlock Verified Price & Payment Schedule"
+                          subtitle="Register your contact details to view construction-linked payment milestones and verified pricing."
+                          ctaLabel="Register to View Price & Payment Plan"
+                          brochureId={3}
+                          brochureTitle="Detailed Payment Plans Schedule"
+                        >
+                          <div className="border border-slate-200 bg-white p-6">
+                            <h3 className="font-editorial text-2xl text-[#0F243E]">{data.paymentPlans[0].title}</h3>
+                            <ul className="mt-4 divide-y divide-slate-100 text-sm">
+                              {safeJsonParse<{ stage: string; percentage: string }[]>(data.paymentPlans[0].milestones_json, []).map((m) => (
+                                <li key={m.stage} className="flex justify-between py-2">
+                                  <span className="text-slate-700">{m.stage}</span>
+                                  <span className="font-semibold text-[#0F243E]">{m.percentage}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+                        </RegistrationPriceGate>
                       </div>
                     )}
                     <div className="mt-6">

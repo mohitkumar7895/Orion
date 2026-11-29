@@ -53,6 +53,8 @@ export function FloatingContactBar({ settings }: { settings: Record<string, stri
                 title: "Download Official Brochure",
                 subtitle: "Access floor plans, specifications, and payment schedule.",
                 category: "brochure_request",
+                brochureId: 1,
+                brochureTitle: "Orion One32 — Official Floor Plans & Project Dossier (PDF)",
               })
             }
             className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-[#0F243E] shadow-lg transition hover:scale-105 hover:bg-[#0F243E] hover:text-white cursor-pointer"

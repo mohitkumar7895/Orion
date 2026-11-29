@@ -11,18 +11,28 @@ interface SendTemplateEmailParams {
   fallbackText?: string;
 }
 
+export const DEFAULT_LEAD_NOTIFICATION_EMAIL = "growthrealtechnoida@gmail.com";
+
+export function isLegacyPlaceholderEmail(email: string | null | undefined): boolean {
+  if (!email) return true;
+  const trimmed = email.trim().toLowerCase();
+  return !trimmed || trimmed.endsWith("@orionone32.com");
+}
+
 export async function resolveLeadNotificationEmail(): Promise<string> {
-  const envEmail = process.env.ADMIN_NOTIFICATION_EMAIL?.trim();
-  if (envEmail) return envEmail;
   try {
     const row = await queryOne<{ setting_value: string | null }>(
       "SELECT setting_value FROM website_settings WHERE setting_key = 'email_redirect' LIMIT 1"
     );
-    if (row?.setting_value?.trim()) return row.setting_value.trim();
+    if (!isLegacyPlaceholderEmail(row?.setting_value)) {
+      return row!.setting_value!.trim();
+    }
   } catch {
-    // Fall back to default target email
+    // Fall back to env or default target email
   }
-  return "growthrealtechnoida@gmail.com";
+  const envEmail = process.env.ADMIN_NOTIFICATION_EMAIL?.trim();
+  if (!isLegacyPlaceholderEmail(envEmail)) return envEmail!;
+  return DEFAULT_LEAD_NOTIFICATION_EMAIL;
 }
 
 function interpolate(template: string, variables: Record<string, string>): string {
