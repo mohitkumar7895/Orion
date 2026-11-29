@@ -8,6 +8,10 @@ export const metadata: Metadata = {
   },
   description:
     "Discover Grade-A IT/ITeS office spaces, European high-street retail, and luxury serviced studio suites at Orion One32, Sector 132, Noida Expressway (UPRERAPRJ960554).",
+  icons: {
+    icon: "/images/logo/orion-icon.jpg",
+    apple: "/images/logo/orion-icon.jpg",
+  },
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
 };
 

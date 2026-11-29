@@ -10,6 +10,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  if (slug.includes(".")) return { title: "Page Not Found" };
   const page = await getPageBySlug(slug);
   if (!page) return { title: "Page Not Found" };
   return buildDynamicMetadata({
@@ -28,6 +29,7 @@ export default async function DynamicCustomCmsPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  if (slug.includes(".")) notFound();
   const page = await getPageBySlug(slug);
   if (!page) notFound();
 
