@@ -68,11 +68,11 @@ export default async function PropertyDetailPage({
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             {/* Main Details */}
             <div className="space-y-10 lg:col-span-8">
-              <div className="overflow-hidden border border-slate-200 bg-white">
+              <div className="overflow-hidden border border-slate-200 bg-[#F8F6F2]">
                 <img
                   src={property.featured_image_url || "/photo%20orion/photo/about-freeport-office.jpg"}
                   alt={property.title}
-                  className="aspect-[16/10] w-full object-cover"
+                  className="h-auto w-full object-contain"
                 />
               </div>
 
@@ -161,7 +161,7 @@ export default async function PropertyDetailPage({
                   <h2 className="font-editorial text-3xl font-medium text-[#0F243E]">
                     Typical Floor Plan
                   </h2>
-                  <div className="mt-5 border border-slate-200 bg-[#0F243E] p-4">
+                  <div className="mt-5 border border-slate-200 bg-[#F4F1EA] p-4">
                     <img
                       src={property.floor_plan_url}
                       alt={`${property.title} Floor Plan`}

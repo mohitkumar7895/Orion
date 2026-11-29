@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getDbErrorMessage, resetDbCircuit, withTransaction } from "@/lib/db/pool";
 import { checkRateLimit } from "@/lib/auth/session";
 import { siteVisitSchema } from "@/lib/validations/schemas";
-import { sendTemplateEmail } from "@/lib/services/email-service";
+import { resolveLeadNotificationEmail, sendTemplateEmail } from "@/lib/services/email-service";
 import { generateReferenceCode, getClientIp } from "@/lib/utils";
 import { readJsonBody } from "@/lib/utils/request";
 
@@ -93,14 +93,14 @@ export async function POST(request: NextRequest) {
       message: data.message || "—",
     };
 
-    if (process.env.ADMIN_NOTIFICATION_EMAIL) {
-      await sendTemplateEmail({
-        templateKey: "admin_lead_notification",
-        to: process.env.ADMIN_NOTIFICATION_EMAIL,
-        variables: vars,
-        enquiryId,
-      });
-    }
+    const adminEmail = await resolveLeadNotificationEmail();
+    await sendTemplateEmail({
+      templateKey: "admin_lead_notification",
+      to: adminEmail,
+      variables: vars,
+      enquiryId,
+      replyTo: data.email || undefined,
+    });
 
     if (data.email) {
       await sendTemplateEmail({

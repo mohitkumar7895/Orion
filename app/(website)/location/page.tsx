@@ -37,17 +37,26 @@ export default async function LocationPage() {
 
       <section className="bg-white py-16 text-[#16202C] sm:py-20">
         <div className="mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-          <div className="overflow-hidden border border-slate-200 bg-slate-100">
-            <iframe
-              title="Orion One32 Sector 132 Noida Interactive Google Map"
-              src={
-                config.settings.map_embed_url ||
-                "https://www.google.com/maps?q=Orion+One32+Sector+132+Noida&output=embed"
-              }
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-[420px] w-full border-0"
-            />
+          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
+            <div className="flex items-center justify-center overflow-hidden border border-slate-200 bg-white p-3 shadow-sm">
+              <img
+                src="/images/location/location-map.jpg"
+                alt="Orion One32 Sector 132 Noida Official Location & Proximity Map"
+                className="h-auto w-full bg-[#F8F6F2] object-contain"
+              />
+            </div>
+            <div className="min-h-[380px] overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
+              <iframe
+                title="Orion One32 Sector 132 Noida Interactive Google Map"
+                src={
+                  config.settings.map_embed_url ||
+                  "https://www.google.com/maps?q=Orion+One32+Sector+132+Noida&output=embed"
+                }
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-full min-h-[380px] w-full border-0"
+              />
+            </div>
           </div>
 
           <div className="mt-14">

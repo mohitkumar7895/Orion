@@ -7,8 +7,8 @@ import { useEnquiryModal } from "@/lib/context/enquiry-context";
 
 export function FloatingContactBar({ settings }: { settings: Record<string, string> }) {
   const { openEnquiry } = useEnquiryModal();
-  const whatsapp = (settings.whatsapp_number || "910000000000").replace(/\D/g, "");
-  const phoneTel = settings.phone_tel || "+910000000000";
+  const whatsapp = (settings.whatsapp_number || "918287569844").replace(/\D/g, "");
+  const phoneTel = settings.phone_tel || "+918287569844";
 
   return (
     <>

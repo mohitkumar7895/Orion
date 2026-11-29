@@ -2,6 +2,7 @@ import React from "react";
 import { CheckCircle2 } from "lucide-react";
 import { PageHeroBanner } from "@/components/website/PageHeroBanner";
 import { LuxuryButton } from "@/components/ui/LuxuryButton";
+import { GatedDownloadButton } from "@/components/website/GatedDownloadButton";
 import { getMasterPlans, getPageBySlug } from "@/lib/repositories/content-repository";
 import { buildDynamicMetadata } from "@/lib/seo/metadata";
 import { safeJsonParse } from "@/lib/utils";
@@ -30,7 +31,7 @@ export default async function MasterPlanPage() {
         eyebrow="SPATIAL ARCHITECTURE"
         title={cmsPage?.hero_title || plan?.title || "Campus Master Plan"}
         subtitle={cmsPage?.hero_subtitle || plan?.subtitle || "Plot No. A-9, Sector 132, Noida Expressway"}
-        imageUrl={cmsPage?.hero_image_url || "/images/amenities/central-courtyard.jpg"}
+        imageUrl={cmsPage?.hero_image_url || "/images/gallery/highlights2.jpg"}
         breadcrumbs={[{ label: cmsPage?.title || "Master Plan" }]}
       />
 
@@ -38,11 +39,11 @@ export default async function MasterPlanPage() {
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-8">
-              <div className="overflow-hidden border border-[#9B7954]/30 bg-[#0A1525]">
-                <iframe
-                  title="Orion One32 Official Master & Floor Plans PDF"
-                  src="/photo%20orion/photo/orion-floor.pdf#toolbar=1&navpanes=0&view=FitH"
-                  className="h-[580px] w-full border-0"
+              <div className="overflow-hidden border border-[#9B7954]/30 bg-white p-3 shadow-sm">
+                <img
+                  src={plan?.image_url || "/images/floor-plans/site-layout-plan.jpg"}
+                  alt={plan?.title || "Orion One32 Official Site Layout Plan"}
+                  className="w-full object-contain"
                 />
               </div>
             </div>
@@ -76,9 +77,12 @@ export default async function MasterPlanPage() {
                   <LuxuryButton href="/floor-plans" variant="dark" className="w-full">
                     Explore Floor Plans
                   </LuxuryButton>
-                  <LuxuryButton href="/download-brochure" variant="gold" className="w-full">
-                    Download Master Plan PDF
-                  </LuxuryButton>
+                  <GatedDownloadButton
+                    label="Unlock & Download Master Plan PDF"
+                    title="Unlock Master Site Plan & Dossier (PDF)"
+                    subtitle="Register your contact details to download the official Orion One32 Master Plan PDF."
+                    brochureId={1}
+                  />
                 </div>
               </div>
             </div>

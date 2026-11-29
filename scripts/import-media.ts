@@ -51,6 +51,7 @@ async function main() {
   loadEnv();
   const publicDir = path.join(process.cwd(), "public");
   const roots = [
+    path.join(publicDir, "New folder"),
     path.join(publicDir, "photo orion"),
     path.join(publicDir, "images"),
     path.join(publicDir, "videos"),

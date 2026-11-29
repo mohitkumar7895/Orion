@@ -102,19 +102,12 @@ export function GalleryLightbox({
               aria-label={`View ${item.title} in fullscreen lightbox`}
               className="block w-full text-left cursor-pointer"
             >
-              <div className="relative overflow-hidden">
+              <div className="relative overflow-hidden bg-[#F8F6F2]">
                 <img
                   src={item.image_url}
                   alt={item.alt_text || item.title}
                   loading="lazy"
-                  className={cn(
-                    "w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105",
-                    item.aspect_ratio === "portrait"
-                      ? "aspect-[3/4]"
-                      : item.aspect_ratio === "wide"
-                        ? "aspect-[16/9]"
-                        : "aspect-[4/3]"
-                  )}
+                  className="block h-auto w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 />
                 <div className="absolute inset-0 flex items-center justify-center bg-[#0F243E]/0 transition-colors duration-300 group-hover:bg-[#0F243E]/40">
                   <span className="flex h-12 w-12 items-center justify-center border border-white/70 bg-[#0F243E]/85 text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">

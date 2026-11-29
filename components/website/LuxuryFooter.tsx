@@ -12,14 +12,18 @@ export function LuxuryFooter({ config }: { config: SiteConfigBundle }) {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-block">
+            <Link href="/" className="inline-block rounded-sm bg-white/95 px-3 py-1.5 shadow-sm">
               <img
-                src={settings.logo_light_url || "/images/logo/orion-logo-light.svg"}
+                src={
+                  settings.logo_light_url && !settings.logo_light_url.endsWith(".svg")
+                    ? settings.logo_light_url
+                    : "/images/logo/orion-logo.png"
+                }
                 alt={settings.site_name || "Orion One32"}
-                width={185}
-                height={44}
+                width={175}
+                height={46}
                 loading="lazy"
-                className="h-10 w-auto"
+                className="h-9 w-auto object-contain"
               />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">
@@ -91,14 +95,17 @@ export function LuxuryFooter({ config }: { config: SiteConfigBundle }) {
               </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="h-4 w-4 shrink-0 text-[#D4B275]" aria-hidden="true" />
-                <a href={`tel:${settings.phone_tel || "+910000000000"}`} className="hover:text-[#D4B275]">
-                  {settings.phone_display}
+                <a href={`tel:${settings.phone_tel || "+918287569844"}`} className="hover:text-[#D4B275]">
+                  {settings.phone_display || "+91 82875 69844"}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-[#D4B275]" aria-hidden="true" />
-                <a href={`mailto:${settings.email_public}`} className="hover:text-[#D4B275]">
-                  {settings.email_public}
+                <a
+                  href={`mailto:${settings.email_redirect || "growthrealtechnoida@gmail.com"}`}
+                  className="hover:text-[#D4B275]"
+                >
+                  {settings.email_public || "enquiry@orion132noida.in"}
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

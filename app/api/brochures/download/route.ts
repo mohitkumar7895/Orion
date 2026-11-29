@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getDbErrorMessage, queryOne, resetDbCircuit, withTransaction } from "@/lib/db/pool";
 import { checkRateLimit } from "@/lib/auth/session";
 import { brochureDownloadSchema } from "@/lib/validations/schemas";
-import { sendTemplateEmail } from "@/lib/services/email-service";
+import { resolveLeadNotificationEmail, sendTemplateEmail } from "@/lib/services/email-service";
 import { generateReferenceCode, getClientIp } from "@/lib/utils";
 import { readJsonBody } from "@/lib/utils/request";
 
@@ -73,6 +73,24 @@ export async function POST(request: NextRequest) {
       );
 
       return eId;
+    });
+
+    const adminEmail = await resolveLeadNotificationEmail();
+    await sendTemplateEmail({
+      templateKey: "admin_lead_notification",
+      to: adminEmail,
+      variables: {
+        reference_code: referenceCode,
+        category: "brochure_request",
+        full_name: data.full_name,
+        phone: data.phone,
+        email: data.email || "Not provided",
+        interest: brochure.title,
+        budget: "Not specified",
+        message: `Requested document download: ${brochure.title}`,
+      },
+      enquiryId,
+      replyTo: data.email || undefined,
     });
 
     if (data.email) {

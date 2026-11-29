@@ -43,7 +43,7 @@ export async function buildDynamicMetadata(params: {
   const title = seo?.meta_title || seo?.page_title || params.fallbackTitle || config.settings.default_meta_title;
   const description = seo?.meta_description || params.fallbackDescription || config.settings.default_meta_description;
   const canonical = seo?.canonical_url || `${SITE_URL}${params.path || ""}`;
-  const ogImage = seo?.og_image_url || params.fallbackImage || "/images/hero/hero-main.svg";
+  const ogImage = seo?.og_image_url || params.fallbackImage || "/images/gallery/highlights8.jpg";
   const absoluteOgImage = ogImage.startsWith("http") ? ogImage : `${SITE_URL}${ogImage}`;
 
   return {
@@ -82,7 +82,7 @@ export function buildOrganizationJsonLd(settings: Record<string, string>) {
     name: settings.site_name || "Orion One32",
     description: settings.default_meta_description,
     url: SITE_URL,
-    logo: `${SITE_URL}${settings.logo_light_url || "/images/logo/orion-logo-light.svg"}`,
+    logo: `${SITE_URL}${settings.logo_light_url || "/images/logo/orion-logo.png"}`,
     address: {
       "@type": "PostalAddress",
       streetAddress: settings.project_address || "Plot No. A-9, Sector 132, Noida Expressway",

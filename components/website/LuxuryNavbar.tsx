@@ -54,13 +54,20 @@ export function LuxuryNavbar({
       )}
     >
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-        <Link href="/" prefetch={true} className="flex shrink-0 items-center gap-3">
+        <Link
+          href="/"
+          prefetch={true}
+          className={cn(
+            "flex shrink-0 items-center transition-all duration-300",
+            !solid && "rounded-sm bg-white/95 px-2.5 py-1 shadow-sm"
+          )}
+        >
           <img
-            src={solid ? "/images/logo/orion-logo-dark.svg" : logoUrl || "/images/logo/orion-logo-light.svg"}
+            src={logoUrl && !logoUrl.endsWith(".svg") ? logoUrl : "/images/logo/orion-logo.png"}
             alt={siteName}
-            width={175}
-            height={42}
-            className="h-9 w-auto sm:h-10"
+            width={165}
+            height={44}
+            className="h-8 w-auto object-contain sm:h-9"
           />
         </Link>
 

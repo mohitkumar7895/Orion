@@ -6,8 +6,23 @@ interface SendTemplateEmailParams {
   to: string;
   variables: Record<string, string>;
   enquiryId?: number | null;
+  replyTo?: string;
   fallbackSubject?: string;
   fallbackText?: string;
+}
+
+export async function resolveLeadNotificationEmail(): Promise<string> {
+  const envEmail = process.env.ADMIN_NOTIFICATION_EMAIL?.trim();
+  if (envEmail) return envEmail;
+  try {
+    const row = await queryOne<{ setting_value: string | null }>(
+      "SELECT setting_value FROM website_settings WHERE setting_key = 'email_redirect' LIMIT 1"
+    );
+    if (row?.setting_value?.trim()) return row.setting_value.trim();
+  } catch {
+    // Fall back to default target email
+  }
+  return "growthrealtechnoida@gmail.com";
 }
 
 function interpolate(template: string, variables: Record<string, string>): string {
@@ -86,6 +101,7 @@ export async function sendTemplateEmail(
     const info = await transporter.sendMail({
       from: `"${fromName}" <${fromEmail}>`,
       to: params.to,
+      replyTo: params.replyTo || undefined,
       subject,
       text: bodyText,
       html: bodyHtml,

@@ -56,8 +56,8 @@ export default async function AboutPage() {
               <ImageReveal
                 src="/photo%20orion/photo/images%20(3).jpg"
                 alt="Orion One32 India's First Freeport Retail European Promenade"
-                aspectClass="aspect-[4/5]"
-                parallax
+                aspectClass=""
+                fit="contain"
               />
             </div>
             <div className="lg:col-span-6 space-y-6">

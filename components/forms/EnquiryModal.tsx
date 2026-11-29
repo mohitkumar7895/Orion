@@ -13,7 +13,7 @@ import type { z } from "zod";
 type FormValues = z.infer<typeof enquirySchema>;
 
 export function EnquiryModal() {
-  const { isOpen, options, closeEnquiry } = useEnquiryModal();
+  const { isOpen, options, closeEnquiry, markRegistered } = useEnquiryModal();
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
   const [successRef, setSuccessRef] = useState<string | null>(null);
@@ -79,6 +79,7 @@ export function EnquiryModal() {
         return;
       }
 
+      markRegistered();
       setSuccessRef(json.referenceCode || "ORION-CONFIRMED");
       if (json.downloadUrl) {
         setDownloadUrl(json.downloadUrl);

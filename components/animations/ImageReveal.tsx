@@ -12,6 +12,7 @@ interface ImageRevealProps {
   alt: string;
   className?: string;
   aspectClass?: string;
+  fit?: "cover" | "contain";
   priority?: boolean;
   parallax?: boolean;
 }
@@ -20,7 +21,8 @@ export function ImageReveal({
   src,
   alt,
   className,
-  aspectClass = "aspect-[4/3]",
+  aspectClass = "",
+  fit = "contain",
   priority = false,
   parallax = false,
 }: ImageRevealProps) {
@@ -78,7 +80,7 @@ export function ImageReveal({
     >
       <img
         ref={imgRef}
-        src={src || "/images/placeholders/default-luxury.svg"}
+        src={src || "/images/gallery/highlights8.jpg"}
         alt={alt}
         loading={priority ? undefined : "lazy"}
         fetchPriority={priority ? "high" : undefined}
@@ -87,10 +89,13 @@ export function ImageReveal({
           const target = e.currentTarget;
           if (!target.dataset.fallback) {
             target.dataset.fallback = "1";
-            target.src = "/images/placeholders/default-luxury.svg";
+            target.src = "/images/gallery/highlights8.jpg";
           }
         }}
-        className="h-full w-full object-cover transition-transform duration-700 ease-out"
+        className={cn(
+          "w-full transition-transform duration-700 ease-out",
+          fit === "contain" ? "h-auto object-contain" : "h-full object-cover"
+        )}
       />
     </div>
   );

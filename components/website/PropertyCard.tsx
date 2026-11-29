@@ -21,12 +21,12 @@ export function PropertyCard({ property }: { property: Property; theme?: "dark" 
 
   return (
     <article className="group flex h-full flex-col overflow-hidden border border-slate-200 bg-white text-[#16202C] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-[#B88E4A]/70 hover:shadow-lg">
-      <div className="relative aspect-[16/10] overflow-hidden bg-slate-100">
+      <div className="relative aspect-[16/10] overflow-hidden bg-[#F8F6F2]">
         <img
           src={property.featured_image_url || "/photo%20orion/photo/about-freeport-office.jpg"}
           alt={property.title}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
         />
         <div className="absolute left-3.5 top-3.5">
           {property.category_name && (
@@ -72,9 +72,21 @@ export function PropertyCard({ property }: { property: Property; theme?: "dark" 
             <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-[#8E6A34]">
               Pricing
             </span>
-            <span className="mt-1 block font-semibold text-[#0F243E]">
+            <button
+              type="button"
+              onClick={() =>
+                openEnquiry({
+                  title: `Unlock Price List: ${property.title}`,
+                  subtitle: "Register to receive the official developer price sheet and payment schedule.",
+                  category: "property_enquiry",
+                  propertyId: property.id,
+                  propertyTitle: property.title,
+                })
+              }
+              className="mt-1 block text-left font-semibold text-[#0F243E] underline decoration-[#B88E4A]/60 underline-offset-4 hover:text-[#B88E4A] cursor-pointer"
+            >
               {property.starting_price_label || "Price on Request"}
-            </span>
+            </button>
           </div>
         </div>
 

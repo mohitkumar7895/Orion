@@ -48,14 +48,17 @@ export default async function ContactPage() {
                   </li>
                   <li className="flex items-center gap-3">
                     <Phone className="h-5 w-5 shrink-0 text-[#B88E4A]" />
-                    <a href={`tel:${settings.phone_tel}`} className="hover:text-[#0F243E]">
-                      {settings.phone_display}
+                    <a href={`tel:${settings.phone_tel || "+918287569844"}`} className="hover:text-[#0F243E]">
+                      {settings.phone_display || "+91 82875 69844"}
                     </a>
                   </li>
                   <li className="flex items-center gap-3">
                     <Mail className="h-5 w-5 shrink-0 text-[#B88E4A]" />
-                    <a href={`mailto:${settings.email_public}`} className="hover:text-[#0F243E]">
-                      {settings.email_public}
+                    <a
+                      href={`mailto:${settings.email_redirect || "growthrealtechnoida@gmail.com"}`}
+                      className="hover:text-[#0F243E]"
+                    >
+                      {settings.email_public || "enquiry@orion132noida.in"}
                     </a>
                   </li>
                   <li className="flex items-center gap-3">
@@ -67,6 +70,17 @@ export default async function ContactPage() {
                     <span>UP RERA: {settings.rera_number || "UPRERAPRJ960554"}</span>
                   </li>
                 </ul>
+              </div>
+
+              <div className="overflow-hidden border border-slate-200 bg-white p-2 shadow-sm">
+                <p className="px-2 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8E6A34]">
+                  Official Location &amp; Proximity Map
+                </p>
+                <img
+                  src="/images/location/location-map.jpg"
+                  alt="Orion One32 Sector 132 Noida Official Location Map"
+                  className="h-auto w-full bg-[#F8F6F2] object-contain"
+                />
               </div>
 
               <div className="overflow-hidden border border-slate-200 bg-white">

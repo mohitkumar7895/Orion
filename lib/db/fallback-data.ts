@@ -23,8 +23,8 @@ export const FALLBACK_SITE_CONFIG: SiteConfigBundle = {
   settings: {
     site_name: "Orion One32",
     site_tagline: "Sector 132, Noida Expressway · Luxury Commercial Landmark",
-    logo_light_url: "/images/logo/orion-logo-light.svg",
-    logo_dark_url: "/images/logo/orion-logo-dark.svg",
+    logo_light_url: "/images/logo/orion-logo.png",
+    logo_dark_url: "/images/logo/orion-logo.png",
     developer_name: "Wellgrow Infotech (Verify Official Promoter Details via Admin)",
     marketing_identity: "Authorized Commercial Information Portal — Configure Identity in Admin Settings",
     rera_number: "UPRERAPRJ960554",
@@ -34,10 +34,11 @@ export const FALLBACK_SITE_CONFIG: SiteConfigBundle = {
     copyright_text: "© 2026 Orion One32, Sector 132, Noida. All Rights Reserved.",
     project_address:
       "Plot No. A-9, Sector 132, Noida-Greater Noida Expressway, Gautam Budh Nagar, Uttar Pradesh – 201304",
-    phone_display: "+91 00000 00000 (Configure in Admin)",
-    phone_tel: "+910000000000",
-    whatsapp_number: "910000000000",
-    email_public: "concierge@orionone32.com",
+    phone_display: "+91 82875 69844",
+    phone_tel: "+918287569844",
+    whatsapp_number: "918287569844",
+    email_public: "enquiry@orion132noida.in",
+    email_redirect: "growthrealtechnoida@gmail.com",
     office_hours: "Monday – Sunday: 10:00 AM – 7:30 PM IST",
     map_latitude: "28.5131",
     map_longitude: "77.3794",
@@ -135,10 +136,10 @@ export const FALLBACK_HERO_BANNERS: HeroBanner[] = [
       "Discover a new dimension of Grade-A IT/ITeS office spaces, India's First Freeport European high-street retail, and luxury serviced suites along the Noida-Greater Noida Expressway.",
     location_label: "Plot No. A-9, Sector 132, Noida Expressway",
     media_type: "image",
-    media_url: "/photo%20orion/photo/about-freeport-office.jpg",
+    media_url: "/images/gallery/highlights8.jpg",
     mobile_media_url: null,
     poster_url: null,
-    alt_text: "Orion One32 Sector 132 Noida curved glass corporate towers and European high-street exterior",
+    alt_text: "Orion One32 Sector 132 Noida iconic entrance arch, curved glass corporate tower and European high-street exterior",
     primary_cta_label: "Explore Spaces",
     primary_cta_url: "#spaces",
     secondary_cta_label: "Download Brochure",
@@ -158,10 +159,10 @@ export const FALLBACK_HERO_BANNERS: HeroBanner[] = [
       "Anchored by a 12,000 sq. m. landscaped central courtyard, mirror reflection pools, and LEED Gold-rated workspace towers crafted for 24x7 global enterprise.",
     location_label: "Central Business District · Noida Expressway",
     media_type: "image",
-    media_url: "/images/amenities/central-courtyard.jpg",
+    media_url: "/images/gallery/highlights2.jpg",
     mobile_media_url: null,
     poster_url: null,
-    alt_text: "Orion One32 illuminated landscaped central courtyard and mirror reflection pools at twilight",
+    alt_text: "Orion One32 illuminated European courtyard promenade and central water pools at twilight",
     primary_cta_label: "View Master Plan",
     primary_cta_url: "/master-plan",
     secondary_cta_label: "Download Brochure",
@@ -304,18 +305,18 @@ export const FALLBACK_PROPERTIES: Property[] = [
 ];
 
 export const FALLBACK_AMENITIES: Amenity[] = [
-  { id: 1, title: "Grand 12,000 Sq. M. Central Courtyard", category: "Landscape & Architecture", description: "Expansive open-air European promenade framed by lush gardens and plazas.", icon_name: "Trees", image_url: "/images/amenities/central-courtyard.svg", is_featured: 1, is_active: 1, sort_order: 1 },
-  { id: 2, title: "Lakeside Reflection Pools & Water Features", category: "Landscape & Architecture", description: "Tranquil landscaped water bodies enhancing waterfront retail & dining.", icon_name: "Waves", image_url: "/images/amenities/central-courtyard.svg", is_featured: 1, is_active: 1, sort_order: 2 },
-  { id: 3, title: "Double-Height Corporate Arrival Lobbies", category: "Business Infrastructure", description: "Monumental air-conditioned reception lobbies with dedicated drop-off zones.", icon_name: "Building2", image_url: "/images/interior/double-height-lobby.svg", is_featured: 1, is_active: 1, sort_order: 3 },
-  { id: 4, title: "Integrated Building Management (IBMS)", category: "Business Infrastructure", description: "Intelligent automation for HVAC optimization, energy metering, and safety.", icon_name: "Cpu", image_url: "/images/office/grade-a-office.svg", is_featured: 1, is_active: 1, sort_order: 4 },
-  { id: 5, title: "Multi-Level Smart Basement Parking", category: "Smart Mobility", description: "Generous multi-level parking engineered for corporate and retail peak volumes.", icon_name: "Car", image_url: "/images/exterior/facade-elevation.svg", is_featured: 1, is_active: 1, sort_order: 5 },
-  { id: 6, title: "High-Speed Destination Elevators", category: "Smart Mobility", description: "Low-wait high-speed passenger and dedicated service elevators.", icon_name: "ArrowUpDown", image_url: "/images/interior/double-height-lobby.svg", is_featured: 1, is_active: 1, sort_order: 6 },
-  { id: 7, title: "Multi-Cuisine Food Court & Fine Dining", category: "Retail & Dining", description: "Waterfront cafes, executive dining, and specialty culinary pavilions.", icon_name: "UtensilsCrossed", image_url: "/images/retail/food-court-dining.svg", is_featured: 1, is_active: 1, sort_order: 7 },
-  { id: 8, title: "24x7 Multi-Tier Security & CCTV", category: "Safety & Operations", description: "Round-the-clock perimeter surveillance, access control, and fire life-safety.", icon_name: "ShieldCheck", image_url: "/images/exterior/night-view.svg", is_featured: 1, is_active: 1, sort_order: 8 },
-  { id: 9, title: "100% Power Backup & 24x7 Operations", category: "Business Infrastructure", description: "Continuous power redundancy designed for global IT/ITeS shifts.", icon_name: "Zap", image_url: "/images/office/grade-a-office.svg", is_featured: 1, is_active: 1, sort_order: 9 },
-  { id: 10, title: "Executive Business Lounges", category: "Hospitality & Leisure", description: "Refined meeting lounges and concierge areas for private briefings.", icon_name: "Armchair", image_url: "/images/amenities/business-lounge.svg", is_featured: 1, is_active: 1, sort_order: 10 },
-  { id: 11, title: "Architectural Facade & Plaza Lighting", category: "Landscape & Architecture", description: "Warm nocturnal illumination elevating the commercial landmark.", icon_name: "Sparkles", image_url: "/images/exterior/night-view.svg", is_featured: 1, is_active: 1, sort_order: 11 },
-  { id: 12, title: "Universal Barrier-Free Accessibility", category: "Smart Mobility", description: "Wide step-free pedestrian walkways, ramps, and accessible facilities.", icon_name: "Accessibility", image_url: "/images/amenities/central-courtyard.svg", is_featured: 1, is_active: 1, sort_order: 12 },
+  { id: 1, title: "Grand 12,000 Sq. M. Central Courtyard", category: "Landscape & Architecture", description: "Expansive open-air European promenade framed by lush gardens and plazas.", icon_name: "Trees", image_url: "/images/gallery/highlights2.jpg", is_featured: 1, is_active: 1, sort_order: 1 },
+  { id: 2, title: "Lakeside Reflection Pools & Water Features", category: "Landscape & Architecture", description: "Tranquil landscaped water bodies enhancing waterfront retail & dining.", icon_name: "Waves", image_url: "/images/gallery/highlights1.jpg", is_featured: 1, is_active: 1, sort_order: 2 },
+  { id: 3, title: "Double-Height Corporate Arrival Lobbies", category: "Business Infrastructure", description: "Monumental air-conditioned reception lobbies with dedicated drop-off zones.", icon_name: "Building2", image_url: "/images/gallery/highlights7.jpg", is_featured: 1, is_active: 1, sort_order: 3 },
+  { id: 4, title: "Integrated Building Management (IBMS)", category: "Business Infrastructure", description: "Intelligent automation for HVAC optimization, energy metering, and safety.", icon_name: "Cpu", image_url: "/photo%20orion/photo/images.jpg", is_featured: 1, is_active: 1, sort_order: 4 },
+  { id: 5, title: "Multi-Level Smart Basement Parking", category: "Smart Mobility", description: "Generous multi-level parking engineered for corporate and retail peak volumes.", icon_name: "Car", image_url: "/images/gallery/highlights8.jpg", is_featured: 1, is_active: 1, sort_order: 5 },
+  { id: 6, title: "High-Speed Destination Elevators", category: "Smart Mobility", description: "Low-wait high-speed passenger and dedicated service elevators.", icon_name: "ArrowUpDown", image_url: "/photo%20orion/photo/about-freeport-office.jpg", is_featured: 1, is_active: 1, sort_order: 6 },
+  { id: 7, title: "Multi-Cuisine Food Court & Fine Dining", category: "Retail & Dining", description: "Waterfront cafes, executive dining, and specialty culinary pavilions.", icon_name: "UtensilsCrossed", image_url: "/images/gallery/highlights10.jpg", is_featured: 1, is_active: 1, sort_order: 7 },
+  { id: 8, title: "24x7 Multi-Tier Security & CCTV", category: "Safety & Operations", description: "Round-the-clock perimeter surveillance, access control, and fire life-safety.", icon_name: "ShieldCheck", image_url: "/images/project/architectural-experience.jpg", is_featured: 1, is_active: 1, sort_order: 8 },
+  { id: 9, title: "100% Power Backup & 24x7 Operations", category: "Business Infrastructure", description: "Continuous power redundancy designed for global IT/ITeS shifts.", icon_name: "Zap", image_url: "/photo%20orion/photo/images.jpg", is_featured: 1, is_active: 1, sort_order: 9 },
+  { id: 10, title: "Executive Business Lounges", category: "Hospitality & Leisure", description: "Refined meeting lounges and concierge areas for private briefings.", icon_name: "Armchair", image_url: "/images/gallery/highlights11.jpg", is_featured: 1, is_active: 1, sort_order: 10 },
+  { id: 11, title: "Architectural Facade & Plaza Lighting", category: "Landscape & Architecture", description: "Warm nocturnal illumination elevating the commercial landmark.", icon_name: "Sparkles", image_url: "/images/gallery/highlights5.jpg", is_featured: 1, is_active: 1, sort_order: 11 },
+  { id: 12, title: "Universal Barrier-Free Accessibility", category: "Smart Mobility", description: "Wide step-free pedestrian walkways, ramps, and accessible facilities.", icon_name: "Accessibility", image_url: "/images/gallery/highlights6.jpg", is_featured: 1, is_active: 1, sort_order: 12 },
 ];
 
 export const FALLBACK_GALLERY_CATEGORIES: GalleryCategory[] = [
@@ -331,13 +332,22 @@ export const FALLBACK_GALLERY_CATEGORIES: GalleryCategory[] = [
 ];
 
 export const FALLBACK_GALLERY_IMAGES: GalleryImage[] = [
-  { id: 1, category_id: 1, category_name: "Exterior", category_slug: "exterior", title: "Orion One32 Expressway Elevation", caption: "Iconic curved glass corporate IT/ITeS tower and European high-street frontage along Noida Expressway.", media_type: "image", image_url: "/photo%20orion/photo/about-freeport-office.jpg", video_url: null, alt_text: "Orion One32 exterior elevation along Noida Expressway", aspect_ratio: "wide", is_featured: 1, is_active: 1, sort_order: 1 },
-  { id: 2, category_id: 9, category_name: "Night Views", category_slug: "night-views", title: "Illuminated Luxury Retail Atrium", caption: "Double-height evening glass atrium and high-rise corporate facade illumination.", media_type: "image", image_url: "/photo%20orion/photo/images%20(2).jpg", video_url: null, alt_text: "Orion One32 illuminated luxury retail atrium at dusk", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 2 },
-  { id: 3, category_id: 4, category_name: "Retail Spaces", category_slug: "retail-spaces", title: "India's First Freeport Retail Promenade", caption: "European canal bridge, open-air high-street storefronts, and waterfront plazas.", media_type: "image", image_url: "/photo%20orion/photo/images%20(3).jpg", video_url: null, alt_text: "Orion One32 Freeport Retail European canal bridge", aspect_ratio: "portrait", is_featured: 1, is_active: 1, sort_order: 3 },
-  { id: 4, category_id: 3, category_name: "Office Spaces", category_slug: "office-spaces", title: "Orion One32 Corporate Towers", caption: "Twin Grade-A IT/ITeS workspace towers rising above the European retail street.", media_type: "image", image_url: "/photo%20orion/photo/images.jpg", video_url: null, alt_text: "Orion One32 twin corporate towers", aspect_ratio: "square", is_featured: 1, is_active: 1, sort_order: 4 },
-  { id: 5, category_id: 6, category_name: "Landscape", category_slug: "landscape", title: "12,000 Sq. M. Central Courtyard", caption: "Symmetrical European promenade with illuminated reflection pools and palm-lined stone walkways.", media_type: "image", image_url: "/images/amenities/central-courtyard.jpg", video_url: null, alt_text: "Orion One32 illuminated central courtyard and mirror pools", aspect_ratio: "wide", is_featured: 1, is_active: 1, sort_order: 5 },
-  { id: 6, category_id: 7, category_name: "Amenities", category_slug: "amenities", title: "Waterfront Culinary Pavilion & Fine Dining", caption: "Golden-hour al-fresco restaurants and luxury cafes overlooking tranquil water bodies.", media_type: "image", image_url: "/images/retail/food-court-dining.jpg", video_url: null, alt_text: "Orion One32 waterfront fine dining pavilion", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 6 },
-  { id: 7, category_id: 2, category_name: "Interior", category_slug: "interior", title: "Nocturnal Architectural Facade & Reflection Pool", caption: "Curved teal-glass and champagne-bronze tower rising over a serene reflection basin.", media_type: "image", image_url: "/images/project/architectural-experience.jpg", video_url: null, alt_text: "Orion One32 twilight architectural reflection view", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 7 },
+  { id: 1, category_id: 1, category_name: "Exterior", category_slug: "exterior", title: "Orion One32 Grand Arch & Tower Elevation", caption: "Iconic European entrance arch and curved glass corporate tower along Noida Expressway.", media_type: "image", image_url: "/images/gallery/highlights8.jpg", video_url: null, alt_text: "Orion One32 grand European entrance arch and curved glass tower", aspect_ratio: "wide", is_featured: 1, is_active: 1, sort_order: 1 },
+  { id: 2, category_id: 9, category_name: "Night Views", category_slug: "night-views", title: "Illuminated European Courtyard Aerial", caption: "Evening overview of the grand central plaza, fountains, and Freeport Retail boulevards.", media_type: "image", image_url: "/images/gallery/highlights2.jpg", video_url: null, alt_text: "Orion One32 illuminated central courtyard and European retail twilight view", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 2 },
+  { id: 3, category_id: 6, category_name: "Landscape", category_slug: "landscape", title: "Central Water Fountain & Plaza", caption: "Dancing fountain promenade and landscaped waterfront seating inside the central courtyard.", media_type: "image", image_url: "/images/gallery/highlights1.jpg", video_url: null, alt_text: "Orion One32 central courtyard water fountain plaza", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 3 },
+  { id: 4, category_id: 4, category_name: "Retail Spaces", category_slug: "retail-spaces", title: "Open-Air European Retail Promenade", caption: "Al-fresco cafe seating, boutique facades, and pedestrian shopping boulevard.", media_type: "image", image_url: "/images/gallery/highlights4.jpg", video_url: null, alt_text: "Orion One32 open-air European high-street retail promenade", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 4 },
+  { id: 5, category_id: 6, category_name: "Landscape", category_slug: "landscape", title: "Linear Water Cascade Boulevard", caption: "Stone-clad retail colonnades flanking a tranquil linear fountain channel.", media_type: "image", image_url: "/images/gallery/highlights5.jpg", video_url: null, alt_text: "Orion One32 linear water fountain retail boulevard", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 5 },
+  { id: 6, category_id: 4, category_name: "Retail Spaces", category_slug: "retail-spaces", title: "European Canal Bridge & Atrium", caption: "Pedestrian stone bridge crossing the central lake toward double-height flagship retail.", media_type: "image", image_url: "/images/gallery/highlights6.jpg", video_url: null, alt_text: "Orion One32 European canal bridge and retail atrium", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 6 },
+  { id: 7, category_id: 1, category_name: "Exterior", category_slug: "exterior", title: "Heritage Brick Archway & Vertical Garden", caption: "Grand masonry arrival gate and landscaped promenade leading into the retail street.", media_type: "image", image_url: "/images/gallery/highlights7.jpg", video_url: null, alt_text: "Orion One32 brick archway entrance and vertical garden wall", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 7 },
+  { id: 8, category_id: 7, category_name: "Amenities", category_slug: "amenities", title: "Fine Dining & Cafe Avenue", caption: "Curated culinary boulevard with specialty coffee houses and multi-cuisine restaurants.", media_type: "image", image_url: "/images/gallery/highlights10.jpg", video_url: null, alt_text: "Orion One32 dining and cafe avenue", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 8 },
+  { id: 9, category_id: 7, category_name: "Amenities", category_slug: "amenities", title: "Waterfront Glass Pavilion & Courtyard", caption: "Signature glass pavilion and waterfront lounge terrace at the heart of the plaza.", media_type: "image", image_url: "/images/gallery/highlights11.jpg", video_url: null, alt_text: "Orion One32 waterfront glass pavilion and outdoor dining", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 9 },
+  { id: 10, category_id: 1, category_name: "Exterior", category_slug: "exterior", title: "Orion One32 Expressway Elevation", caption: "Iconic curved glass corporate IT/ITeS tower and European high-street frontage along Noida Expressway.", media_type: "image", image_url: "/photo%20orion/photo/about-freeport-office.jpg", video_url: null, alt_text: "Orion One32 exterior elevation along Noida Expressway", aspect_ratio: "wide", is_featured: 1, is_active: 1, sort_order: 10 },
+  { id: 11, category_id: 9, category_name: "Night Views", category_slug: "night-views", title: "Illuminated Luxury Retail Atrium", caption: "Double-height evening glass atrium and high-rise corporate facade illumination.", media_type: "image", image_url: "/photo%20orion/photo/images%20(2).jpg", video_url: null, alt_text: "Orion One32 illuminated luxury retail atrium at dusk", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 11 },
+  { id: 12, category_id: 4, category_name: "Retail Spaces", category_slug: "retail-spaces", title: "India's First Freeport Retail Promenade", caption: "European canal bridge, open-air high-street storefronts, and waterfront plazas.", media_type: "image", image_url: "/photo%20orion/photo/images%20(3).jpg", video_url: null, alt_text: "Orion One32 Freeport Retail European canal bridge", aspect_ratio: "portrait", is_featured: 1, is_active: 1, sort_order: 12 },
+  { id: 13, category_id: 3, category_name: "Office Spaces", category_slug: "office-spaces", title: "Orion One32 Corporate Towers", caption: "Twin Grade-A IT/ITeS workspace towers rising above the European retail street.", media_type: "image", image_url: "/photo%20orion/photo/images.jpg", video_url: null, alt_text: "Orion One32 twin corporate towers", aspect_ratio: "square", is_featured: 1, is_active: 1, sort_order: 13 },
+  { id: 14, category_id: 6, category_name: "Landscape", category_slug: "landscape", title: "12,000 Sq. M. Central Courtyard", caption: "Symmetrical European promenade with illuminated reflection pools and palm-lined stone walkways.", media_type: "image", image_url: "/images/amenities/central-courtyard.jpg", video_url: null, alt_text: "Orion One32 illuminated central courtyard and mirror pools", aspect_ratio: "wide", is_featured: 1, is_active: 1, sort_order: 14 },
+  { id: 15, category_id: 7, category_name: "Amenities", category_slug: "amenities", title: "Waterfront Culinary Pavilion & Fine Dining", caption: "Golden-hour al-fresco restaurants and luxury cafes overlooking tranquil water bodies.", media_type: "image", image_url: "/images/retail/food-court-dining.jpg", video_url: null, alt_text: "Orion One32 waterfront fine dining pavilion", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 15 },
+  { id: 16, category_id: 2, category_name: "Interior", category_slug: "interior", title: "Nocturnal Architectural Facade & Reflection Pool", caption: "Curved teal-glass and champagne-bronze tower rising over a serene reflection basin.", media_type: "image", image_url: "/images/project/architectural-experience.jpg", video_url: null, alt_text: "Orion One32 twilight architectural reflection view", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 16 },
 ];
 
 export const FALLBACK_MASTER_PLANS: MasterPlan[] = [
@@ -346,17 +356,17 @@ export const FALLBACK_MASTER_PLANS: MasterPlan[] = [
     title: "Orion One32 Master Site Plan",
     subtitle: "Plot No. A-9, Sector 132, Noida Expressway",
     description:
-      "A meticulously zoned 10-acre commercial campus balancing dedicated corporate office blocks, European high-street retail boulevards, lakeside dining plazas, and serviced studio wings around a central green courtyard.",
-    image_url: "/images/floor-plans/master-plan.jpg",
+      "A meticulously zoned 10-acre commercial campus balancing dedicated corporate office blocks (Tower A & Tower B), Freeport European high-street retail boulevards, lakeside dining plazas, and serviced studio wings around a central green courtyard.",
+    image_url: "/images/floor-plans/site-layout-plan.jpg",
     pdf_url: "/photo%20orion/photo/orion-floor.pdf",
     total_area_label: "~10 Acres",
     open_space_label: "~70% Open & Landscaped Area",
     zones_json: [
-      "Tower A — Grade-A IT/ITeS Office Block",
-      "European High-Street & Lake-Facing Retail",
+      "Tower A & Tower B — Grade-A IT/ITeS Office Blocks",
+      "Freeport European High-Street & Lake-Facing Retail",
       "12,000 Sq. M. Central Courtyard & Water Bodies",
       "Executive Studio Suites & Hospitality Wing",
-      "Multi-Level Basement Parking & Separate Drop-Offs",
+      "60 Mtr. Wide Road Frontage & Multi-Level Basement Parking",
     ],
     is_active: 1,
     sort_order: 1,
@@ -364,7 +374,7 @@ export const FALLBACK_MASTER_PLANS: MasterPlan[] = [
 ];
 
 export const FALLBACK_FLOOR_PLANS: FloorPlan[] = [
-  { id: 1, property_id: null, category: "master", title: "Complete Campus Master Plan", floor_label: "Site Level", area_label: "~10 Acres", description: "Overview of vehicular drop-offs, pedestrian plazas, office blocks, and retail zones.", image_url: "/images/floor-plans/master-plan.jpg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 1 },
+  { id: 1, property_id: null, category: "master", title: "Complete Campus Master Plan", floor_label: "Site Level", area_label: "~10 Acres", description: "Official site layout showing Freeport Retail zones, Tower A & Tower B, Step By Step School frontage, and 60 mtr. wide road.", image_url: "/images/floor-plans/site-layout-plan.jpg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 1 },
   { id: 2, property_id: 1, category: "office", title: "Typical Grade-A Office Floor Plate", floor_label: "Tower A · Typical Floors", area_label: "535 – 5,000+ Sq. Ft.", description: "Modular column-free layout with air-cooled corridors and wet-point provisions.", image_url: "/images/floor-plans/office-floor-plan.jpg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 2 },
   { id: 3, property_id: 2, category: "retail", title: "Ground & Upper High-Street Retail Plan", floor_label: "Lower Ground, Ground & First", area_label: "387 – 2,200 Sq. Ft.", description: "Double-height retail bays facing the central courtyard and reflection pools.", image_url: "/images/floor-plans/retail-floor-plan.jpg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 3 },
   { id: 4, property_id: 3, category: "studio", title: "Executive Studio Suite Layout", floor_label: "Hospitality Levels", area_label: "530 – 850 Sq. Ft.", description: "Efficient suite blueprint featuring living bay, pantry niche, bath, and balcony.", image_url: "/images/floor-plans/studio-floor-plan.jpg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 4 },
@@ -410,10 +420,10 @@ export const FALLBACK_PAYMENT_PLANS: PaymentPlan[] = [
 ];
 
 export const FALLBACK_BROCHURES: Brochure[] = [
-  { id: 1, title: "Orion One32 — Official Floor Plans & Project Dossier (PDF)", document_type: "floor_plans", description: "Complete official Orion One32 floor plans compendium, campus highlights, and layout blueprints (9.9 MB PDF).", cover_image_url: "/photo%20orion/photo/images%20(3).jpg", file_url: "/photo%20orion/photo/orion-floor.pdf", file_size_label: "9.9 MB PDF", require_enquiry: 0, download_count: 0, is_active: 1, sort_order: 1 },
+  { id: 1, title: "Orion One32 — Official Floor Plans & Project Dossier (PDF)", document_type: "floor_plans", description: "Complete official Orion One32 floor plans compendium, campus highlights, and layout blueprints (9.9 MB PDF).", cover_image_url: "/images/gallery/highlights8.jpg", file_url: "/photo%20orion/photo/orion-floor.pdf", file_size_label: "9.9 MB PDF", require_enquiry: 1, download_count: 0, is_active: 1, sort_order: 1 },
   { id: 2, title: "Verified Price List & Availability Sheet", document_type: "price_list", description: "Request the latest developer-authorized unit pricing and inventory availability.", cover_image_url: "/photo%20orion/photo/about-freeport-office.jpg", file_url: "/photo%20orion/photo/orion-floor.pdf", file_size_label: "On Request", require_enquiry: 1, download_count: 0, is_active: 1, sort_order: 2 },
-  { id: 3, title: "Detailed Payment Plans Schedule", document_type: "payment_plan", description: "Construction-linked and milestone schedules for office, retail, and studio units.", cover_image_url: "/photo%20orion/photo/images%20(2).jpg", file_url: "/photo%20orion/photo/orion-floor.pdf", file_size_label: "PDF Schedule", require_enquiry: 1, download_count: 0, is_active: 1, sort_order: 3 },
-  { id: 4, title: "Master Project Brochure & Specifications", document_type: "brochure", description: "Architectural overview, RERA particulars, and LEED Gold engineering specifications.", cover_image_url: "/photo%20orion/photo/images.jpg", file_url: "/photo%20orion/photo/orion-floor.pdf", file_size_label: "Official Dossier", require_enquiry: 1, download_count: 0, is_active: 1, sort_order: 4 },
+  { id: 3, title: "Detailed Payment Plans Schedule", document_type: "payment_plan", description: "Construction-linked and milestone schedules for office, retail, and studio units.", cover_image_url: "/images/gallery/highlights2.jpg", file_url: "/photo%20orion/photo/orion-floor.pdf", file_size_label: "PDF Schedule", require_enquiry: 1, download_count: 0, is_active: 1, sort_order: 3 },
+  { id: 4, title: "Master Project Brochure & Specifications", document_type: "brochure", description: "Architectural overview, RERA particulars, and LEED Gold engineering specifications.", cover_image_url: "/images/gallery/highlights11.jpg", file_url: "/photo%20orion/photo/orion-floor.pdf", file_size_label: "Official Dossier", require_enquiry: 1, download_count: 0, is_active: 1, sort_order: 4 },
 ];
 
 export const FALLBACK_CONSTRUCTION_UPDATES: ConstructionUpdate[] = [
@@ -476,14 +486,15 @@ export const FALLBACK_FAQS: FaqItem[] = [
 ];
 
 export const FALLBACK_HOME_SECTIONS: PageSection[] = [
-  { id: 1, page_id: 1, section_key: "home_hero", section_type: "hero_banner", eyebrow: "ORION ONE32 · SECTOR 132, NOIDA", title: "A Landmark Beyond Expectations", subtitle: "Discover Grade-A IT/ITeS office spaces, India's First Freeport European high-street retail, and executive suites on Noida Expressway.", description: null, background_image_url: "/photo%20orion/photo/about-freeport-office.jpg", background_color: null, text_theme: "light", layout_variant: "fullscreen", padding_top: "none", padding_bottom: "none", animation_style: "cinematic-zoom", animations_enabled: 1, cta_primary_label: "Explore Spaces", cta_primary_url: "#spaces", cta_secondary_label: "Download Brochure", cta_secondary_url: "/download-brochure", content_json: null, sort_order: 1, is_enabled: 1 },
+  { id: 1, page_id: 1, section_key: "home_hero", section_type: "hero_banner", eyebrow: "ORION ONE32 · SECTOR 132, NOIDA", title: "A Landmark Beyond Expectations", subtitle: "Discover Grade-A IT/ITeS office spaces, India's First Freeport European high-street retail, and executive suites on Noida Expressway.", description: null, background_image_url: "/images/gallery/highlights8.jpg", background_color: null, text_theme: "light", layout_variant: "fullscreen", padding_top: "none", padding_bottom: "none", animation_style: "cinematic-zoom", animations_enabled: 1, cta_primary_label: "Explore Spaces", cta_primary_url: "#spaces", cta_secondary_label: "Download Brochure", cta_secondary_url: "/download-brochure", content_json: null, sort_order: 1, is_enabled: 1 },
   { id: 2, page_id: 1, section_key: "home_highlights", section_type: "project_highlights", eyebrow: "KEY HIGHLIGHTS", title: "Verified Scale & Dimensions", subtitle: null, description: null, background_image_url: null, background_color: null, text_theme: "light", layout_variant: "strip", padding_top: "sm", padding_bottom: "sm", animation_style: "counter", animations_enabled: 1, cta_primary_label: null, cta_primary_url: null, cta_secondary_label: null, cta_secondary_url: null, content_json: null, sort_order: 2, is_enabled: 1 },
   { id: 3, page_id: 1, section_key: "home_about", section_type: "about_editorial", eyebrow: "ABOUT ORION ONE32", title: "European High-Street & Grade-A Enterprise", subtitle: "10-acre mixed-use landmark featuring India's First Freeport Retail and a 12,000 sq. m. central courtyard.", description: "Strategically located at Plot No. A-9 in Sector 132 along the Noida-Greater Noida Expressway, Orion One32 brings together LEED Gold-rated IT/ITeS office towers, double-height lakeside retail boulevards, waterfront dining, and executive studio suites.", background_image_url: "/photo%20orion/photo/images%20(3).jpg", background_color: null, text_theme: "light", layout_variant: "asymmetrical", padding_top: "md", padding_bottom: "md", animation_style: "mask-reveal", animations_enabled: 1, cta_primary_label: "About Project", cta_primary_url: "/about", cta_secondary_label: "Master Plan", cta_secondary_url: "/master-plan", content_json: null, sort_order: 3, is_enabled: 1 },
   { id: 4, page_id: 1, section_key: "home_spaces", section_type: "property_showcase", eyebrow: "COMMERCIAL SPACES", title: "Explore Premium Spaces", subtitle: "Office suites, double-height high-street retail, studio suites, coworking, and waterfront dining.", description: null, background_image_url: null, background_color: null, text_theme: "light", layout_variant: "grid", padding_top: "md", padding_bottom: "md", animation_style: "stagger", animations_enabled: 1, cta_primary_label: "View All Spaces", cta_primary_url: "/project-overview", cta_secondary_label: null, cta_secondary_url: null, content_json: null, sort_order: 4, is_enabled: 1 },
   { id: 5, page_id: 1, section_key: "home_amenities", section_type: "amenities_grid", eyebrow: "AMENITIES", title: "World-Class Infrastructure", subtitle: "Engineered for 24x7 corporate operations and elevated retail experiences.", description: null, background_image_url: null, background_color: null, text_theme: "light", layout_variant: "grid", padding_top: "md", padding_bottom: "md", animation_style: "stagger", animations_enabled: 1, cta_primary_label: "All Amenities", cta_primary_url: "/amenities", cta_secondary_label: null, cta_secondary_url: null, content_json: null, sort_order: 5, is_enabled: 1 },
   { id: 6, page_id: 1, section_key: "home_floor_plans", section_type: "floor_plans_viewer", eyebrow: "LAYOUTS & BLUEPRINTS", title: "Master Plan & Floor Plans", subtitle: "Explore spatial layouts or view the official Orion One32 Floor Plans PDF.", description: null, background_image_url: null, background_color: null, text_theme: "light", layout_variant: "interactive-tabs", padding_top: "md", padding_bottom: "md", animation_style: "fade-up", animations_enabled: 1, cta_primary_label: "All Floor Plans", cta_primary_url: "/floor-plans", cta_secondary_label: null, cta_secondary_url: null, content_json: null, sort_order: 6, is_enabled: 1 },
   { id: 7, page_id: 1, section_key: "home_location", section_type: "strategic_location", eyebrow: "LOCATION ADVANTAGE", title: "Strategic Sector 132 Connectivity", subtitle: "Seamless access to Noida Expressway, Sector 137 Metro, Jaypee Hospital, and NCR airports.", description: null, background_image_url: null, background_color: null, text_theme: "light", layout_variant: "map-split", padding_top: "md", padding_bottom: "md", animation_style: "stagger", animations_enabled: 1, cta_primary_label: "Full Connectivity", cta_primary_url: "/location", cta_secondary_label: null, cta_secondary_url: null, content_json: null, sort_order: 7, is_enabled: 1 },
-  { id: 8, page_id: 1, section_key: "home_site_visit", section_type: "site_visit_cta", eyebrow: "PRIVATE ADVISORY", title: "Book Your Site Visit", subtitle: "Schedule a guided site walkthrough or request verified floor plans & pricing.", description: null, background_image_url: null, background_color: null, text_theme: "light", layout_variant: "split-form", padding_top: "md", padding_bottom: "md", animation_style: "fade-up", animations_enabled: 1, cta_primary_label: "Confirm Site Visit", cta_primary_url: "/book-site-visit", cta_secondary_label: null, cta_secondary_url: null, content_json: null, sort_order: 8, is_enabled: 1 },
+  { id: 8, page_id: 1, section_key: "home_gallery", section_type: "photo_gallery", eyebrow: "GALLERY", title: "Architectural Gallery", subtitle: "Explore the European high-street promenade, central fountains, and corporate towers.", description: null, background_image_url: null, background_color: null, text_theme: "light", layout_variant: "masonry", padding_top: "md", padding_bottom: "md", animation_style: "fade-up", animations_enabled: 1, cta_primary_label: "Open Full Gallery", cta_primary_url: "/gallery", cta_secondary_label: null, cta_secondary_url: null, content_json: null, sort_order: 8, is_enabled: 1 },
+  { id: 9, page_id: 1, section_key: "home_site_visit", section_type: "site_visit_cta", eyebrow: "PRIVATE ADVISORY", title: "Book Your Site Visit", subtitle: "Schedule a guided site walkthrough or request verified floor plans & pricing.", description: null, background_image_url: null, background_color: null, text_theme: "light", layout_variant: "split-form", padding_top: "md", padding_bottom: "md", animation_style: "fade-up", animations_enabled: 1, cta_primary_label: "Confirm Site Visit", cta_primary_url: "/book-site-visit", cta_secondary_label: null, cta_secondary_url: null, content_json: null, sort_order: 9, is_enabled: 1 },
 ];
 
 export const FALLBACK_PAGE_HOME: CmsPage = {
@@ -494,7 +505,7 @@ export const FALLBACK_PAGE_HOME: CmsPage = {
   template: "home",
   hero_title: "A Landmark Beyond Expectations",
   hero_subtitle: "Discover a new dimension of luxury commercial spaces at Orion One32, Sector 132, Noida.",
-  hero_image_url: "/images/hero/hero-main.svg",
+  hero_image_url: "/images/gallery/highlights8.jpg",
   excerpt: "Orion One32 Sector 132 Noida luxury commercial landmark.",
   content_html: null,
   status: "published",

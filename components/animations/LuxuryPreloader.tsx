@@ -57,9 +57,13 @@ export function LuxuryPreloader({ enabled = true }: { enabled?: boolean }) {
       className="pointer-events-none fixed inset-0 z-[100] flex flex-col items-center justify-center bg-white"
     >
       <div ref={emblemRef} className="text-center">
-        <p className="font-monument text-3xl tracking-[0.32em] text-[#0F243E] sm:text-5xl">
-          ORION <span className="text-[#B88E4A]">ONE32</span>
-        </p>
+        <img
+          src="/images/logo/orion-logo.png"
+          alt="Orion One32"
+          width={220}
+          height={60}
+          className="mx-auto h-14 w-auto object-contain sm:h-16"
+        />
         <p className="mt-3 text-[11px] uppercase tracking-[0.38em] text-[#0F243E]/70">
           Sector 132 · Noida Expressway
         </p>

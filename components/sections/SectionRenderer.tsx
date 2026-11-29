@@ -128,7 +128,8 @@ export function SectionRenderer({
                         <ImageReveal
                           src={section.background_image_url || "/photo%20orion/photo/images%20(3).jpg"}
                           alt={section.title || "About Orion One32"}
-                          aspectClass="aspect-[4/5]"
+                          aspectClass=""
+                          fit="contain"
                           className="border-slate-200 bg-[#F8F6F2]"
                         />
                       </div>
@@ -288,8 +289,16 @@ export function SectionRenderer({
                     </div>
 
                     <div className="grid grid-cols-1 gap-7 lg:grid-cols-12">
-                      <div className="lg:col-span-6">
-                        <div className="h-full min-h-[340px] overflow-hidden border border-slate-200 bg-slate-100">
+                      <div className="space-y-4 lg:col-span-6">
+                        <div className="overflow-hidden border border-slate-200 bg-white p-2">
+                          <img
+                            src="/images/location/location-map.jpg"
+                            alt="Orion One32 Sector 132 Noida Proximity Location Map"
+                            loading="lazy"
+                            className="h-auto w-full bg-[#F8F6F2] object-contain"
+                          />
+                        </div>
+                        <div className="h-[260px] overflow-hidden border border-slate-200 bg-slate-100">
                           <iframe
                             title="Orion One32 Sector 132 Noida Location Map"
                             src={
@@ -298,7 +307,7 @@ export function SectionRenderer({
                             }
                             loading="lazy"
                             referrerPolicy="no-referrer-when-downgrade"
-                            className="h-full min-h-[340px] w-full border-0"
+                            className="h-full w-full border-0"
                           />
                         </div>
                       </div>
@@ -423,7 +432,7 @@ export function SectionRenderer({
                             src={update.cover_image_url || "/photo%20orion/photo/about-freeport-office.jpg"}
                             alt={update.title}
                             loading="lazy"
-                            className="aspect-[16/10] w-full object-cover"
+                            className="aspect-[16/10] w-full bg-[#F8F6F2] object-contain"
                           />
                           <div className="p-5">
                             <p className="text-[11px] font-semibold uppercase tracking-wider text-[#8E6A34]">

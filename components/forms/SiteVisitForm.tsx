@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Calendar, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
 import { siteVisitSchema } from "@/lib/validations/schemas";
+import { useEnquiryModal } from "@/lib/context/enquiry-context";
 import type { z } from "zod";
 
 type SiteVisitValues = z.infer<typeof siteVisitSchema>;
@@ -21,6 +22,7 @@ export function SiteVisitForm({
   defaultSpace = "Grade-A Office Spaces",
 }: SiteVisitFormProps) {
   const router = useRouter();
+  const { markRegistered } = useEnquiryModal();
   const [serverError, setServerError] = useState<string | null>(null);
   const [submittedRef, setSubmittedRef] = useState<string | null>(null);
 
@@ -78,6 +80,7 @@ export function SiteVisitForm({
         return;
       }
 
+      markRegistered();
       setSubmittedRef(json.referenceCode || "CONFIRMED");
       setTimeout(() => {
         router.push(`/thank-you?ref=${encodeURIComponent(json.referenceCode || "")}`);

@@ -37,10 +37,10 @@ export function WebsiteShell({
           <LuxuryPreloader enabled={config.animations.enable_preloader !== "false"} />
           <LuxuryNavbar
             items={config.headerNav}
-            logoUrl={config.settings.logo_light_url || "/images/logo/orion-logo-light.svg"}
+            logoUrl={config.settings.logo_light_url || "/images/logo/orion-logo.png"}
             siteName={config.settings.site_name || "Orion One32"}
-            phoneDisplay={config.settings.phone_display || ""}
-            phoneTel={config.settings.phone_tel || "+910000000000"}
+            phoneDisplay={config.settings.phone_display || "+91 82875 69844"}
+            phoneTel={config.settings.phone_tel || "+918287569844"}
           />
           <main id="main-content" className="min-h-screen">
             {children}

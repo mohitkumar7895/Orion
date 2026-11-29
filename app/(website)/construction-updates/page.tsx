@@ -40,12 +40,12 @@ export default async function ConstructionUpdatesPage() {
               key={u.id}
               className="grid grid-cols-1 overflow-hidden border border-slate-200 bg-white shadow-sm md:grid-cols-12"
             >
-              <div className="md:col-span-5">
+              <div className="flex items-center bg-[#F8F6F2] md:col-span-5">
                 <img
                   src={u.cover_image_url || "/photo%20orion/photo/about-freeport-office.jpg"}
                   alt={u.title}
                   loading="lazy"
-                  className="h-full min-h-[220px] w-full object-cover"
+                  className="h-auto w-full object-contain"
                 />
               </div>
               <div className="flex flex-col justify-between p-6 md:col-span-7">

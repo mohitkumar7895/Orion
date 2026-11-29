@@ -280,9 +280,17 @@ export async function getGalleryData(): Promise<{
            ORDER BY gi.sort_order ASC, gi.id ASC`
         ),
       ]);
+      const dbImages = images.length ? images : FALLBACK_GALLERY_IMAGES;
+      const hasNewFolderGallery = dbImages.some((img) => img.image_url.includes("highlights"));
+      const mergedImages = hasNewFolderGallery
+        ? dbImages
+        : [
+            ...FALLBACK_GALLERY_IMAGES.filter((img) => img.image_url.includes("highlights")),
+            ...dbImages,
+          ];
       return {
         categories: categories.length ? categories : FALLBACK_GALLERY_CATEGORIES,
-        images: images.length ? images : FALLBACK_GALLERY_IMAGES,
+        images: mergedImages,
       };
     } catch {
       return { categories: FALLBACK_GALLERY_CATEGORIES, images: FALLBACK_GALLERY_IMAGES };

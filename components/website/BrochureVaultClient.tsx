@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Download, FileText, Lock } from "lucide-react";
+import { FileText, Lock } from "lucide-react";
 import { useEnquiryModal } from "@/lib/context/enquiry-context";
 import type { Brochure } from "@/lib/types";
 
@@ -18,10 +18,10 @@ export function BrochureVaultClient({ brochures }: { brochures: Brochure[] }) {
           <div>
             <div className="relative aspect-[16/10] overflow-hidden bg-[#F8F6F2]">
               <img
-                src={doc.cover_image_url || "/images/brochure/brochure-cover.svg"}
+                src={doc.cover_image_url || "/images/gallery/highlights8.jpg"}
                 alt={doc.title}
                 loading="lazy"
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
               <span className="absolute right-3 top-3 bg-[#0F243E]/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white">
                 {doc.file_size_label || doc.document_type.replace("_", " ")}
@@ -40,33 +40,22 @@ export function BrochureVaultClient({ brochures }: { brochures: Brochure[] }) {
           </div>
 
           <div className="border-t border-slate-100 p-6 pt-4">
-            {doc.require_enquiry ? (
-              <button
-                type="button"
-                onClick={() =>
-                  openEnquiry({
-                    title: `Access ${doc.title}`,
-                    subtitle: "Enter your contact details to unlock the official document immediately.",
-                    category: "brochure_request",
-                    brochureId: doc.id,
-                    brochureTitle: doc.title,
-                  })
-                }
-                className="flex w-full items-center justify-center gap-2 bg-[#0F243E] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#1B395F] cursor-pointer"
-              >
-                <Lock className="h-3.5 w-3.5 text-[#D9B675]" aria-hidden="true" />
-                <span>Unlock & Download</span>
-              </button>
-            ) : (
-              <a
-                href={doc.file_url}
-                download
-                className="flex w-full items-center justify-center gap-2 bg-[#0F243E] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#1B395F]"
-              >
-                <Download className="h-3.5 w-3.5 text-[#D9B675]" aria-hidden="true" />
-                <span>Download Direct</span>
-              </a>
-            )}
+            <button
+              type="button"
+              onClick={() =>
+                openEnquiry({
+                  title: `Access ${doc.title}`,
+                  subtitle: "Enter your contact details to unlock the official document immediately.",
+                  category: "brochure_request",
+                  brochureId: doc.id,
+                  brochureTitle: doc.title,
+                })
+              }
+              className="flex w-full items-center justify-center gap-2 bg-[#0F243E] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#1B395F] cursor-pointer"
+            >
+              <Lock className="h-3.5 w-3.5 text-[#D9B675]" aria-hidden="true" />
+              <span>Unlock & Download</span>
+            </button>
           </div>
         </article>
       ))}

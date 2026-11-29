@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Download, Expand, MessageSquare, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
+import { Download, Expand, Lock, MessageSquare, RotateCcw, ZoomIn, ZoomOut } from "lucide-react";
 import { NativeModalDialog } from "@/components/shared/NativeModalDialog";
 import { useEnquiryModal } from "@/lib/context/enquiry-context";
 import type { FloorPlan } from "@/lib/types";
@@ -27,7 +27,7 @@ export function FloorPlanViewer({ plans }: { plans: FloorPlan[] }) {
   const [viewMode, setViewMode] = useState<"pdf" | "blueprint">("blueprint");
   const [zoom, setZoom] = useState(1);
   const [fullscreen, setFullscreen] = useState(false);
-  const { openEnquiry } = useEnquiryModal();
+  const { isRegistered, openEnquiry } = useEnquiryModal();
 
   const catPlans = useMemo(() => plans.filter((p) => p.category === activeCat), [plans, activeCat]);
   const current = catPlans.find((p) => p.id === selectedPlanId) || catPlans[0] || plans[0];
@@ -95,13 +95,51 @@ export function FloorPlanViewer({ plans }: { plans: FloorPlan[] }) {
         <div className="lg:col-span-8">
           <div className="relative overflow-hidden border border-slate-200 bg-[#F4F1EA] shadow-sm">
             {viewMode === "pdf" && hasPdf ? (
-              <div className="aspect-[16/11] w-full bg-[#0F243E]">
-                <iframe
-                  title={`${current.title} — Official Orion One32 Floor Plans PDF`}
-                  src={`${current.pdf_url}#toolbar=1&navpanes=0&view=FitH`}
-                  className="h-full w-full border-0"
-                />
-              </div>
+              isRegistered ? (
+                <div className="aspect-[16/11] w-full bg-[#0F243E]">
+                  <iframe
+                    title={`${current.title} — Official Orion One32 Floor Plans PDF`}
+                    src={`${current.pdf_url}#toolbar=0&navpanes=0&view=FitH`}
+                    className="h-full w-full border-0"
+                  />
+                </div>
+              ) : (
+                <div className="relative flex aspect-[16/11] w-full items-center justify-center overflow-hidden bg-[#0F243E] p-6">
+                  <img
+                    src={current.image_url}
+                    alt=""
+                    aria-hidden="true"
+                    className="absolute inset-0 h-full w-full scale-105 object-cover opacity-20 blur-sm"
+                  />
+                  <div className="relative z-10 max-w-md border border-[#B88E4A]/40 bg-[#0F243E]/92 p-7 text-center text-white shadow-2xl backdrop-blur-md">
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center border border-[#B88E4A]/50 bg-[#163152] text-[#E6C88B]">
+                      <Lock className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <h4 className="mt-4 font-editorial text-2xl font-medium">
+                      Register to Unlock Official PDF
+                    </h4>
+                    <p className="mt-2 text-xs leading-relaxed text-slate-300">
+                      Complete a quick verification to access the full 34-page Orion One32 floor plans PDF and pricing dossier.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        openEnquiry({
+                          title: `Unlock Official PDF: ${current.title}`,
+                          subtitle: "Register your contact details to unlock the official floor plans PDF and pricing.",
+                          category: "brochure_request",
+                          brochureId: 1,
+                          brochureTitle: "Orion One32 — Official Floor Plans & Project Dossier (PDF)",
+                        })
+                      }
+                      className="mt-5 inline-flex items-center justify-center gap-2 bg-[#B88E4A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#9F7837] cursor-pointer"
+                    >
+                      <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Register & Unlock PDF</span>
+                    </button>
+                  </div>
+                </div>
+              )
             ) : (
               <>
                 {/* Zoom Controls */}
@@ -203,7 +241,7 @@ export function FloorPlanViewer({ plans }: { plans: FloorPlan[] }) {
           </div>
 
           <div className="mt-8 space-y-3">
-            {current.pdf_url && current.pdf_url.toLowerCase().endsWith(".pdf") ? (
+            {isRegistered && current.pdf_url && current.pdf_url.toLowerCase().endsWith(".pdf") ? (
               <a
                 href={current.pdf_url}
                 target="_blank"
@@ -219,15 +257,17 @@ export function FloorPlanViewer({ plans }: { plans: FloorPlan[] }) {
                 type="button"
                 onClick={() =>
                   openEnquiry({
-                    title: `Request Detailed Plan: ${current.title}`,
-                    subtitle: "Receive CAD dimensions, unit availability, and official pricing.",
+                    title: `Unlock & Download: ${current.title}`,
+                    subtitle: "Register your details to download the official PDF, CAD dimensions, and verified price list.",
                     category: "brochure_request",
+                    brochureId: 1,
+                    brochureTitle: "Orion One32 — Official Floor Plans & Project Dossier (PDF)",
                   })
                 }
                 className="flex w-full items-center justify-center gap-2 bg-[#0F243E] px-5 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-[#1B395F] cursor-pointer"
               >
-                <Download className="h-4 w-4 text-[#D9B675]" aria-hidden="true" />
-                <span>Download High-Res PDF</span>
+                <Lock className="h-4 w-4 text-[#D9B675]" aria-hidden="true" />
+                <span>Unlock & Download Official PDF</span>
               </button>
             )}
 
