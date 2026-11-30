@@ -94,12 +94,25 @@ export async function POST(request: NextRequest) {
     };
 
     const adminEmail = await resolveLeadNotificationEmail();
-    await sendTemplateEmail({
+    const adminSent = await sendTemplateEmail({
       templateKey: "admin_lead_notification",
       to: adminEmail,
       variables: vars,
       enquiryId,
       replyTo: data.email || undefined,
+      fallbackSubject: `New Site Visit Request — ${data.full_name} (${referenceCode})`,
+      fallbackText: [
+        `New site visit request received on Orion One32 Website`,
+        `Reference: ${referenceCode}`,
+        `Name: ${data.full_name}`,
+        `Phone: ${data.phone}`,
+        `Email: ${data.email || "Not provided"}`,
+        `Interest: ${vars.interest}`,
+        `Budget: ${vars.budget}`,
+        `Preferred Date: ${data.preferred_date}`,
+        `Preferred Time: ${data.preferred_time}`,
+        `Message: ${vars.message}`,
+      ].join("\n"),
     });
 
     if (data.email) {
@@ -108,6 +121,8 @@ export async function POST(request: NextRequest) {
         to: data.email,
         variables: vars,
         enquiryId,
+        fallbackSubject: `Site Visit Request Received — Orion One32 [${referenceCode}]`,
+        fallbackText: `Dear ${data.full_name},\n\nThank you for scheduling a site visit to Orion One32 on ${data.preferred_date} (${data.preferred_time}). Reference code: ${referenceCode}.`,
       });
     }
 
@@ -117,6 +132,7 @@ export async function POST(request: NextRequest) {
         enquiryId,
         visitId,
         referenceCode,
+        adminEmailStatus: adminSent.status,
         message: "Your private site visit has been requested. Our concierge will confirm shortly.",
       },
       { status: 201 }

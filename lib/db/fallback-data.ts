@@ -124,7 +124,18 @@ export const FALLBACK_SITE_CONFIG: SiteConfigBundle = {
     { id: 3, platform: "youtube", label: "YouTube", url: "https://www.youtube.com", icon_name: "Youtube" },
     { id: 4, platform: "facebook", label: "Facebook", url: "https://www.facebook.com", icon_name: "Facebook" },
   ],
-  popup: null,
+  popup: {
+    title: "Enquire Now — Orion One32",
+    subtitle:
+      "Register to unlock verified floor plans, unit pricing, payment schedules, and official brochures for Orion One32, Sector 132, Noida.",
+    image_url: "/images/gallery/highlights8.jpg",
+    cta_label: "Submit Enquiry",
+    trigger_type: "delay",
+    delay_seconds: 0,
+    scroll_percent: 50,
+    show_once_per_session: 0,
+    is_enabled: 1,
+  },
 };
 
 export const FALLBACK_HERO_BANNERS: HeroBanner[] = [

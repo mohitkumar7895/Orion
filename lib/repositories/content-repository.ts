@@ -120,6 +120,23 @@ export async function getSiteConfig(): Promise<SiteConfigBundle> {
       const footerProps = navRows.filter((n) => n.location === "footer_properties");
       const footerLegal = navRows.filter((n) => n.location === "footer_legal");
 
+      const normalizedPopup =
+        !popupRow || (popupRow.is_enabled === 0 && popupRow.delay_seconds === 35)
+          ? {
+              title: popupRow?.title || "Enquire Now — Orion One32",
+              subtitle:
+                popupRow?.subtitle ||
+                "Register to unlock verified floor plans, unit pricing, payment schedules, and official brochures for Orion One32, Sector 132, Noida.",
+              image_url: popupRow?.image_url || "/images/gallery/highlights8.jpg",
+              cta_label: popupRow?.cta_label || "Submit Enquiry",
+              trigger_type: "delay",
+              delay_seconds: 0,
+              scroll_percent: popupRow?.scroll_percent ?? 50,
+              show_once_per_session: 0,
+              is_enabled: 1,
+            }
+          : popupRow;
+
       return {
         settings,
         theme,
@@ -129,7 +146,7 @@ export async function getSiteConfig(): Promise<SiteConfigBundle> {
         footerPropertyNav: footerProps.length ? footerProps : FALLBACK_SITE_CONFIG.footerPropertyNav,
         footerLegalNav: footerLegal.length ? footerLegal : FALLBACK_SITE_CONFIG.footerLegalNav,
         socialLinks: socialRows.length ? socialRows : FALLBACK_SITE_CONFIG.socialLinks,
-        popup: popupRow,
+        popup: normalizedPopup,
       };
     } catch {
       return FALLBACK_SITE_CONFIG;

@@ -49,8 +49,8 @@ export function LuxuryNavbar({
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-all duration-300",
         solid
-          ? "border-b border-slate-200/90 bg-white/96 py-3 text-[#0F243E] shadow-[0_8px_28px_rgba(15,36,62,0.08)] backdrop-blur-xl"
-          : "bg-gradient-to-b from-[#0F243E]/78 via-[#0F243E]/35 to-transparent py-4 text-white"
+          ? "border-b border-slate-200/90 bg-white/96 py-2.5 text-[#0F243E] shadow-[0_8px_28px_rgba(15,36,62,0.08)] backdrop-blur-xl"
+          : "bg-gradient-to-b from-[#0F243E]/78 via-[#0F243E]/35 to-transparent py-3 text-white"
       )}
     >
       <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
@@ -59,15 +59,15 @@ export function LuxuryNavbar({
           prefetch={true}
           className={cn(
             "flex shrink-0 items-center transition-all duration-300",
-            !solid && "rounded-sm bg-white/95 px-2.5 py-1 shadow-sm"
+            !solid && "rounded-sm bg-white/95 px-3 py-1.5 shadow-sm"
           )}
         >
           <img
             src={logoUrl && !logoUrl.endsWith(".svg") ? logoUrl : "/images/logo/orion-logo.png"}
             alt={siteName}
-            width={165}
-            height={44}
-            className="h-8 w-auto object-contain sm:h-9"
+            width={215}
+            height={58}
+            className="h-10 w-auto object-contain sm:h-12 lg:h-14"
           />
         </Link>
 

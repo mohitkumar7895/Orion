@@ -12,7 +12,7 @@ export function LuxuryFooter({ config }: { config: SiteConfigBundle }) {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Brand Column */}
           <div className="lg:col-span-4">
-            <Link href="/" className="inline-block rounded-sm bg-white/95 px-3 py-1.5 shadow-sm">
+            <Link href="/" className="inline-block rounded-sm bg-white/95 px-3.5 py-2 shadow-sm">
               <img
                 src={
                   settings.logo_light_url && !settings.logo_light_url.endsWith(".svg")
@@ -20,10 +20,10 @@ export function LuxuryFooter({ config }: { config: SiteConfigBundle }) {
                     : "/images/logo/orion-logo.png"
                 }
                 alt={settings.site_name || "Orion One32"}
-                width={175}
-                height={46}
+                width={220}
+                height={60}
                 loading="lazy"
-                className="h-9 w-auto object-contain"
+                className="h-12 w-auto object-contain sm:h-14"
               />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-300">

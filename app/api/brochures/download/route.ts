@@ -76,7 +76,7 @@ export async function POST(request: NextRequest) {
     });
 
     const adminEmail = await resolveLeadNotificationEmail();
-    await sendTemplateEmail({
+    const adminSent = await sendTemplateEmail({
       templateKey: "admin_lead_notification",
       to: adminEmail,
       variables: {
@@ -91,6 +91,15 @@ export async function POST(request: NextRequest) {
       },
       enquiryId,
       replyTo: data.email || undefined,
+      fallbackSubject: `New Brochure/Price Request — ${data.full_name} (${referenceCode})`,
+      fallbackText: [
+        `New brochure / price list download registration on Orion One32 Website`,
+        `Reference: ${referenceCode}`,
+        `Document: ${brochure.title}`,
+        `Name: ${data.full_name}`,
+        `Phone: ${data.phone}`,
+        `Email: ${data.email || "Not provided"}`,
+      ].join("\n"),
     });
 
     if (data.email) {
@@ -103,12 +112,15 @@ export async function POST(request: NextRequest) {
           reference_code: referenceCode,
         },
         enquiryId,
+        fallbackSubject: `Your Orion One32 Document Request [${referenceCode}]`,
+        fallbackText: `Dear ${data.full_name},\n\nThank you for registering to access ${brochure.title}. Your reference code is ${referenceCode}.`,
       });
     }
 
     return NextResponse.json({
       success: true,
       referenceCode,
+      adminEmailStatus: adminSent.status,
       downloadUrl: brochure.file_url,
       documentTitle: brochure.title,
     });

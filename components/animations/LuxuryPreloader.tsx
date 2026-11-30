@@ -60,9 +60,9 @@ export function LuxuryPreloader({ enabled = true }: { enabled?: boolean }) {
         <img
           src="/images/logo/orion-logo.png"
           alt="Orion One32"
-          width={220}
-          height={60}
-          className="mx-auto h-14 w-auto object-contain sm:h-16"
+          width={260}
+          height={72}
+          className="mx-auto h-16 w-auto object-contain sm:h-20"
         />
         <p className="mt-3 text-[11px] uppercase tracking-[0.38em] text-[#0F243E]/70">
           Sector 132 · Noida Expressway

@@ -46,21 +46,32 @@ function interpolate(template: string, variables: Record<string, string>): strin
   });
 }
 
-function isSmtpConfigured(): boolean {
+function getSmtpPass(): string {
+  return (process.env.SMTP_PASSWORD || process.env.SMTP_PASS || "").trim();
+}
+
+export function isSmtpConfigured(): boolean {
   return Boolean(
-    process.env.SMTP_HOST &&
-      process.env.SMTP_PORT &&
-      process.env.SMTP_USER &&
-      process.env.SMTP_PASSWORD
+    process.env.SMTP_HOST?.trim() &&
+      process.env.SMTP_USER?.trim() &&
+      getSmtpPass()
   );
+}
+
+export function resolveSmtpFrom(): string {
+  const explicitFrom = process.env.SMTP_FROM?.trim();
+  if (explicitFrom) return explicitFrom;
+  const fromName = process.env.SMTP_FROM_NAME?.trim() || "Orion One32 Concierge";
+  const fromEmail = process.env.SMTP_FROM_EMAIL?.trim() || process.env.SMTP_USER?.trim() || DEFAULT_LEAD_NOTIFICATION_EMAIL;
+  return `"${fromName}" <${fromEmail}>`;
 }
 
 export async function sendTemplateEmail(
   params: SendTemplateEmailParams
 ): Promise<{ status: "sent" | "failed" | "skipped_unconfigured"; messageId?: string; error?: string }> {
   let subject = params.fallbackSubject || "Orion One32 Notification";
-  let bodyHtml = `<p>${params.fallbackText || "Thank you for contacting Orion One32."}</p>`;
   let bodyText = params.fallbackText || "Thank you for contacting Orion One32.";
+  let bodyHtml = `<p>${bodyText.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\n/g, "<br/>")}</p>`;
 
   try {
     const tpl = await queryOne<{
@@ -83,6 +94,7 @@ export async function sendTemplateEmail(
 
   // Never simulate successful email delivery when SMTP is unconfigured.
   if (!isSmtpConfigured()) {
+    console.warn(`[EmailService] SMTP not configured; skipped ${params.templateKey} to ${params.to}`);
     await logEmailResult({
       enquiryId: params.enquiryId ?? null,
       templateKey: params.templateKey,
@@ -95,21 +107,20 @@ export async function sendTemplateEmail(
   }
 
   try {
+    const port = Number(process.env.SMTP_PORT || 587);
+    const secure = process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465;
     const transporter = nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: Number(process.env.SMTP_PORT || 587),
-      secure: process.env.SMTP_SECURE === "true",
+      host: process.env.SMTP_HOST?.trim(),
+      port,
+      secure,
       auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASSWORD,
+        user: process.env.SMTP_USER?.trim(),
+        pass: getSmtpPass(),
       },
     });
 
-    const fromName = process.env.SMTP_FROM_NAME || "Orion One32 Concierge";
-    const fromEmail = process.env.SMTP_FROM_EMAIL || process.env.SMTP_USER!;
-
     const info = await transporter.sendMail({
-      from: `"${fromName}" <${fromEmail}>`,
+      from: resolveSmtpFrom(),
       to: params.to,
       replyTo: params.replyTo || undefined,
       subject,

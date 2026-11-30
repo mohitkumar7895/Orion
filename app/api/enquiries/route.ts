@@ -89,12 +89,24 @@ export async function POST(request: NextRequest) {
 
     // Trigger real SMTP notifications (logs honestly if SMTP is not configured)
     const adminEmail = await resolveLeadNotificationEmail();
-    await sendTemplateEmail({
+    const adminSent = await sendTemplateEmail({
       templateKey: "admin_lead_notification",
       to: adminEmail,
       variables: vars,
       enquiryId,
       replyTo: data.email || undefined,
+      fallbackSubject: `New Enquiry [${data.category}] — ${data.full_name} (${referenceCode})`,
+      fallbackText: [
+        `New lead received on Orion One32 Website`,
+        `Reference: ${referenceCode}`,
+        `Category: ${data.category}`,
+        `Name: ${data.full_name}`,
+        `Phone: ${data.phone}`,
+        `Email: ${data.email || "Not provided"}`,
+        `Interest: ${vars.interest}`,
+        `Budget: ${vars.budget}`,
+        `Message: ${vars.message}`,
+      ].join("\n"),
     });
 
     let userEmailStatus = "not_requested";
@@ -106,6 +118,8 @@ export async function POST(request: NextRequest) {
         to: data.email,
         variables: vars,
         enquiryId,
+        fallbackSubject: `Thank You for Your Enquiry — Orion One32 [${referenceCode}]`,
+        fallbackText: `Dear ${data.full_name},\n\nThank you for contacting Orion One32 (Sector 132, Noida). Your reference code is ${referenceCode}. Our advisory team will contact you shortly.\n\nRegards,\nOrion One32 Advisory Desk`,
       });
       userEmailStatus = sent.status;
     }
@@ -115,6 +129,7 @@ export async function POST(request: NextRequest) {
         success: true,
         id: enquiryId,
         referenceCode,
+        adminEmailStatus: adminSent.status,
         emailStatus: userEmailStatus,
         message: "Your enquiry has been recorded. Our advisory desk will contact you shortly.",
       },

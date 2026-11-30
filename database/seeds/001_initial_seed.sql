@@ -315,7 +315,7 @@ INSERT IGNORE INTO `email_templates` (`template_key`, `name`, `subject`, `body_h
 
 -- 19. Popup, Theme, Animation, Website & Social Settings
 INSERT IGNORE INTO `popup_settings` (`popup_key`, `title`, `subtitle`, `image_url`, `cta_label`, `trigger_type`, `delay_seconds`, `scroll_percent`, `show_once_per_session`, `is_enabled`) VALUES
-('vip_enquiry_popup', 'Request the Private Architectural Dossier', 'Receive verified floor plans, RERA documentation, and current commercial availability for Orion One32, Sector 132, Noida.', '/images/gallery/highlights8.jpg', 'Request Dossier', 'delay', 35, 55, 1, 0);
+('vip_enquiry_popup', 'Enquire Now — Orion One32', 'Register to unlock verified floor plans, unit pricing, payment schedules, and official brochures for Orion One32, Sector 132, Noida.', '/images/gallery/highlights8.jpg', 'Submit Enquiry', 'delay', 0, 50, 0, 1);
 
 INSERT IGNORE INTO `theme_settings` (`setting_key`, `setting_value`, `label`) VALUES
 ('color_midnight_black', '#0F243E', 'Royal Architectural Navy'),

@@ -6,7 +6,6 @@ import {
   ArrowUpRight,
   Building2,
   CheckCircle2,
-  Download,
   FileText,
   Lock,
   MapPin,

@@ -29,6 +29,8 @@ import { parsePositiveId } from "@/lib/utils/request";
 import {
   DEFAULT_LEAD_NOTIFICATION_EMAIL,
   isLegacyPlaceholderEmail,
+  isSmtpConfigured,
+  resolveSmtpFrom,
 } from "@/lib/services/email-service";
 
 describe("Zod Validation Schemas", () => {
@@ -235,5 +237,35 @@ describe("Dynamic SEO & Admin Registry Integrity", () => {
     expect(isLegacyPlaceholderEmail("   ")).toBe(true);
     expect(isLegacyPlaceholderEmail(null)).toBe(true);
     expect(isLegacyPlaceholderEmail("growthrealtechnoida@gmail.com")).toBe(false);
+  });
+
+  it("supports SMTP_PASS and SMTP_FROM alongside legacy SMTP env names", () => {
+    const prev = {
+      host: process.env.SMTP_HOST,
+      user: process.env.SMTP_USER,
+      pass: process.env.SMTP_PASS,
+      password: process.env.SMTP_PASSWORD,
+      from: process.env.SMTP_FROM,
+    };
+    try {
+      process.env.SMTP_HOST = "smtp.gmail.com";
+      process.env.SMTP_USER = "growthrealtechnoida@gmail.com";
+      delete process.env.SMTP_PASSWORD;
+      process.env.SMTP_PASS = "app-pass-value";
+      process.env.SMTP_FROM = "Growth Realtech Website <growthrealtechnoida@gmail.com>";
+      expect(isSmtpConfigured()).toBe(true);
+      expect(resolveSmtpFrom()).toBe("Growth Realtech Website <growthrealtechnoida@gmail.com>");
+    } finally {
+      if (prev.host !== undefined) process.env.SMTP_HOST = prev.host;
+      else delete process.env.SMTP_HOST;
+      if (prev.user !== undefined) process.env.SMTP_USER = prev.user;
+      else delete process.env.SMTP_USER;
+      if (prev.pass !== undefined) process.env.SMTP_PASS = prev.pass;
+      else delete process.env.SMTP_PASS;
+      if (prev.password !== undefined) process.env.SMTP_PASSWORD = prev.password;
+      else delete process.env.SMTP_PASSWORD;
+      if (prev.from !== undefined) process.env.SMTP_FROM = prev.from;
+      else delete process.env.SMTP_FROM;
+    }
   });
 });
