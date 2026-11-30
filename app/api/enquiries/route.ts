@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getDbErrorMessage, resetDbCircuit, withTransaction } from "@/lib/db/pool";
 import { checkRateLimit } from "@/lib/auth/session";
 import { enquirySchema } from "@/lib/validations/schemas";
-import { resolveLeadNotificationEmail, sendTemplateEmail } from "@/lib/services/email-service";
+import { sendAdminLeadNotification, sendTemplateEmail } from "@/lib/services/email-service";
 import { generateReferenceCode, getClientIp } from "@/lib/utils";
 import { readJsonBody } from "@/lib/utils/request";
 
@@ -84,31 +84,15 @@ export async function POST(request: NextRequest) {
       email: data.email || "Not provided",
       interest: data.interested_property_type || "Orion One32 Commercial Spaces",
       budget: data.budget_range || "Not specified",
+      source_page: data.source_page || "/",
       message: data.message || "—",
     };
 
     // Trigger real SMTP notifications (logs honestly if SMTP is not configured)
-    const adminEmail = await resolveLeadNotificationEmail();
-    const adminSent = await sendTemplateEmail({
-      templateKey: "admin_lead_notification",
-      to: adminEmail,
-      variables: vars,
+    const adminSent = await sendAdminLeadNotification({
       enquiryId,
       replyTo: data.email || undefined,
-      fallbackSubject: `Orion One32 Enquiry [${data.category}] — ${data.full_name} (${referenceCode})`,
-      fallbackText: [
-        `Orion One32 — Sector 132, Noida (orion132noida.in)`,
-        `New website enquiry routed to growthrealtechnoida@gmail.com`,
-        `Reference: ${referenceCode}`,
-        `Category: ${data.category}`,
-        `Source Page: ${data.source_page || "/"}`,
-        `Name: ${data.full_name}`,
-        `Phone: ${data.phone}`,
-        `Email: ${data.email || "Not provided"}`,
-        `Interest: ${vars.interest}`,
-        `Budget: ${vars.budget}`,
-        `Message: ${vars.message}`,
-      ].join("\n"),
+      variables: vars,
     });
 
     let userEmailStatus = "not_requested";

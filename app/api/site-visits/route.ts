@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getDbErrorMessage, resetDbCircuit, withTransaction } from "@/lib/db/pool";
 import { checkRateLimit } from "@/lib/auth/session";
 import { siteVisitSchema } from "@/lib/validations/schemas";
-import { resolveLeadNotificationEmail, sendTemplateEmail } from "@/lib/services/email-service";
+import { sendAdminLeadNotification, sendTemplateEmail } from "@/lib/services/email-service";
 import { generateReferenceCode, getClientIp } from "@/lib/utils";
 import { readJsonBody } from "@/lib/utils/request";
 
@@ -90,31 +90,14 @@ export async function POST(request: NextRequest) {
       budget: data.budget_range || "Not specified",
       visit_date: data.preferred_date,
       visit_time: data.preferred_time,
+      source_page: data.source_page || "/book-site-visit",
       message: data.message || "—",
     };
 
-    const adminEmail = await resolveLeadNotificationEmail();
-    const adminSent = await sendTemplateEmail({
-      templateKey: "admin_lead_notification",
-      to: adminEmail,
-      variables: vars,
+    const adminSent = await sendAdminLeadNotification({
       enquiryId,
       replyTo: data.email || undefined,
-      fallbackSubject: `Orion One32 Site Visit Request — ${data.full_name} (${referenceCode})`,
-      fallbackText: [
-        `Orion One32 — Sector 132, Noida (orion132noida.in)`,
-        `New site visit request routed to growthrealtechnoida@gmail.com`,
-        `Reference: ${referenceCode}`,
-        `Source Page: ${data.source_page || "/book-site-visit"}`,
-        `Name: ${data.full_name}`,
-        `Phone: ${data.phone}`,
-        `Email: ${data.email || "Not provided"}`,
-        `Interest: ${vars.interest}`,
-        `Budget: ${vars.budget}`,
-        `Preferred Date: ${data.preferred_date}`,
-        `Preferred Time: ${data.preferred_time}`,
-        `Message: ${vars.message}`,
-      ].join("\n"),
+      variables: vars,
     });
 
     if (data.email) {

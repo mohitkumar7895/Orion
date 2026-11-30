@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getDbErrorMessage, queryOne, resetDbCircuit, withTransaction } from "@/lib/db/pool";
 import { checkRateLimit } from "@/lib/auth/session";
 import { brochureDownloadSchema } from "@/lib/validations/schemas";
-import { resolveLeadNotificationEmail, sendTemplateEmail } from "@/lib/services/email-service";
+import { sendAdminLeadNotification, sendTemplateEmail } from "@/lib/services/email-service";
 import { generateReferenceCode, getClientIp } from "@/lib/utils";
 import { readJsonBody } from "@/lib/utils/request";
 
@@ -75,10 +75,9 @@ export async function POST(request: NextRequest) {
       return eId;
     });
 
-    const adminEmail = await resolveLeadNotificationEmail();
-    const adminSent = await sendTemplateEmail({
-      templateKey: "admin_lead_notification",
-      to: adminEmail,
+    const adminSent = await sendAdminLeadNotification({
+      enquiryId,
+      replyTo: data.email || undefined,
       variables: {
         reference_code: referenceCode,
         category: "brochure_request",
@@ -87,21 +86,9 @@ export async function POST(request: NextRequest) {
         email: data.email || "Not provided",
         interest: brochure.title,
         budget: "Not specified",
+        source_page: data.source_page || "/download-brochure",
         message: `Requested document download: ${brochure.title}`,
       },
-      enquiryId,
-      replyTo: data.email || undefined,
-      fallbackSubject: `Orion One32 Brochure/Price Request — ${data.full_name} (${referenceCode})`,
-      fallbackText: [
-        `Orion One32 — Sector 132, Noida (orion132noida.in)`,
-        `New brochure / price list download registration routed to growthrealtechnoida@gmail.com`,
-        `Reference: ${referenceCode}`,
-        `Source Page: ${data.source_page || "/download-brochure"}`,
-        `Document: ${brochure.title}`,
-        `Name: ${data.full_name}`,
-        `Phone: ${data.phone}`,
-        `Email: ${data.email || "Not provided"}`,
-      ].join("\n"),
     });
 
     if (data.email) {

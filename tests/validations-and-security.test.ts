@@ -27,6 +27,7 @@ import { ADMIN_RESOURCES } from "@/lib/services/admin-resource-registry";
 import { getDbErrorMessage, resolveDbConfig } from "@/lib/db/pool";
 import { parsePositiveId } from "@/lib/utils/request";
 import {
+  buildLeadNotificationEmail,
   DEFAULT_LEAD_NOTIFICATION_EMAIL,
   isLegacyPlaceholderEmail,
   isSmtpConfigured,
@@ -267,5 +268,32 @@ describe("Dynamic SEO & Admin Registry Integrity", () => {
       if (prev.from !== undefined) process.env.SMTP_FROM = prev.from;
       else delete process.env.SMTP_FROM;
     }
+  });
+
+  it("renders luxury Orion One32 HTML lead notification email with XSS escaping and action links", () => {
+    const rendered = buildLeadNotificationEmail({
+      reference_code: "ORION-261130-ABCD12",
+      category: "site_visit",
+      full_name: "Aarav <script>alert(1)</script>",
+      phone: "9811122334",
+      email: "aarav@corp.in",
+      interest: "High-Street Retail Shops",
+      budget: "₹1 Cr – ₹3 Cr",
+      visit_date: "2026-12-05",
+      visit_time: "11:00 AM – 12:30 PM",
+      source_page: "/retail-shops",
+      message: "Need floor plan & pricing",
+    });
+
+    expect(rendered.subject).toBe("Orion One32 Private Site Visit — Aarav <script>alert(1)</script> (ORION-261130-ABCD12)");
+    expect(rendered.html).toContain("ORION ONE32");
+    expect(rendered.html).toContain("#0F243E");
+    expect(rendered.html).toContain("#B88E4A");
+    expect(rendered.html).toContain("https://wa.me/919811122334");
+    expect(rendered.html).toContain("tel:9811122334");
+    expect(rendered.html).toContain("mailto:aarav@corp.in");
+    expect(rendered.html).toContain("2026-12-05");
+    expect(rendered.html).not.toContain("<script>");
+    expect(rendered.text).toContain("growthrealtechnoida@gmail.com");
   });
 });
