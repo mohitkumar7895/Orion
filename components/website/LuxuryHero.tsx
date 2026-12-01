@@ -43,6 +43,91 @@ export function LuxuryHero({ banners, reraNumber = "UPRERAPRJ960554" }: LuxuryHe
 
   if (!active) return null;
 
+  const isPosterSlide = active.media_url.includes("website-opening");
+
+  if (isPosterSlide) {
+    return (
+      <section
+        aria-label="Orion One32 Hero Showcase"
+        className="w-full bg-[#0F243E] pt-20 sm:pt-24"
+      >
+        <div className="mx-auto max-w-[1440px]">
+          <img
+            src={active.media_url}
+            alt={active.alt_text || active.title || "Orion One32 Sector 132 Noida"}
+            fetchPriority="high"
+            decoding="sync"
+            className="mx-auto h-auto max-h-[82dvh] w-full object-contain"
+          />
+        </div>
+
+        <div
+          ref={contentRef}
+          className="border-t border-white/15 bg-[#0F243E] px-5 py-5 text-white sm:px-8 lg:px-12"
+        >
+          <div className="mx-auto flex max-w-[1400px] flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium tracking-wider text-slate-100">
+              <span className="inline-flex items-center gap-1.5 text-[#E6C88B]">
+                <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                {active.location_label || "Plot No. A-9, Sector 132, Noida Expressway"}
+              </span>
+              <span className="text-white/35">|</span>
+              <span>UP RERA: {reraNumber}</span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              <LuxuryButton href={active.primary_cta_url || "#spaces"} variant="gold" size="sm">
+                <span>{active.primary_cta_label || "Explore Spaces"}</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </LuxuryButton>
+
+              <LuxuryButton
+                onClick={() =>
+                  openEnquiry({
+                    title: "Download Official Brochure",
+                    subtitle: "Access Orion One32 floor plans, specifications, and verified pricing.",
+                    category: "brochure_request",
+                    brochureId: 1,
+                    brochureTitle: "Orion One32 — Official Floor Plans & Project Dossier (PDF)",
+                  })
+                }
+                variant="outline"
+                size="sm"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>{active.secondary_cta_label || "Brochure"}</span>
+              </LuxuryButton>
+
+              <LuxuryButton href={active.tertiary_cta_url || "/book-site-visit"} variant="ivory" size="sm">
+                <Calendar className="h-4 w-4 text-[#B88E4A]" aria-hidden="true" />
+                <span>{active.tertiary_cta_label || "Book Site Visit"}</span>
+              </LuxuryButton>
+            </div>
+          </div>
+
+          {slides.length > 1 && (
+            <div className="mx-auto mt-4 flex max-w-[1400px] items-center gap-2.5" role="tablist" aria-label="Hero slides">
+              {slides.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={idx === activeIndex}
+                  aria-label={`View slide ${idx + 1}`}
+                  onClick={() => setActiveIndex(idx)}
+                  className={cn(
+                    "h-2 rounded-full transition-all duration-300 cursor-pointer",
+                    idx === activeIndex ? "w-8 bg-[#E6C88B]" : "w-2 bg-white/40 hover:bg-white/75"
+                  )}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       aria-label="Orion One32 Hero Showcase"

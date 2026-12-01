@@ -166,8 +166,7 @@ export function SiteVisitForm({
           <select {...register("interested_property_type")} className={inputCls}>
             <option value="Grade-A Office Spaces">Grade-A Office Spaces</option>
             <option value="High-Street Retail Shops">High-Street Retail Shops</option>
-            <option value="Luxury Studio Suites">Luxury Studio Suites</option>
-            <option value="Managed Coworking Spaces">Managed Coworking Spaces</option>
+            <option value="Luxury Office Suites / Office Studio">Luxury Office Suites / Office Studio</option>
             <option value="Food Court & Restaurants">Food Court & Restaurants</option>
           </select>
         </div>

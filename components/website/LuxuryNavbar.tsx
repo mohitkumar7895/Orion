@@ -73,7 +73,7 @@ export function LuxuryNavbar({
 
         {/* Single Semantic Navigation Landmark */}
         <nav aria-label="Primary" className="flex items-center gap-4">
-          <ul className="hidden items-center gap-6 xl:flex">
+          <ul className="hidden items-center gap-4 xl:flex 2xl:gap-5">
             {items.map((item) => {
               const hasChildren = Boolean(item.children && item.children.length > 0);
               const isCurrent = pathname === item.href;
@@ -94,7 +94,7 @@ export function LuxuryNavbar({
                       aria-controls={submenuId}
                       onClick={() => setOpenDropdownId(isOpen ? null : item.id)}
                       className={cn(
-                        "nav-link inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] transition hover:text-[#B88E4A] cursor-pointer",
+                        "nav-link inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.15em] transition hover:text-[#B88E4A] cursor-pointer",
                         solid ? "text-[#0F243E]" : "text-white/95"
                       )}
                     >
@@ -147,7 +147,7 @@ export function LuxuryNavbar({
                     prefetch={true}
                     aria-current={isCurrent ? "page" : undefined}
                     className={cn(
-                      "nav-link text-[11px] font-semibold uppercase tracking-[0.18em] transition hover:text-[#B88E4A]",
+                      "nav-link whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.15em] transition hover:text-[#B88E4A]",
                       solid ? "text-[#0F243E]" : "text-white/95"
                     )}
                   >

@@ -83,16 +83,16 @@ export const FALLBACK_SITE_CONFIG: SiteConfigBundle = {
       children: [
         { id: 4, menu_id: 1, parent_id: 3, label: "Office Spaces", href: "/office-spaces", open_in_new_tab: 0, is_cta: 0, sort_order: 1, is_active: 1 },
         { id: 5, menu_id: 1, parent_id: 3, label: "Retail Shops", href: "/retail-shops", open_in_new_tab: 0, is_cta: 0, sort_order: 2, is_active: 1 },
-        { id: 6, menu_id: 1, parent_id: 3, label: "Studio Suites", href: "/studio-apartments", open_in_new_tab: 0, is_cta: 0, sort_order: 3, is_active: 1 },
-        { id: 7, menu_id: 1, parent_id: 3, label: "Coworking Spaces", href: "/coworking-spaces", open_in_new_tab: 0, is_cta: 0, sort_order: 4, is_active: 1 },
-        { id: 8, menu_id: 1, parent_id: 3, label: "Food Court & Dining", href: "/food-court-restaurants", open_in_new_tab: 0, is_cta: 0, sort_order: 5, is_active: 1 },
+        { id: 6, menu_id: 1, parent_id: 3, label: "Office Studio / Suites", href: "/studio-apartments", open_in_new_tab: 0, is_cta: 0, sort_order: 3, is_active: 1 },
+        { id: 8, menu_id: 1, parent_id: 3, label: "Food Court & Dining", href: "/food-court-restaurants", open_in_new_tab: 0, is_cta: 0, sort_order: 4, is_active: 1 },
       ],
     },
     { id: 9, menu_id: 1, parent_id: null, label: "Amenities", href: "/amenities", open_in_new_tab: 0, is_cta: 0, sort_order: 4, is_active: 1 },
     { id: 10, menu_id: 1, parent_id: null, label: "Floor Plans", href: "/floor-plans", open_in_new_tab: 0, is_cta: 0, sort_order: 5, is_active: 1 },
     { id: 11, menu_id: 1, parent_id: null, label: "Location", href: "/location", open_in_new_tab: 0, is_cta: 0, sort_order: 6, is_active: 1 },
     { id: 12, menu_id: 1, parent_id: null, label: "Gallery", href: "/gallery", open_in_new_tab: 0, is_cta: 0, sort_order: 7, is_active: 1 },
-    { id: 13, menu_id: 1, parent_id: null, label: "Contact", href: "/contact", open_in_new_tab: 0, is_cta: 0, sort_order: 8, is_active: 1 },
+    { id: 14, menu_id: 1, parent_id: null, label: "Construction Updates", href: "/construction-updates", open_in_new_tab: 0, is_cta: 0, sort_order: 8, is_active: 1 },
+    { id: 13, menu_id: 1, parent_id: null, label: "Contact", href: "/contact", open_in_new_tab: 0, is_cta: 0, sort_order: 9, is_active: 1 },
   ],
   footerQuickNav: [
     { id: 20, menu_id: 2, parent_id: null, label: "About Orion One32", href: "/about", open_in_new_tab: 0, is_cta: 0, sort_order: 1, is_active: 1 },
@@ -109,9 +109,8 @@ export const FALLBACK_SITE_CONFIG: SiteConfigBundle = {
   footerPropertyNav: [
     { id: 30, menu_id: 3, parent_id: null, label: "Grade-A Office Spaces", href: "/office-spaces", open_in_new_tab: 0, is_cta: 0, sort_order: 1, is_active: 1 },
     { id: 31, menu_id: 3, parent_id: null, label: "High-Street Retail Shops", href: "/retail-shops", open_in_new_tab: 0, is_cta: 0, sort_order: 2, is_active: 1 },
-    { id: 32, menu_id: 3, parent_id: null, label: "Luxury Studio Suites", href: "/studio-apartments", open_in_new_tab: 0, is_cta: 0, sort_order: 3, is_active: 1 },
-    { id: 33, menu_id: 3, parent_id: null, label: "Managed Coworking", href: "/coworking-spaces", open_in_new_tab: 0, is_cta: 0, sort_order: 4, is_active: 1 },
-    { id: 34, menu_id: 3, parent_id: null, label: "Food Court & Restaurants", href: "/food-court-restaurants", open_in_new_tab: 0, is_cta: 0, sort_order: 5, is_active: 1 },
+    { id: 32, menu_id: 3, parent_id: null, label: "Luxury Office Suites / Office Studio", href: "/studio-apartments", open_in_new_tab: 0, is_cta: 0, sort_order: 3, is_active: 1 },
+    { id: 34, menu_id: 3, parent_id: null, label: "Food Court & Restaurants", href: "/food-court-restaurants", open_in_new_tab: 0, is_cta: 0, sort_order: 4, is_active: 1 },
   ],
   footerLegalNav: [
     { id: 40, menu_id: 4, parent_id: null, label: "Privacy Policy", href: "/privacy-policy", open_in_new_tab: 0, is_cta: 0, sort_order: 1, is_active: 1 },
@@ -124,33 +123,22 @@ export const FALLBACK_SITE_CONFIG: SiteConfigBundle = {
     { id: 3, platform: "youtube", label: "YouTube", url: "https://www.youtube.com", icon_name: "Youtube" },
     { id: 4, platform: "facebook", label: "Facebook", url: "https://www.facebook.com", icon_name: "Facebook" },
   ],
-  popup: {
-    title: "Enquire Now — Orion One32",
-    subtitle:
-      "Register to unlock verified floor plans, unit pricing, payment schedules, and official brochures for Orion One32, Sector 132, Noida.",
-    image_url: "/images/gallery/highlights8.jpg",
-    cta_label: "Submit Enquiry",
-    trigger_type: "delay",
-    delay_seconds: 0,
-    scroll_percent: 50,
-    show_once_per_session: 0,
-    is_enabled: 1,
-  },
+  popup: null,
 };
 
 export const FALLBACK_HERO_BANNERS: HeroBanner[] = [
   {
     id: 1,
-    title: "A Landmark Beyond Expectations",
+    title: "Orion One32 · Ready To Move In Soon",
     eyebrow: "ORION ONE32 · SECTOR 132, NOIDA",
     subtitle:
-      "Discover a new dimension of Grade-A IT/ITeS office spaces, India's First Freeport European high-street retail, and luxury serviced suites along the Noida-Greater Noida Expressway.",
+      "A Premium Mixed-Use Destination — Investment Starts from ₹45 Lacs Onwards*. Retail Shops, Office Spaces & Premium Studio Units.",
     location_label: "Plot No. A-9, Sector 132, Noida Expressway",
     media_type: "image",
-    media_url: "/images/gallery/highlights8.jpg",
+    media_url: "/images/hero/website-opening.jpeg",
     mobile_media_url: null,
     poster_url: null,
-    alt_text: "Orion One32 Sector 132 Noida iconic entrance arch, curved glass corporate tower and European high-street exterior",
+    alt_text: "Orion One32 Sector 132 Noida — Ready to Move In Soon, Investment Starts from ₹45 Lacs Onwards",
     primary_cta_label: "Explore Spaces",
     primary_cta_url: "#spaces",
     secondary_cta_label: "Download Brochure",
@@ -222,22 +210,21 @@ export const FALLBACK_HIGHLIGHTS: ProjectHighlight[] = [
 export const FALLBACK_CATEGORIES: PropertyCategory[] = [
   { id: 1, name: "Office Spaces", slug: "office-spaces", tagline: "Grade-A IT/ITeS Workspaces", description: "Column-free modular office suites crafted for multinational enterprises.", featured_image_url: "/photo%20orion/photo/images.jpg", icon_name: "Briefcase", route_path: "/office-spaces", sort_order: 1, is_active: 1 },
   { id: 2, name: "Retail Shops", slug: "retail-shops", tagline: "India's First Freeport European High-Street", description: "Double-height high-street retail spaces overlooking a grand central courtyard.", featured_image_url: "/photo%20orion/photo/images%20(2).jpg", icon_name: "Store", route_path: "/retail-shops", sort_order: 2, is_active: 1 },
-  { id: 3, name: "Studio Apartments / Suites", slug: "studio-apartments", tagline: "Luxury Serviced Commercial Suites", description: "Contemporary furnished studio suites with private balconies for executive stays.", featured_image_url: "/images/amenities/central-courtyard.jpg", icon_name: "BedDouble", route_path: "/studio-apartments", sort_order: 3, is_active: 1 },
-  { id: 4, name: "Coworking Spaces", slug: "coworking-spaces", tagline: "Flexible Managed Workspaces", description: "Plug-and-play executive coworking suites and conference lounges.", featured_image_url: "/images/project/architectural-experience.jpg", icon_name: "Users", route_path: "/coworking-spaces", sort_order: 4, is_active: 1 },
-  { id: 5, name: "Food Court & Restaurants", slug: "food-court-restaurants", tagline: "Culinary & Fine Dining Destination", description: "Multi-cuisine pavilions, lakeside cafes, and flagship dining venues.", featured_image_url: "/images/retail/food-court-dining.jpg", icon_name: "UtensilsCrossed", route_path: "/food-court-restaurants", sort_order: 5, is_active: 1 },
+  { id: 3, name: "Office Studio / Luxury Suites", slug: "studio-apartments", tagline: "Luxury Serviced Office Suites", description: "Contemporary furnished office studio suites with private balconies for executive stays.", featured_image_url: "/images/amenities/central-courtyard.jpg", icon_name: "BedDouble", route_path: "/studio-apartments", sort_order: 3, is_active: 1 },
+  { id: 5, name: "Food Court & Restaurants", slug: "food-court-restaurants", tagline: "Culinary & Fine Dining Destination", description: "Multi-cuisine pavilions, lakeside cafes, and flagship dining venues.", featured_image_url: "/images/retail/food-court-dining.jpg", icon_name: "UtensilsCrossed", route_path: "/food-court-restaurants", sort_order: 4, is_active: 1 },
 ];
 
 export const FALLBACK_PROPERTIES: Property[] = [
   {
     id: 1, category_id: 1, category_name: "Office Spaces", category_slug: "office-spaces",
-    title: "Grade-A IT/ITeS Corporate Office Suites", slug: "grade-a-office-suites",
+    title: "Grade-A IT/ITeS Corporate Office", slug: "grade-a-office-suites",
     short_description: "Flexible column-free corporate offices with double-height arrival lobbies, air-cooled corridors, and LEED Gold-rated infrastructure.",
-    full_description: "<p>Engineered for global IT/ITeS enterprises and discerning corporate occupiers, Orion One32 Grade-A Office Suites combine expansive natural daylight, column-free structural grids, dedicated corporate drop-offs, and 24x7 building management systems.</p>",
-    unit_size_label: "535 – 5,000+ Sq. Ft.", min_area_sqft: 535, max_area_sqft: 5000,
+    full_description: "<p>Engineered for global IT/ITeS enterprises and discerning corporate occupiers, Orion One32 Grade-A Corporate Offices combine expansive natural daylight, column-free structural grids, dedicated corporate drop-offs, and 24x7 building management systems.</p>",
+    unit_size_label: "469 – 1,600 sq.ft", min_area_sqft: 469, max_area_sqft: 1600,
     starting_price_label: "Price on Request", price_numeric: null, floor_level: "G+19 Corporate Tower",
     tower_block: "Tower A & IT Blocks", possession_status: "Phased Commercial Delivery",
     availability_status: "available", featured_image_url: "/photo%20orion/photo/images.jpg",
-    floor_plan_url: "/images/floor-plans/office-floor-plan.jpg", brochure_url: "/photo%20orion/photo/orion-floor.pdf",
+    floor_plan_url: "/images/floor-plans/office-layouts.jpeg", brochure_url: "/photo%20orion/photo/orion-floor.pdf",
     rera_number: "UPRERAPRJ960554", is_featured: 1, is_published: 1, sort_order: 1,
     meta_title: "Grade-A Office Spaces | Orion One32, Sector 132 Noida",
     meta_description: "Explore LEED Gold-rated Grade-A IT/ITeS office suites at Orion One32, Sector 132, Noida.",
@@ -261,7 +248,7 @@ export const FALLBACK_PROPERTIES: Property[] = [
     starting_price_label: "Price on Request", price_numeric: null, floor_level: "Lower Ground, Ground & First",
     tower_block: "High-Street Promenade", possession_status: "Phased Commercial Possession",
     availability_status: "available", featured_image_url: "/photo%20orion/photo/images%20(2).jpg",
-    floor_plan_url: "/images/floor-plans/retail-floor-plan.jpg", brochure_url: "/photo%20orion/photo/orion-floor.pdf",
+    floor_plan_url: "/images/floor-plans/ground-floor.jpeg", brochure_url: "/photo%20orion/photo/orion-floor.pdf",
     rera_number: "UPRERAPRJ960554", is_featured: 1, is_published: 1, sort_order: 2,
     meta_title: "High-Street Retail Shops | Orion One32, Sector 132 Noida",
     meta_description: "Double-height European high-street and lake-facing retail shops at Orion One32, Sector 132 Noida.",
@@ -272,44 +259,30 @@ export const FALLBACK_PROPERTIES: Property[] = [
     ],
   },
   {
-    id: 3, category_id: 3, category_name: "Studio Apartments / Suites", category_slug: "studio-apartments",
-    title: "Luxury Executive Studio Suites", slug: "luxury-studio-suites",
-    short_description: "Thoughtfully appointed serviced studio suites with private balconies, concierge access, and effortless walk-to-work integration.",
-    full_description: "<p>Designed for visiting executives and business leaders working along the Noida-Greater Noida Expressway, Orion One32 Studio Suites pair refined interiors with hospitality-grade conveniences.</p>",
-    unit_size_label: "530 – 850 Sq. Ft.", min_area_sqft: 530, max_area_sqft: 850,
+    id: 3, category_id: 3, category_name: "Office Studio / Luxury Suites", category_slug: "studio-apartments",
+    title: "Luxury Office Suites / Office Studio", slug: "luxury-studio-suites",
+    short_description: "Thoughtfully appointed serviced office studio suites with private balconies, concierge access, and effortless walk-to-work integration.",
+    full_description: "<p>Designed for visiting executives and business leaders working along the Noida-Greater Noida Expressway, Orion One32 Luxury Office Suites / Office Studio pair refined interiors with hospitality-grade conveniences.</p>",
+    unit_size_label: "495 – 987 Sq. ft.", min_area_sqft: 495, max_area_sqft: 987,
     starting_price_label: "Price on Request", price_numeric: null, floor_level: "Dedicated Hospitality Levels",
     tower_block: "Executive Suites Wing", possession_status: "Under Construction",
     availability_status: "limited", featured_image_url: "/images/amenities/central-courtyard.jpg",
-    floor_plan_url: "/images/floor-plans/studio-floor-plan.jpg", brochure_url: "/photo%20orion/photo/orion-floor.pdf",
+    floor_plan_url: "/images/floor-plans/studio-floor-layout.jpeg", brochure_url: "/photo%20orion/photo/orion-floor.pdf",
     rera_number: "UPRERAPRJ960554", is_featured: 1, is_published: 1, sort_order: 3,
-    meta_title: "Luxury Studio Suites | Orion One32, Sector 132 Noida",
-    meta_description: "Serviced commercial studio suites at Orion One32, Sector 132 Noida Expressway.",
-  },
-  {
-    id: 4, category_id: 4, category_name: "Coworking Spaces", category_slug: "coworking-spaces",
-    title: "Managed Executive Coworking Suites", slug: "executive-coworking-spaces",
-    short_description: "Agile, fully serviced enterprise coworking zones with acoustic boardrooms, fiber redundancy, and collaborative lounges.",
-    full_description: "<p>Tailored for high-growth technology startups, satellite enterprise teams, and consulting practices seeking immediate prestige in Sector 132 CBD.</p>",
-    unit_size_label: "Flexible Desks & Cabins", min_area_sqft: 250, max_area_sqft: 2500,
-    starting_price_label: "Price on Request", price_numeric: null, floor_level: "Enterprise Levels",
-    tower_block: "Tower A", possession_status: "Enquire for Allocation",
-    availability_status: "available", featured_image_url: "/images/project/architectural-experience.jpg",
-    floor_plan_url: "/images/floor-plans/office-floor-plan.jpg", brochure_url: "/photo%20orion/photo/orion-floor.pdf",
-    rera_number: "UPRERAPRJ960554", is_featured: 1, is_published: 1, sort_order: 4,
-    meta_title: "Coworking Spaces | Orion One32, Sector 132 Noida",
-    meta_description: "Managed executive coworking spaces at Orion One32, Sector 132 Noida.",
+    meta_title: "Luxury Office Suites / Office Studio | Orion One32, Sector 132 Noida",
+    meta_description: "Luxury office suites and commercial office studio at Orion One32, Sector 132 Noida Expressway.",
   },
   {
     id: 5, category_id: 5, category_name: "Food Court & Restaurants", category_slug: "food-court-restaurants",
     title: "Flagship Food Court & Waterfront Dining", slug: "food-court-restaurants",
     short_description: "Curated multi-cuisine food court kiosks, al-fresco cafes, and signature restaurant spaces overlooking the central plaza.",
     full_description: "<p>Created as the culinary destination of Sector 132 Noida, uniting fine dining terraces, specialty cafes, and high-capacity food courts overlooking water bodies.</p>",
-    unit_size_label: "400 – 3,500 Sq. Ft.", min_area_sqft: 400, max_area_sqft: 3500,
+    unit_size_label: "200 – 2,000 Sq. ft.", min_area_sqft: 200, max_area_sqft: 2000,
     starting_price_label: "Price on Request", price_numeric: null, floor_level: "Plaza & Upper Dining",
     tower_block: "Central Courtyard Pavilion", possession_status: "Phased Delivery",
     availability_status: "available", featured_image_url: "/images/retail/food-court-dining.jpg",
-    floor_plan_url: "/images/floor-plans/retail-floor-plan.jpg", brochure_url: "/photo%20orion/photo/orion-floor.pdf",
-    rera_number: "UPRERAPRJ960554", is_featured: 1, is_published: 1, sort_order: 5,
+    floor_plan_url: "/images/floor-plans/food-court-layout.jpeg", brochure_url: "/photo%20orion/photo/orion-floor.pdf",
+    rera_number: "UPRERAPRJ960554", is_featured: 1, is_published: 1, sort_order: 4,
     meta_title: "Food Court & Restaurants | Orion One32, Sector 132 Noida",
     meta_description: "Culinary pavilion, restaurants and food court spaces at Orion One32, Sector 132 Noida.",
   },
@@ -342,6 +315,26 @@ export const FALLBACK_GALLERY_CATEGORIES: GalleryCategory[] = [
   { id: 9, name: "Night Views", slug: "night-views", sort_order: 9, is_active: 1 },
 ];
 
+export const CONSTRUCTION_GALLERY_IMAGES: GalleryImage[] = Array.from({ length: 19 }, (_, idx) => {
+  const num = String(idx + 1).padStart(2, "0");
+  return {
+    id: 900 + idx + 1,
+    category_id: 8,
+    category_name: "Construction",
+    category_slug: "construction",
+    title: `Orion One32 — On-Site Construction View ${num}`,
+    caption: "Actual site construction progress at Plot No. A-9, Sector 132, Noida Expressway.",
+    media_type: "image",
+    image_url: `/images/construction/construction-${num}.jpeg`,
+    video_url: null,
+    alt_text: `Orion One32 Sector 132 Noida on-site construction progress photo ${num}`,
+    aspect_ratio: "landscape",
+    is_featured: 1,
+    is_active: 1,
+    sort_order: 100 + idx + 1,
+  };
+});
+
 export const FALLBACK_GALLERY_IMAGES: GalleryImage[] = [
   { id: 1, category_id: 1, category_name: "Exterior", category_slug: "exterior", title: "Orion One32 Grand Arch & Tower Elevation", caption: "Iconic European entrance arch and curved glass corporate tower along Noida Expressway.", media_type: "image", image_url: "/images/gallery/highlights8.jpg", video_url: null, alt_text: "Orion One32 grand European entrance arch and curved glass tower", aspect_ratio: "wide", is_featured: 1, is_active: 1, sort_order: 1 },
   { id: 2, category_id: 9, category_name: "Night Views", category_slug: "night-views", title: "Illuminated European Courtyard Aerial", caption: "Evening overview of the grand central plaza, fountains, and Freeport Retail boulevards.", media_type: "image", image_url: "/images/gallery/highlights2.jpg", video_url: null, alt_text: "Orion One32 illuminated central courtyard and European retail twilight view", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 2 },
@@ -359,6 +352,7 @@ export const FALLBACK_GALLERY_IMAGES: GalleryImage[] = [
   { id: 14, category_id: 6, category_name: "Landscape", category_slug: "landscape", title: "12,000 Sq. M. Central Courtyard", caption: "Symmetrical European promenade with illuminated reflection pools and palm-lined stone walkways.", media_type: "image", image_url: "/images/amenities/central-courtyard.jpg", video_url: null, alt_text: "Orion One32 illuminated central courtyard and mirror pools", aspect_ratio: "wide", is_featured: 1, is_active: 1, sort_order: 14 },
   { id: 15, category_id: 7, category_name: "Amenities", category_slug: "amenities", title: "Waterfront Culinary Pavilion & Fine Dining", caption: "Golden-hour al-fresco restaurants and luxury cafes overlooking tranquil water bodies.", media_type: "image", image_url: "/images/retail/food-court-dining.jpg", video_url: null, alt_text: "Orion One32 waterfront fine dining pavilion", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 15 },
   { id: 16, category_id: 2, category_name: "Interior", category_slug: "interior", title: "Nocturnal Architectural Facade & Reflection Pool", caption: "Curved teal-glass and champagne-bronze tower rising over a serene reflection basin.", media_type: "image", image_url: "/images/project/architectural-experience.jpg", video_url: null, alt_text: "Orion One32 twilight architectural reflection view", aspect_ratio: "landscape", is_featured: 1, is_active: 1, sort_order: 16 },
+  ...CONSTRUCTION_GALLERY_IMAGES,
 ];
 
 export const FALLBACK_MASTER_PLANS: MasterPlan[] = [
@@ -368,7 +362,7 @@ export const FALLBACK_MASTER_PLANS: MasterPlan[] = [
     subtitle: "Plot No. A-9, Sector 132, Noida Expressway",
     description:
       "A meticulously zoned 10-acre commercial campus balancing dedicated corporate office blocks (Tower A & Tower B), Freeport European high-street retail boulevards, lakeside dining plazas, and serviced studio wings around a central green courtyard.",
-    image_url: "/images/floor-plans/site-layout-plan.jpg",
+    image_url: "/images/floor-plans/site-plan.jpeg",
     pdf_url: "/photo%20orion/photo/orion-floor.pdf",
     total_area_label: "~10 Acres",
     open_space_label: "~70% Open & Landscaped Area",
@@ -376,7 +370,7 @@ export const FALLBACK_MASTER_PLANS: MasterPlan[] = [
       "Tower A & Tower B — Grade-A IT/ITeS Office Blocks",
       "Freeport European High-Street & Lake-Facing Retail",
       "12,000 Sq. M. Central Courtyard & Water Bodies",
-      "Executive Studio Suites & Hospitality Wing",
+      "Luxury Office Suites / Office Studio Wing",
       "60 Mtr. Wide Road Frontage & Multi-Level Basement Parking",
     ],
     is_active: 1,
@@ -385,10 +379,13 @@ export const FALLBACK_MASTER_PLANS: MasterPlan[] = [
 ];
 
 export const FALLBACK_FLOOR_PLANS: FloorPlan[] = [
-  { id: 1, property_id: null, category: "master", title: "Complete Campus Master Plan", floor_label: "Site Level", area_label: "~10 Acres", description: "Official site layout showing Freeport Retail zones, Tower A & Tower B, Step By Step School frontage, and 60 mtr. wide road.", image_url: "/images/floor-plans/site-layout-plan.jpg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 1 },
-  { id: 2, property_id: 1, category: "office", title: "Typical Grade-A Office Floor Plate", floor_label: "Tower A · Typical Floors", area_label: "535 – 5,000+ Sq. Ft.", description: "Modular column-free layout with air-cooled corridors and wet-point provisions.", image_url: "/images/floor-plans/office-floor-plan.jpg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 2 },
-  { id: 3, property_id: 2, category: "retail", title: "Ground & Upper High-Street Retail Plan", floor_label: "Lower Ground, Ground & First", area_label: "387 – 2,200 Sq. Ft.", description: "Double-height retail bays facing the central courtyard and reflection pools.", image_url: "/images/floor-plans/retail-floor-plan.jpg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 3 },
-  { id: 4, property_id: 3, category: "studio", title: "Executive Studio Suite Layout", floor_label: "Hospitality Levels", area_label: "530 – 850 Sq. Ft.", description: "Efficient suite blueprint featuring living bay, pantry niche, bath, and balcony.", image_url: "/images/floor-plans/studio-floor-plan.jpg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 4 },
+  { id: 1, property_id: null, category: "master", title: "Site Plan — Orion One32 Campus", floor_label: "Master Site Layout", area_label: "~10 Acres", description: "Official site layout showing Freeport Retail zones, Tower A & Tower B, Step By Step School frontage, and 60 mtr. wide road.", image_url: "/images/floor-plans/site-plan.jpeg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 1 },
+  { id: 2, property_id: 1, category: "office", title: "Office Layouts — Typical Floor Plate", floor_label: "Tower A · Corporate Office Levels", area_label: "469 – 1,600 sq.ft", description: "Modular column-free corporate office layout with private corridor, lobbies, and wet-point provisions.", image_url: "/images/floor-plans/office-layouts.jpeg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 2 },
+  { id: 3, property_id: 2, category: "retail", title: "Ground Floor — High-Street Retail", floor_label: "Ground Floor Plan", area_label: "387 – 2,200 Sq. Ft.", description: "Double-height ground floor retail units facing the central landscaped courtyard and water promenade.", image_url: "/images/floor-plans/ground-floor.jpeg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 3 },
+  { id: 4, property_id: 2, category: "retail", title: "Retail Layout — Central Promenade", floor_label: "Retail & Courtyard Grid", area_label: "387 – 2,200 Sq. Ft.", description: "Detailed ground floor retail unit distribution around central water bodies, Tower A & Tower B.", image_url: "/images/floor-plans/retail-layout.jpeg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 4 },
+  { id: 5, property_id: 5, category: "retail", title: "Food Court & First Floor Layout", floor_label: "First Floor · Food Court & Retail", area_label: "200 – 2,000 Sq. ft.", description: "First floor layout showcasing food court seating terraces, restaurant spaces, and retail units.", image_url: "/images/floor-plans/food-court-layout.jpeg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 5 },
+  { id: 6, property_id: 3, category: "studio", title: "Studio Floor Layout — Tower B (14th–25th)", floor_label: "Tower B · 14th to 25th Floor", area_label: "495 – 987 Sq. ft.", description: "Typical office / service apartment floor layout for Tower B featuring modular luxury suites.", image_url: "/images/floor-plans/studio-floor-layout.jpeg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 6 },
+  { id: 7, property_id: 3, category: "studio", title: "Studio Layout — Suites Modules (3×9m)", floor_label: "Suite Unit Blueprints R5 – R8", area_label: "495 – 987 Sq. ft.", description: "Detailed Duo, Comfort, Business, and Start-Up suite layouts with balcony, pantry, and private bath.", image_url: "/images/floor-plans/studio-layout.jpeg", pdf_url: "/photo%20orion/photo/orion-floor.pdf", is_active: 1, sort_order: 7 },
 ];
 
 export const FALLBACK_PAYMENT_PLANS: PaymentPlan[] = [
@@ -438,9 +435,9 @@ export const FALLBACK_BROCHURES: Brochure[] = [
 ];
 
 export const FALLBACK_CONSTRUCTION_UPDATES: ConstructionUpdate[] = [
-  { id: 1, title: "Tower A Superstructure & Facade Engineering Milestone", update_date: "2026-09-15", phase_label: "Phase I · Corporate Tower", description: "Superstructure civil works and high-performance curtain-wall glazing installation progressing on schedule across upper office levels.", progress_percentage: 82, cover_image_url: "/photo%20orion/photo/about-freeport-office.jpg", video_url: null, is_published: 1, sort_order: 1 },
-  { id: 2, title: "Central Courtyard Hardscaping & Water Feature Civil Works", update_date: "2026-07-20", phase_label: "Landscape & Promenade", description: "Waterproofing, reflection-pool basins, and European boulevard stone paving underway in the central plaza.", progress_percentage: 68, cover_image_url: "/images/amenities/central-courtyard.jpg", video_url: null, is_published: 1, sort_order: 2 },
-  { id: 3, title: "Multi-Level Basement Parking & Facade Lighting Integration", update_date: "2026-05-10", phase_label: "Infrastructure & MEP", description: "Basement slab finishing, fire-suppression risers, HVAC chillers, and nocturnal lighting preparation advancing.", progress_percentage: 90, cover_image_url: "/images/project/architectural-experience.jpg", video_url: null, is_published: 1, sort_order: 3 },
+  { id: 1, title: "Tower A & Exterior Glazing — On-Site Progress", update_date: "2026-11-30", phase_label: "Phase I · Corporate Tower & Facade", description: "High-rise glass facade, structural steel frames, and commercial high-street frontage advancing rapidly on site.", progress_percentage: 86, cover_image_url: "/images/construction/construction-19.jpeg", video_url: null, is_published: 1, sort_order: 1 },
+  { id: 2, title: "Central Courtyard & Retail Promenade Framing", update_date: "2026-11-30", phase_label: "Landscape & Retail Promenade", description: "Structural steel framing, European archway facades, and central courtyard fountain basins constructed on site.", progress_percentage: 78, cover_image_url: "/images/construction/construction-01.jpeg", video_url: null, is_published: 1, sort_order: 2 },
+  { id: 3, title: "Interior Lift Lobbies & Granite Corridor Finishing", update_date: "2026-11-30", phase_label: "Interiors & MEP Finishing", description: "Granite lift-lobby cladding, OTIS elevator installations, flooring, and interior services nearing completion.", progress_percentage: 92, cover_image_url: "/images/construction/construction-05.jpeg", video_url: null, is_published: 1, sort_order: 3 },
 ];
 
 export const FALLBACK_LANDMARKS: LocationLandmark[] = [

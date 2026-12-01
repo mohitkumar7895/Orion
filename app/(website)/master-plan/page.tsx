@@ -41,8 +41,8 @@ export default async function MasterPlanPage() {
             <div className="lg:col-span-8">
               <div className="overflow-hidden border border-[#9B7954]/30 bg-white p-3 shadow-sm">
                 <img
-                  src={plan?.image_url || "/images/floor-plans/site-layout-plan.jpg"}
-                  alt={plan?.title || "Orion One32 Official Site Layout Plan"}
+                  src={plan?.image_url || "/images/floor-plans/site-plan.jpeg"}
+                  alt={plan?.title || "Orion One32 Official Site Plan"}
                   className="w-full object-contain"
                 />
               </div>

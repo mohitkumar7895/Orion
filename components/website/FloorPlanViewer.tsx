@@ -90,6 +90,29 @@ export function FloorPlanViewer({ plans }: { plans: FloorPlan[] }) {
         )}
       </div>
 
+      {catPlans.length > 1 && (
+        <div className="no-scrollbar flex flex-nowrap items-center gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
+          {catPlans.map((fp) => (
+            <button
+              key={fp.id}
+              type="button"
+              onClick={() => {
+                setSelectedPlanId(fp.id);
+                setZoom(1);
+              }}
+              className={cn(
+                "shrink-0 border px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition cursor-pointer",
+                fp.id === current.id
+                  ? "border-[#B88E4A] bg-[#B88E4A] text-white"
+                  : "border-slate-300 bg-white text-[#0F243E] hover:border-[#0F243E]"
+              )}
+            >
+              {fp.title}
+            </button>
+          ))}
+        </div>
+      )}
+
       {/* Viewer Surface */}
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         <div className="lg:col-span-8">

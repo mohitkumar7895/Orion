@@ -1,6 +1,7 @@
 import { query, queryOne } from "@/lib/db/pool";
 import { cachedFetch } from "@/lib/cache/content-cache";
 import {
+  CONSTRUCTION_GALLERY_IMAGES,
   FALLBACK_AMENITIES,
   FALLBACK_BLOGS,
   FALLBACK_BROCHURES,
@@ -120,33 +121,45 @@ export async function getSiteConfig(): Promise<SiteConfigBundle> {
       const footerProps = navRows.filter((n) => n.location === "footer_properties");
       const footerLegal = navRows.filter((n) => n.location === "footer_legal");
 
-      const normalizedPopup =
-        !popupRow || (popupRow.is_enabled === 0 && popupRow.delay_seconds === 35)
-          ? {
-              title: popupRow?.title || "Enquire Now — Orion One32",
-              subtitle:
-                popupRow?.subtitle ||
-                "Register to unlock verified floor plans, unit pricing, payment schedules, and official brochures for Orion One32, Sector 132, Noida.",
-              image_url: popupRow?.image_url || "/images/gallery/highlights8.jpg",
-              cta_label: popupRow?.cta_label || "Submit Enquiry",
-              trigger_type: "delay",
-              delay_seconds: 0,
-              scroll_percent: popupRow?.scroll_percent ?? 50,
-              show_once_per_session: 0,
-              is_enabled: 1,
-            }
-          : popupRow;
+      const filteredHeader = headerItems
+        .filter((n) => n.href !== "/coworking-spaces")
+        .map((n) => (n.href === "/studio-apartments" ? { ...n, label: "Office Studio / Suites" } : n));
+
+      const hasConstructionNav = filteredHeader.some((n) => n.href === "/construction-updates");
+      if (!hasConstructionNav && filteredHeader.length > 0) {
+        const contactIdx = filteredHeader.findIndex((n) => n.href === "/contact");
+        const constructionNavItem: NavigationItem & { location: string } = {
+          id: 9014,
+          menu_id: 1,
+          parent_id: null,
+          label: "Construction Updates",
+          href: "/construction-updates",
+          open_in_new_tab: 0,
+          is_cta: 0,
+          sort_order: 8,
+          is_active: 1,
+          location: "header",
+        };
+        if (contactIdx >= 0) filteredHeader.splice(contactIdx, 0, constructionNavItem);
+        else filteredHeader.push(constructionNavItem);
+      }
+
+      const filteredFooterProps = footerProps
+        .filter((n) => n.href !== "/coworking-spaces")
+        .map((n) =>
+          n.href === "/studio-apartments" ? { ...n, label: "Luxury Office Suites / Office Studio" } : n
+        );
 
       return {
         settings,
         theme,
         animations,
-        headerNav: headerItems.length ? buildNavTree(headerItems) : FALLBACK_SITE_CONFIG.headerNav,
+        headerNav: filteredHeader.length ? buildNavTree(filteredHeader) : FALLBACK_SITE_CONFIG.headerNav,
         footerQuickNav: footerQuick.length ? footerQuick : FALLBACK_SITE_CONFIG.footerQuickNav,
-        footerPropertyNav: footerProps.length ? footerProps : FALLBACK_SITE_CONFIG.footerPropertyNav,
+        footerPropertyNav: filteredFooterProps.length ? filteredFooterProps : FALLBACK_SITE_CONFIG.footerPropertyNav,
         footerLegalNav: footerLegal.length ? footerLegal : FALLBACK_SITE_CONFIG.footerLegalNav,
         socialLinks: socialRows.length ? socialRows : FALLBACK_SITE_CONFIG.socialLinks,
-        popup: normalizedPopup,
+        popup: popupRow,
       };
     } catch {
       return FALLBACK_SITE_CONFIG;
@@ -160,7 +173,12 @@ export async function getHeroBanners(): Promise<HeroBanner[]> {
       const rows = await query<HeroBanner>(
         "SELECT * FROM hero_banners WHERE is_active = 1 ORDER BY sort_order ASC, id ASC"
       );
-      return rows.length ? rows : FALLBACK_HERO_BANNERS;
+      if (!rows.length) return FALLBACK_HERO_BANNERS;
+      return rows.map((b, idx) =>
+        idx === 0 && (b.media_url.includes("highlights8.jpg") || b.media_url.includes("hero-main.svg"))
+          ? { ...b, media_url: "/images/hero/website-opening.jpeg" }
+          : b
+      );
     } catch {
       return FALLBACK_HERO_BANNERS;
     }
@@ -186,11 +204,58 @@ export async function getPropertyCategories(): Promise<PropertyCategory[]> {
       const rows = await query<PropertyCategory>(
         "SELECT * FROM property_categories WHERE is_active = 1 ORDER BY sort_order ASC, id ASC"
       );
-      return rows.length ? rows : FALLBACK_CATEGORIES;
+      const list = rows.length ? rows : FALLBACK_CATEGORIES;
+      return list
+        .filter((c) => c.slug !== "coworking-spaces")
+        .map((c) => (c.slug === "studio-apartments" ? { ...c, name: "Office Studio / Luxury Suites" } : c));
     } catch {
       return FALLBACK_CATEGORIES;
     }
   });
+}
+
+function isCoworkingProperty(p: Property): boolean {
+  return p.slug === "executive-coworking-spaces" || p.category_slug === "coworking-spaces";
+}
+
+function normalizePropertyRecord(p: Property): Property {
+  if (p.slug === "grade-a-office-suites") {
+    return {
+      ...p,
+      title: p.title === "Grade-A IT/ITeS Corporate Office Suites" ? "Grade-A IT/ITeS Corporate Office" : p.title,
+      unit_size_label: p.unit_size_label?.includes("535") ? "469 – 1,600 sq.ft" : p.unit_size_label,
+      min_area_sqft: p.min_area_sqft === 535 ? 469 : p.min_area_sqft,
+      max_area_sqft: p.max_area_sqft === 5000 ? 1600 : p.max_area_sqft,
+      floor_plan_url: "/images/floor-plans/office-layouts.jpeg",
+    };
+  }
+  if (p.slug === "luxury-studio-suites") {
+    return {
+      ...p,
+      title: p.title === "Luxury Executive Studio Suites" ? "Luxury Office Suites / Office Studio" : p.title,
+      category_name: "Office Studio / Luxury Suites",
+      unit_size_label: p.unit_size_label?.includes("530") ? "495 – 987 Sq. ft." : p.unit_size_label,
+      min_area_sqft: p.min_area_sqft === 530 ? 495 : p.min_area_sqft,
+      max_area_sqft: p.max_area_sqft === 850 ? 987 : p.max_area_sqft,
+      floor_plan_url: "/images/floor-plans/studio-floor-layout.jpeg",
+    };
+  }
+  if (p.slug === "food-court-restaurants") {
+    return {
+      ...p,
+      unit_size_label: p.unit_size_label?.includes("400") ? "200 – 2,000 Sq. ft." : p.unit_size_label,
+      min_area_sqft: p.min_area_sqft === 400 ? 200 : p.min_area_sqft,
+      max_area_sqft: p.max_area_sqft === 3500 ? 2000 : p.max_area_sqft,
+      floor_plan_url: "/images/floor-plans/food-court-layout.jpeg",
+    };
+  }
+  if (p.slug === "high-street-retail-shops") {
+    return {
+      ...p,
+      floor_plan_url: "/images/floor-plans/ground-floor.jpeg",
+    };
+  }
+  return p;
 }
 
 export async function getProperties(options?: {
@@ -240,7 +305,9 @@ export async function getProperties(options?: {
         featMap.set(f.property_id, list);
       }
 
-      return rows.map((r) => ({ ...r, features: featMap.get(r.id) ?? [] }));
+      return rows
+        .filter((r) => !isCoworkingProperty(r))
+        .map((r) => normalizePropertyRecord({ ...r, features: featMap.get(r.id) ?? [] }));
     } catch {
       return FALLBACK_PROPERTIES.filter(
         (p) =>
@@ -252,6 +319,7 @@ export async function getProperties(options?: {
 }
 
 export async function getPropertyBySlug(slug: string): Promise<Property | null> {
+  if (slug === "executive-coworking-spaces") return null;
   return cachedFetch(`property:${slug}`, async () => {
     try {
       const prop = await queryOne<Property>(
@@ -281,7 +349,7 @@ export async function getPropertyBySlug(slug: string): Promise<Property | null> 
         ),
       ]);
 
-      return { ...prop, features, specifications, images };
+      return normalizePropertyRecord({ ...prop, features, specifications, images });
     } catch {
       return FALLBACK_PROPERTIES.find((p) => p.slug === slug) ?? null;
     }
@@ -321,12 +389,16 @@ export async function getGalleryData(): Promise<{
       ]);
       const dbImages = images.length ? images : FALLBACK_GALLERY_IMAGES;
       const hasNewFolderGallery = dbImages.some((img) => img.image_url.includes("highlights"));
-      const mergedImages = hasNewFolderGallery
+      const withHighlights = hasNewFolderGallery
         ? dbImages
         : [
             ...FALLBACK_GALLERY_IMAGES.filter((img) => img.image_url.includes("highlights")),
             ...dbImages,
           ];
+      const hasConstructionPhotos = withHighlights.some((img) => img.image_url.includes("construction-01"));
+      const mergedImages = hasConstructionPhotos
+        ? withHighlights
+        : [...withHighlights, ...CONSTRUCTION_GALLERY_IMAGES];
       return {
         categories: categories.length ? categories : FALLBACK_GALLERY_CATEGORIES,
         images: mergedImages,
@@ -343,7 +415,12 @@ export async function getMasterPlans(): Promise<MasterPlan[]> {
       const rows = await query<MasterPlan>(
         "SELECT * FROM master_plans WHERE is_active = 1 ORDER BY sort_order ASC"
       );
-      return rows.length ? rows : FALLBACK_MASTER_PLANS;
+      if (!rows.length) return FALLBACK_MASTER_PLANS;
+      return rows.map((m) =>
+        m.image_url.includes("site-layout-plan.jpg") || m.image_url.includes("master-plan.")
+          ? { ...m, image_url: "/images/floor-plans/site-plan.jpeg" }
+          : m
+      );
     } catch {
       return FALLBACK_MASTER_PLANS;
     }
@@ -356,7 +433,9 @@ export async function getFloorPlans(): Promise<FloorPlan[]> {
       const rows = await query<FloorPlan>(
         "SELECT * FROM floor_plans WHERE is_active = 1 ORDER BY sort_order ASC, id ASC"
       );
-      return rows.length ? rows : FALLBACK_FLOOR_PLANS;
+      if (!rows.length) return FALLBACK_FLOOR_PLANS;
+      const hasNewLayouts = rows.some((r) => r.image_url.includes("office-layouts.jpeg"));
+      return hasNewLayouts ? rows : FALLBACK_FLOOR_PLANS;
     } catch {
       return FALLBACK_FLOOR_PLANS;
     }
@@ -409,7 +488,24 @@ export async function getConstructionUpdates(): Promise<ConstructionUpdate[]> {
         list.push({ id: img.id, image_url: img.image_url, caption: img.caption });
         map.set(img.construction_update_id, list);
       }
-      return rows.map((r) => ({ ...r, images: map.get(r.id) ?? [] }));
+      const realCovers = [
+        "/images/construction/construction-19.jpeg",
+        "/images/construction/construction-01.jpeg",
+        "/images/construction/construction-05.jpeg",
+      ];
+      return rows.map((r, idx) => {
+        const needsRealPhoto =
+          !r.cover_image_url ||
+          r.cover_image_url.includes("/photo%20orion/") ||
+          r.cover_image_url.includes("central-courtyard.jpg") ||
+          r.cover_image_url.includes("architectural-experience.jpg") ||
+          r.cover_image_url.endsWith(".svg");
+        return {
+          ...r,
+          cover_image_url: needsRealPhoto ? realCovers[idx % realCovers.length] : r.cover_image_url,
+          images: map.get(r.id) ?? [],
+        };
+      });
     } catch {
       return FALLBACK_CONSTRUCTION_UPDATES;
     }
