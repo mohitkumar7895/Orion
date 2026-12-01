@@ -65,15 +65,15 @@ export function LuxuryNavbar({
           <img
             src={logoUrl && !logoUrl.endsWith(".svg") ? logoUrl : "/images/logo/orion-logo.png"}
             alt={siteName}
-            width={215}
-            height={58}
-            className="h-10 w-auto object-contain sm:h-12 lg:h-14"
+            width={195}
+            height={52}
+            className="h-10 w-auto object-contain sm:h-11 xl:h-12"
           />
         </Link>
 
         {/* Single Semantic Navigation Landmark */}
-        <nav aria-label="Primary" className="flex items-center gap-4">
-          <ul className="hidden items-center gap-4 xl:flex 2xl:gap-5">
+        <nav aria-label="Primary" className="flex items-center gap-3 xl:gap-4">
+          <ul className="hidden items-center gap-3 lg:flex xl:gap-4 2xl:gap-5">
             {items.map((item) => {
               const hasChildren = Boolean(item.children && item.children.length > 0);
               const isCurrent = pathname === item.href;
@@ -94,7 +94,7 @@ export function LuxuryNavbar({
                       aria-controls={submenuId}
                       onClick={() => setOpenDropdownId(isOpen ? null : item.id)}
                       className={cn(
-                        "nav-link inline-flex items-center gap-1 whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.15em] transition hover:text-[#B88E4A] cursor-pointer",
+                        "nav-link inline-flex items-center gap-1 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.11em] transition hover:text-[#B88E4A] cursor-pointer xl:text-[11px] xl:tracking-[0.14em]",
                         solid ? "text-[#0F243E]" : "text-white/95"
                       )}
                     >
@@ -147,7 +147,7 @@ export function LuxuryNavbar({
                     prefetch={true}
                     aria-current={isCurrent ? "page" : undefined}
                     className={cn(
-                      "nav-link whitespace-nowrap text-[11px] font-semibold uppercase tracking-[0.15em] transition hover:text-[#B88E4A]",
+                      "nav-link whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.11em] transition hover:text-[#B88E4A] xl:text-[11px] xl:tracking-[0.14em]",
                       solid ? "text-[#0F243E]" : "text-white/95"
                     )}
                   >
@@ -196,7 +196,7 @@ export function LuxuryNavbar({
             aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
             onClick={() => setMobileOpen((v) => !v)}
             className={cn(
-              "inline-flex h-10 w-10 items-center justify-center border xl:hidden cursor-pointer",
+              "inline-flex h-10 w-10 items-center justify-center border lg:hidden cursor-pointer",
               solid ? "border-slate-300 text-[#0F243E]" : "border-white/50 text-white"
             )}
           >
@@ -209,7 +209,7 @@ export function LuxuryNavbar({
       <div
         id={mobileMenuId}
         hidden={!mobileOpen}
-        className="max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-slate-200 bg-white px-6 pb-8 pt-4 text-[#16202C] shadow-xl xl:hidden"
+        className="max-h-[calc(100dvh-68px)] overflow-y-auto border-t border-slate-200 bg-white px-6 pb-8 pt-4 text-[#16202C] shadow-xl lg:hidden"
       >
         <ul className="divide-y divide-slate-100">
           {items.map((item) => (

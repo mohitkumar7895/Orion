@@ -11,9 +11,8 @@ const CATEGORY_LABELS: Record<string, string> = {
   master: "Master Site Plan",
   office: "Office Layouts",
   retail: "Retail Layouts",
+  food_court: "Food Court Layout",
   studio: "Studio Suites",
-  coworking: "Coworking",
-  food_court: "Food Court",
 };
 
 export function FloorPlanViewer({ plans }: { plans: FloorPlan[] }) {

@@ -65,7 +65,7 @@ function buildNavTree(items: NavigationItem[]): NavigationItem[] {
 export async function getSiteConfig(): Promise<SiteConfigBundle> {
   return cachedFetch("site_config", async () => {
     try {
-      const [webRows, themeRows, animRows, navRows, socialRows, popupRow] = await Promise.all([
+      const [webRows, themeRows, animRows, navRows, socialRows] = await Promise.all([
         query<{ setting_key: string; setting_value: string | null }>("SELECT setting_key, setting_value FROM website_settings"),
         query<{ setting_key: string; setting_value: string }>("SELECT setting_key, setting_value FROM theme_settings"),
         query<{ setting_key: string; setting_value: string }>("SELECT setting_key, setting_value FROM animation_settings"),
@@ -78,9 +78,6 @@ export async function getSiteConfig(): Promise<SiteConfigBundle> {
         ),
         query<{ id: number; platform: string; label: string; url: string; icon_name: string | null }>(
           "SELECT id, platform, label, url, icon_name FROM social_links WHERE is_active = 1 ORDER BY sort_order ASC"
-        ),
-        queryOne<SiteConfigBundle["popup"]>(
-          "SELECT title, subtitle, image_url, cta_label, trigger_type, delay_seconds, scroll_percent, show_once_per_session, is_enabled FROM popup_settings WHERE is_enabled = 1 LIMIT 1"
         ),
       ]);
 
@@ -159,7 +156,7 @@ export async function getSiteConfig(): Promise<SiteConfigBundle> {
         footerPropertyNav: filteredFooterProps.length ? filteredFooterProps : FALLBACK_SITE_CONFIG.footerPropertyNav,
         footerLegalNav: footerLegal.length ? footerLegal : FALLBACK_SITE_CONFIG.footerLegalNav,
         socialLinks: socialRows.length ? socialRows : FALLBACK_SITE_CONFIG.socialLinks,
-        popup: popupRow,
+        popup: null,
       };
     } catch {
       return FALLBACK_SITE_CONFIG;
@@ -173,12 +170,7 @@ export async function getHeroBanners(): Promise<HeroBanner[]> {
       const rows = await query<HeroBanner>(
         "SELECT * FROM hero_banners WHERE is_active = 1 ORDER BY sort_order ASC, id ASC"
       );
-      if (!rows.length) return FALLBACK_HERO_BANNERS;
-      return rows.map((b, idx) =>
-        idx === 0 && (b.media_url.includes("highlights8.jpg") || b.media_url.includes("hero-main.svg"))
-          ? { ...b, media_url: "/images/hero/website-opening.jpeg" }
-          : b
-      );
+      return rows.length ? rows : FALLBACK_HERO_BANNERS;
     } catch {
       return FALLBACK_HERO_BANNERS;
     }
@@ -191,7 +183,12 @@ export async function getProjectHighlights(): Promise<ProjectHighlight[]> {
       const rows = await query<ProjectHighlight>(
         "SELECT * FROM project_highlights WHERE is_active = 1 ORDER BY sort_order ASC, id ASC"
       );
-      return rows.length ? rows : FALLBACK_HIGHLIGHTS;
+      if (!rows.length) return FALLBACK_HIGHLIGHTS;
+      return rows.map((h) =>
+        h.description?.toLowerCase().includes("coworking")
+          ? { ...h, description: "Offices, High-Street Retail, Office Studio & Dining." }
+          : h
+      );
     } catch {
       return FALLBACK_HIGHLIGHTS;
     }
@@ -215,41 +212,45 @@ export async function getPropertyCategories(): Promise<PropertyCategory[]> {
 }
 
 function isCoworkingProperty(p: Property): boolean {
-  return p.slug === "executive-coworking-spaces" || p.category_slug === "coworking-spaces";
+  return (
+    p.slug.includes("coworking") ||
+    Boolean(p.category_slug?.includes("coworking")) ||
+    p.title.toLowerCase().includes("coworking")
+  );
 }
 
 function normalizePropertyRecord(p: Property): Property {
-  if (p.slug === "grade-a-office-suites") {
+  if (p.slug === "grade-a-office-suites" || p.id === 1) {
     return {
       ...p,
-      title: p.title === "Grade-A IT/ITeS Corporate Office Suites" ? "Grade-A IT/ITeS Corporate Office" : p.title,
-      unit_size_label: p.unit_size_label?.includes("535") ? "469 – 1,600 sq.ft" : p.unit_size_label,
-      min_area_sqft: p.min_area_sqft === 535 ? 469 : p.min_area_sqft,
-      max_area_sqft: p.max_area_sqft === 5000 ? 1600 : p.max_area_sqft,
+      title: "Grade-A IT/ITeS Corporate Office",
+      unit_size_label: "469 – 1,600 sq.ft",
+      min_area_sqft: 469,
+      max_area_sqft: 1600,
       floor_plan_url: "/images/floor-plans/office-layouts.jpeg",
     };
   }
-  if (p.slug === "luxury-studio-suites") {
+  if (p.slug === "luxury-studio-suites" || p.id === 3) {
     return {
       ...p,
-      title: p.title === "Luxury Executive Studio Suites" ? "Luxury Office Suites / Office Studio" : p.title,
+      title: "Luxury Office Suites / Office Studio",
       category_name: "Office Studio / Luxury Suites",
-      unit_size_label: p.unit_size_label?.includes("530") ? "495 – 987 Sq. ft." : p.unit_size_label,
-      min_area_sqft: p.min_area_sqft === 530 ? 495 : p.min_area_sqft,
-      max_area_sqft: p.max_area_sqft === 850 ? 987 : p.max_area_sqft,
+      unit_size_label: "495 – 987 Sq. ft.",
+      min_area_sqft: 495,
+      max_area_sqft: 987,
       floor_plan_url: "/images/floor-plans/studio-floor-layout.jpeg",
     };
   }
-  if (p.slug === "food-court-restaurants") {
+  if (p.slug === "food-court-restaurants" || p.id === 5) {
     return {
       ...p,
-      unit_size_label: p.unit_size_label?.includes("400") ? "200 – 2,000 Sq. ft." : p.unit_size_label,
-      min_area_sqft: p.min_area_sqft === 400 ? 200 : p.min_area_sqft,
-      max_area_sqft: p.max_area_sqft === 3500 ? 2000 : p.max_area_sqft,
+      unit_size_label: "200 – 2,000 Sq. ft.",
+      min_area_sqft: 200,
+      max_area_sqft: 2000,
       floor_plan_url: "/images/floor-plans/food-court-layout.jpeg",
     };
   }
-  if (p.slug === "high-street-retail-shops") {
+  if (p.slug === "high-street-retail-shops" || p.id === 2) {
     return {
       ...p,
       floor_plan_url: "/images/floor-plans/ground-floor.jpeg",
@@ -435,7 +436,10 @@ export async function getFloorPlans(): Promise<FloorPlan[]> {
       );
       if (!rows.length) return FALLBACK_FLOOR_PLANS;
       const hasNewLayouts = rows.some((r) => r.image_url.includes("office-layouts.jpeg"));
-      return hasNewLayouts ? rows : FALLBACK_FLOOR_PLANS;
+      const normalized = hasNewLayouts ? rows : FALLBACK_FLOOR_PLANS;
+      return normalized.map((fp) =>
+        fp.image_url.includes("food-court-layout") ? { ...fp, category: "food_court" } : fp
+      );
     } catch {
       return FALLBACK_FLOOR_PLANS;
     }
@@ -567,7 +571,16 @@ export async function getFaqs(homeOnly = false): Promise<FaqItem[]> {
         ? "SELECT * FROM faqs WHERE is_active = 1 AND show_on_home = 1 ORDER BY sort_order ASC, id ASC"
         : "SELECT * FROM faqs WHERE is_active = 1 ORDER BY sort_order ASC, id ASC";
       const rows = await query<FaqItem>(sql);
-      return rows.length ? rows : FALLBACK_FAQS;
+      if (!rows.length) return FALLBACK_FAQS;
+      return rows.map((f) =>
+        f.answer.toLowerCase().includes("coworking")
+          ? {
+              ...f,
+              answer:
+                "Orion One32 is a ~10-acre integrated mixed-use commercial development offering Grade-A IT/ITeS office spaces, double-height European high-street retail shops, lake-facing retail units, luxury office suites / office studio, and food court / restaurant spaces.",
+            }
+          : f
+      );
     } catch {
       return FALLBACK_FAQS;
     }
@@ -584,13 +597,31 @@ export async function getPageBySlug(slug: string): Promise<CmsPage | null> {
       if (!page) {
         return slug === "home" ? FALLBACK_PAGE_HOME : null;
       }
+      const normalizedPage: CmsPage = {
+        ...page,
+        hero_image_url:
+          slug === "floor-plans" && page.hero_image_url?.includes("office-floor-plan.jpg")
+            ? "/images/floor-plans/office-layouts.jpeg"
+            : slug === "master-plan" && page.hero_image_url?.includes("site-layout-plan.jpg")
+              ? "/images/floor-plans/site-plan.jpeg"
+              : page.hero_image_url,
+      };
       const sections = await query<PageSection>(
         "SELECT * FROM page_sections WHERE page_id = ? AND is_enabled = 1 ORDER BY sort_order ASC, id ASC",
         [page.id]
       );
+      const normalizedSections = (sections.length ? sections : slug === "home" ? FALLBACK_HOME_SECTIONS : []).map(
+        (s) =>
+          s.subtitle?.toLowerCase().includes("coworking")
+            ? {
+                ...s,
+                subtitle: "Office spaces, double-height high-street retail, office studio suites, and waterfront dining.",
+              }
+            : s
+      );
       return {
-        ...page,
-        sections: sections.length ? sections : slug === "home" ? FALLBACK_HOME_SECTIONS : [],
+        ...normalizedPage,
+        sections: normalizedSections,
       };
     } catch {
       return slug === "home" ? FALLBACK_PAGE_HOME : null;

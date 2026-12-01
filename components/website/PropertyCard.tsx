@@ -45,8 +45,8 @@ export function PropertyCard({ property }: { property: Property; theme?: "dark" 
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <h3 className="font-editorial text-2xl font-medium leading-snug text-[#0F243E]">
+      <div className="flex flex-1 flex-col p-4 xl:p-5">
+        <h3 className="font-editorial text-xl font-medium leading-snug text-[#0F243E] xl:text-2xl">
           <Link href={`/properties/${property.slug}`} prefetch={true} className="transition hover:text-[#B88E4A]">
             {property.title}
           </Link>
@@ -101,7 +101,7 @@ export function PropertyCard({ property }: { property: Property; theme?: "dark" 
           </ul>
         )}
 
-        <div className="mt-auto flex items-center gap-2.5 pt-5">
+        <div className="mt-auto flex items-center gap-2 pt-4">
           <button
             type="button"
             onClick={() =>
@@ -113,14 +113,14 @@ export function PropertyCard({ property }: { property: Property; theme?: "dark" 
                 propertyTitle: property.title,
               })
             }
-            className="min-h-[42px] flex-1 bg-[#0F243E] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-white transition active:scale-[0.98] hover:bg-[#19375C] cursor-pointer"
+            className="min-h-[40px] flex-1 bg-[#0F243E] px-3 py-2 text-[10.5px] font-semibold uppercase tracking-[0.14em] text-white transition active:scale-[0.98] hover:bg-[#19375C] cursor-pointer"
           >
             Enquire Now
           </button>
           <Link
             href={`/properties/${property.slug}`}
             prefetch={true}
-            className="inline-flex min-h-[42px] items-center gap-1.5 border border-slate-300 px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0F243E] transition hover:border-[#0F243E] hover:bg-[#F8F6F2]"
+            className="inline-flex min-h-[40px] items-center gap-1 border border-slate-300 px-3 py-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#0F243E] transition hover:border-[#0F243E] hover:bg-[#F8F6F2]"
           >
             <span>Details</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

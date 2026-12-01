@@ -11,6 +11,7 @@ interface NativeModalDialogProps {
   subtitle?: string;
   ariaLabel?: string;
   wide?: boolean;
+  flush?: boolean;
   lightDismiss?: boolean;
   children: React.ReactNode;
   className?: string;
@@ -29,6 +30,7 @@ export function NativeModalDialog({
   subtitle,
   ariaLabel,
   wide = false,
+  flush = false,
   lightDismiss = true,
   children,
   className,
@@ -117,7 +119,7 @@ export function NativeModalDialog({
             </button>
           </div>
         )}
-        <div className="overflow-y-auto px-6 py-6 sm:px-8">{children}</div>
+        <div className={cn("overflow-y-auto", flush ? "p-0" : "px-6 py-6 sm:px-8")}>{children}</div>
       </div>
     </dialog>
   );

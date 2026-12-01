@@ -26,7 +26,7 @@ export default async function OfficeSpacesPage() {
       editorialHeading="Engineered for 24x7 Global Enterprise"
       editorialBody="Orion One32 corporate towers are crafted for multinational IT/ITeS organizations, consulting practices, and high-growth technology leaders. From dedicated drop-off porches and air-cooled common corridors to pre-planned wet points and 100% power redundancy, every architectural decision prioritizes operational continuity."
       highlights={[
-        { title: "Flexible Floor Plates", desc: "Modular unit layouts scaling effortlessly from ~535 sq. ft. suites to full corporate floors." },
+        { title: "Flexible Floor Plates", desc: "Modular unit layouts scaling effortlessly from 469 to 1,600 sq. ft. corporate office spaces." },
         { title: "LEED Gold Focus", desc: "High-performance glazing, daylight optimization, and intelligent HVAC building management." },
         { title: "Grand Arrival Experience", desc: "Double-height corporate lobbies with dedicated drop-off and access-controlled turnstiles." },
         { title: "24x7 Shift Ready", desc: "100% power backup, multi-tier CCTV security, and multi-level basement parking." },
