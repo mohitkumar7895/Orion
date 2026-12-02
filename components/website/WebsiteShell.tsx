@@ -41,6 +41,8 @@ export function WebsiteShell({
             siteName={config.settings.site_name || "Orion One32"}
             phoneDisplay={config.settings.phone_display || "+91 82875 69844"}
             phoneTel={config.settings.phone_tel || "+918287569844"}
+            emailPublic={config.settings.email_public || "enquiry@orion132noida.in"}
+            emailRedirect={config.settings.email_redirect || "growthrealtechnoida@gmail.com"}
           />
           <main id="main-content" className="min-h-screen">
             {children}

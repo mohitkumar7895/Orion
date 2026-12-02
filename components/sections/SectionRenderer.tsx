@@ -179,6 +179,31 @@ export function SectionRenderer({
                         </div>
                       </div>
                     </div>
+
+                    {/* Official Orion Walkthrough Video */}
+                    <div className="mt-12 border border-slate-200 bg-[#081A24] p-2 shadow-xl sm:mt-14">
+                      <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-white">
+                        <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#E6C88B]">
+                          Project Walkthrough Film
+                        </span>
+                        <span className="text-xs text-white/75">
+                          Orion One32 · Sector 132, Noida Expressway
+                        </span>
+                      </div>
+                      <video
+                        controls
+                        playsInline
+                        preload="metadata"
+                        poster={section.background_image_url || "/photo%20orion/photo/images%20(3).jpg"}
+                        className="aspect-video w-full bg-black object-cover"
+                      >
+                        <source
+                          src="https://www.orion132.com/images/orion-walkthrough.mp4"
+                          type="video/mp4"
+                        />
+                        Your browser does not support embedded walkthrough video playback.
+                      </video>
+                    </div>
                   </div>
                 </section>
               );

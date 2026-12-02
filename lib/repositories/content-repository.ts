@@ -118,27 +118,76 @@ export async function getSiteConfig(): Promise<SiteConfigBundle> {
       const footerProps = navRows.filter((n) => n.location === "footer_properties");
       const footerLegal = navRows.filter((n) => n.location === "footer_legal");
 
-      const filteredHeader = headerItems
-        .filter((n) => n.href !== "/coworking-spaces")
-        .map((n) => (n.href === "/studio-apartments" ? { ...n, label: "Office Studio / Suites" } : n));
+      const GROUPED_HEADER_PATHS = new Set([
+        "/about",
+        "/amenities",
+        "/construction-updates",
+        "/coworking-spaces",
+      ]);
+      const hasOverviewParent = headerItems.some(
+        (n) => n.parent_id === null && n.label.trim().toLowerCase() === "overview"
+      );
 
-      const hasConstructionNav = filteredHeader.some((n) => n.href === "/construction-updates");
-      if (!hasConstructionNav && filteredHeader.length > 0) {
-        const contactIdx = filteredHeader.findIndex((n) => n.href === "/contact");
-        const constructionNavItem: NavigationItem & { location: string } = {
-          id: 9014,
-          menu_id: 1,
-          parent_id: null,
-          label: "Construction Updates",
-          href: "/construction-updates",
-          open_in_new_tab: 0,
-          is_cta: 0,
-          sort_order: 8,
-          is_active: 1,
-          location: "header",
-        };
-        if (contactIdx >= 0) filteredHeader.splice(contactIdx, 0, constructionNavItem);
-        else filteredHeader.push(constructionNavItem);
+      const filteredHeader = (
+        hasOverviewParent
+          ? headerItems.filter((n) => n.href !== "/coworking-spaces")
+          : headerItems.filter((n) => !(n.parent_id === null && GROUPED_HEADER_PATHS.has(n.href)))
+      ).map((n) => (n.href === "/studio-apartments" ? { ...n, label: "Office Studio / Suites" } : n));
+
+      if (!hasOverviewParent && filteredHeader.length > 0) {
+        const homeIdx = filteredHeader.findIndex((n) => n.parent_id === null && n.href === "/");
+        const insertAt = homeIdx >= 0 ? homeIdx + 1 : 0;
+        const overviewItems: (NavigationItem & { location: string })[] = [
+          {
+            id: 9002,
+            menu_id: 1,
+            parent_id: null,
+            label: "Overview",
+            href: "/about",
+            open_in_new_tab: 0,
+            is_cta: 0,
+            sort_order: 2,
+            is_active: 1,
+            location: "header",
+          },
+          {
+            id: 9015,
+            menu_id: 1,
+            parent_id: 9002,
+            label: "About Orion One32",
+            href: "/about",
+            open_in_new_tab: 0,
+            is_cta: 0,
+            sort_order: 1,
+            is_active: 1,
+            location: "header",
+          },
+          {
+            id: 9009,
+            menu_id: 1,
+            parent_id: 9002,
+            label: "Amenities",
+            href: "/amenities",
+            open_in_new_tab: 0,
+            is_cta: 0,
+            sort_order: 2,
+            is_active: 1,
+            location: "header",
+          },
+          {
+            id: 9014,
+            menu_id: 1,
+            parent_id: 9002,
+            label: "Construction Updates",
+            href: "/construction-updates",
+            open_in_new_tab: 0,
+            is_cta: 0,
+            sort_order: 3,
+            is_active: 1,
+            location: "header",
+          },
+        ];
+        filteredHeader.splice(insertAt, 0, ...overviewItems);
       }
 
       const filteredFooterProps = footerProps

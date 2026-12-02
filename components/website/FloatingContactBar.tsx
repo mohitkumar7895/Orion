@@ -15,7 +15,7 @@ export function FloatingContactBar({ settings }: { settings: Record<string, stri
       {/* Desktop Floating Action Dock — Clean Navy & White */}
       <aside
         aria-label="Quick Contact Actions"
-        className="fixed bottom-6 right-5 z-40 hidden flex-col gap-2 lg:flex"
+        className="fixed bottom-24 right-5 z-50 hidden flex-col items-end gap-2.5 lg:flex"
       >
         {settings.show_whatsapp !== "false" && (
           <a
@@ -75,9 +75,10 @@ export function FloatingContactBar({ settings }: { settings: Record<string, stri
                 category: "callback_request",
               })
             }
-            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#B88E4A] text-white shadow-lg transition hover:scale-105 hover:bg-[#9F7837] cursor-pointer"
+            className="inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-[#B88E4A] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-wider text-white shadow-xl transition hover:scale-105 hover:bg-[#9F7837] cursor-pointer"
           >
-            <PhoneCall className="h-5 w-5" aria-hidden="true" />
+            <PhoneCall className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>Enquire Now</span>
           </button>
         )}
       </aside>
@@ -85,7 +86,7 @@ export function FloatingContactBar({ settings }: { settings: Record<string, stri
       {/* Mobile Bottom Action Bar */}
       <nav
         aria-label="Mobile Quick Actions"
-        className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-4 border-t border-slate-200 bg-white/98 text-[#0F243E] shadow-[0_-4px_20px_rgba(15,36,62,0.08)] backdrop-blur-lg lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-4 border-t border-slate-200 bg-white/98 pb-[env(safe-area-inset-bottom)] text-[#0F243E] shadow-[0_-4px_20px_rgba(15,36,62,0.12)] backdrop-blur-lg lg:hidden"
       >
         <a
           href={`tel:${phoneTel}`}
@@ -113,10 +114,10 @@ export function FloatingContactBar({ settings }: { settings: Record<string, stri
         <button
           type="button"
           onClick={() => openEnquiry({ category: "general_enquiry" })}
-          className="flex flex-col items-center justify-center gap-1 bg-[#0F243E] py-2.5 text-[10px] font-semibold uppercase tracking-wider text-white"
+          className="flex flex-col items-center justify-center gap-1 bg-[#B88E4A] py-2.5 text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-[#9F7837] cursor-pointer"
         >
-          <PhoneCall className="h-4 w-4 text-[#D4B275]" aria-hidden="true" />
-          <span>Enquire</span>
+          <PhoneCall className="h-4 w-4 text-white" aria-hidden="true" />
+          <span>Enquire Now</span>
         </button>
       </nav>
     </>

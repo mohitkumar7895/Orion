@@ -46,7 +46,7 @@ export function LuxuryHero({ banners, reraNumber = "UPRERAPRJ960554" }: LuxuryHe
   return (
     <section
       aria-label="Orion One32 Hero Showcase"
-      className="relative flex min-h-[84dvh] w-full items-center overflow-hidden bg-[#0F243E] pb-14 pt-28 sm:min-h-[88dvh] sm:pb-16 sm:pt-32"
+      className="relative flex min-h-[84dvh] w-full items-center overflow-hidden bg-[#0F243E] pb-14 pt-36 sm:min-h-[88dvh] sm:pb-16 sm:pt-40"
     >
       {/* Background Architectural Media */}
       <div className="absolute inset-0">
