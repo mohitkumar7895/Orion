@@ -114,3 +114,37 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
     return NextResponse.json({ error: "Failed to update lead." }, { status: 500 });
   }
 }
+
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  try {
+    const admin = await requireAdmin("leads.manage");
+    const { id } = await params;
+    const leadId = parsePositiveId(id);
+    if (!leadId) return NextResponse.json({ error: "Invalid lead ID." }, { status: 400 });
+
+    const existing = await queryOne<{ id: number; reference_code: string; full_name: string }>(
+      "SELECT id, reference_code, full_name FROM enquiries WHERE id = ? LIMIT 1",
+      [leadId]
+    );
+    if (!existing) return NextResponse.json({ error: "Lead not found." }, { status: 404 });
+
+    await withTransaction(async (conn) => {
+      await conn.execute("DELETE FROM enquiries WHERE id = ?", [leadId]);
+    });
+
+    await logAuditEvent({
+      user: admin,
+      action: "delete_lead",
+      module: "leads",
+      entityId: leadId,
+      details: { reference_code: existing.reference_code, full_name: existing.full_name },
+      ipAddress: getClientIp(request.headers),
+    });
+
+    return NextResponse.json({ success: true });
+  } catch (err: any) {
+    if (err.message === "UNAUTHORIZED") return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (err.message === "FORBIDDEN") return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    return NextResponse.json({ error: getDbErrorMessage(err, "Failed to delete lead.") }, { status: 500 });
+  }
+}

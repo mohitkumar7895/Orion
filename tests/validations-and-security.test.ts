@@ -33,6 +33,9 @@ import {
   isSmtpConfigured,
   resolveSmtpFrom,
 } from "@/lib/services/email-service";
+import { buildLeadWhereClause, normalizeIsoDate } from "@/lib/leads/lead-filters";
+import { buildXlsxWorkbook } from "@/lib/leads/xlsx-export";
+import { inflateRawSync } from "node:zlib";
 
 describe("Zod Validation Schemas", () => {
   it("validates a proper commercial enquiry", () => {
@@ -295,5 +298,51 @@ describe("Dynamic SEO & Admin Registry Integrity", () => {
     expect(rendered.html).toContain("2026-12-05");
     expect(rendered.html).not.toContain("<script>");
     expect(rendered.text).toContain("growthrealtechnoida@gmail.com");
+  });
+});
+
+describe("Lead CRM Filters & Excel (.xlsx) Export", () => {
+  it("validates ISO calendar dates and builds parameterized date range filters", () => {
+    expect(normalizeIsoDate("2026-12-03")).toBe("2026-12-03");
+    expect(normalizeIsoDate("2026-02-30")).toBeNull();
+    expect(normalizeIsoDate("not-a-date")).toBeNull();
+
+    const params = new URLSearchParams({
+      q: "Vikram",
+      status: "new",
+      category: "site_visit",
+      from: "2026-12-01",
+      to: "2026-12-03",
+    });
+    const filter = buildLeadWhereClause(params);
+    expect(filter.whereSql).toContain("DATE(e.created_at) >= ?");
+    expect(filter.whereSql).toContain("DATE(e.created_at) <= ?");
+    expect(filter.params).toContain("2026-12-01");
+    expect(filter.params).toContain("2026-12-03");
+  });
+
+  it("builds a valid OOXML .xlsx ZIP workbook and protects against formula injection", () => {
+    const buf = buildXlsxWorkbook({
+      sheetName: "Orion Leads",
+      headers: ["Reference", "Name", "Notes"],
+      rows: [["ORION-001", "=SUM(A1:A2)", "Test & <script>"]],
+    });
+
+    // ZIP local file header magic bytes PK\x03\x04 and End of Central Directory signature
+    expect(buf.subarray(0, 4)).toEqual(Buffer.from([0x50, 0x4b, 0x03, 0x04]));
+    expect(buf.includes(Buffer.from("xl/worksheets/sheet1.xml"))).toBe(true);
+    expect(buf.includes(Buffer.from("[Content_Types].xml"))).toBe(true);
+
+    // Inflate the last file entry (xl/worksheets/sheet1.xml) and verify neutralized XML payload
+    const entryOffset = buf.lastIndexOf(Buffer.from("xl/worksheets/sheet1.xml"));
+    const localHeaderOffset = buf.indexOf(Buffer.from("xl/worksheets/sheet1.xml")) - 30;
+    const compSize = buf.readUInt32LE(localHeaderOffset + 18);
+    const nameLen = buf.readUInt16LE(localHeaderOffset + 26);
+    const dataStart = localHeaderOffset + 30 + nameLen;
+    const sheetXml = inflateRawSync(buf.subarray(dataStart, dataStart + compSize)).toString("utf8");
+
+    expect(entryOffset).toBeGreaterThan(0);
+    expect(sheetXml).toContain("&apos;=SUM(A1:A2)");
+    expect(sheetXml).toContain("Test &amp; &lt;script&gt;");
   });
 });
